@@ -152,7 +152,7 @@ class LoadoutDialog
 			h = safeZoneH * 0.035;
 			sizeEx = "0.02 / (getResolution select 5)";
 			text = "Take Loadout";
-			action = "[] spawn UAMT_fnc_loadoutTake;";
+			action = "[] spawn UAMTlo_fnc_loadoutTake;";
 		};
 	};
 };
