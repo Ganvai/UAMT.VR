@@ -57,84 +57,57 @@ private _binocs = 	[missionConfigFile >> "CfgLoadouts" >> _unitLoadOut, "binocs"
 // handle uniform-container
 if (_uniform isEqualType "") then {
 	if (_uniform != "") then {
-		_itemsUniform = [_unitLoadOut,"itemsUniform",[]] call UAMT_fnc_loadoutGetValue;
-		_uniformArr = [_uniform, _itemsUniform];		
+		_itemsUniform = [_unitLoadOut,"itemsUniform",[]] call UAMTlo_fnc_loadoutGetValue;
+		_itemsUniform append ( [_unitLoadOut,"itemsUniformRS",[]] call UAMTlo_fnc_loadoutGetValue );
+		_uniformArr = [_uniform, _itemsUniform];
 	};
 };
 
 // handle vest-container
 if (_vest isEqualType "") then {
 	if (_vest != "") then {
-		_itemsVest = [_unitLoadOut,"itemsVest",[]] call UAMT_fnc_loadoutGetValue;
+		_itemsVest = [_unitLoadOut,"itemsVest",[]] call UAMTlo_fnc_loadoutGetValue;
+		_itemsVest append ( [_unitLoadOut,"itemsVestRS",[]] call UAMTlo_fnc_loadoutGetValue );
 		_vestArr = [_vest, _itemsVest];
 	};
 };
 
-// handle backpack-container and LR radios
-if (_pack isEqualType "") then {
+// Handle Backpacks and Longrange Items
+// TFAR -> replace existing backpack with radio-backpack
+if (isClass(configFile >> "cfgPatches" >> "task_force_radio")) then {
+	_tfarBackpack = ([missionConfigFile >> "CfgLoadouts"  >> _unitLoadOut, "longRangeTFAR", ""] call BIS_fnc_returnConfigEntry);
 
-	// check for backpackpacks in CfgFactionEquipment
-	if (_pack in ["backpack_std","backpack_med","backpack_big"]) then {
-		_pack = selectRandom ([missionConfigFile >> "CfgFactionEquipment", _pack,  [""]] call BIS_fnc_returnConfigEntry);	
-	};
-	
-	// LR radios enabled?
-	private _longrangeAvailable = ([missionConfigFile >> "CfgFactionEquipment" >> "lrAvailable"] call BIS_fnc_returnConfigEntry);		
-	if (_longrangeAvailable > 0) then {	
-		// available for this role?
-		private _lrRoles = ([missionConfigFile >> "CfgFactionEquipment" >> "lrRoles"] call BIS_fnc_returnConfigEntry);
-		if (_unitLoadOut in _lrRoles) then {			
-			// ACRE -> add LR radio item to existing backpack
-			if (isClass(configFile >> "cfgPatches" >> "acre_main")) then {			
-				private _lrRadio = ([missionConfigFile >> "CfgFactionEquipment" >> "acre_lrRadio"] call BIS_fnc_returnConfigEntry);			
-				_itemsPack pushBack [_lrRadio,1]; // ACRE LR_Radio == Item??			
-			} else {		
-				// Vanilla -> replace existing backpack with radio-backpack
-				_pack = ([missionConfigFile >> "CfgFactionEquipment" >> "lrRadio"] call BIS_fnc_returnConfigEntry);		
-				// TFAR -> replace existing backpack with radio-backpack
-				if (isClass(configFile >> "cfgPatches" >> "task_force_radio")) then {
-					_pack = ([missionConfigFile >> "CfgFactionEquipment" >> "tfar_lrRadio"] call BIS_fnc_returnConfigEntry);				
-				};				
-			};		
-		};
-	};	
-	
-	// add Items to pack
-	if (_pack != "") then {		
-		_itemsPack append ([_unitLoadOut,"itemsBackPack",[]] call UAMT_fnc_loadoutGetValue);
-		_packArr = [_pack, _itemsPack];
-	} else {
-		if (_longrangeAvailable > 0) then {	
-			systemchat "[Loadoutsystem] Longrange Radios are enableded but not found in CfgFactionEquipment!";
-		};
+	if (_tfarBackpack != "") then {
+		_pack = _tfarBackpack;
 	};
 };
 
-// handle NVGs
-/*if (_nvgs != "") then {
-	_itemsUniform pushBack [_nvgs,1];
-	_nvgs = "";
-};*/
+// Check if there is a backpack
+if (_pack != "") then {
+	// Get the items for the backpack from the according config entries
+	_itemsPack append ([_unitLoadOut,"itemsBackPack",[]] call UAMTlo_fnc_loadoutGetValue);
+	_itemsPack append ([_unitLoadOut,"itemsBackPackRS",[]] call UAMTlo_fnc_loadoutGetValue);
 
-// handle terminal
-if (_gps != "") then {
-	if (_gps in ["terminal_t1","terminal_t2","terminal_t3"]) then {	
-		if ( (isClass(configFile >> "cfgPatches" >> "cTab")) ) then {
-			_gps = format ["ctab_%1",_gps];		
-		};
-		
-		_gps = ([missionConfigFile >> "CfgFactionEquipment" >> _gps] call BIS_fnc_returnConfigEntry);
+	// If ACRE is loaded the ACRE longrange is added to the backpack items array
+	if (isClass(configFile >> "cfgPatches" >> "acre_main")) then {
+		_itemsPack pushback ([_unitLoadOut,"longRangeACRE",[]] call UAMTlo_fnc_loadoutGetValue);
 	};
+
+	_packArr = [_pack, _itemsPack];
+};
+
+// Check if cTab mod is loaded
+if ( (isClass(configFile >> "cfgPatches" >> "cTab")) ) then {
+	_gps = ([missionConfigFile >> "CfgLoadouts" >> _unitLoadOut, "terminalCTab", ""] call BIS_fnc_returnConfigEntry);
 };
 
 // handle SR radios
-if (_radio != "") then {
-	if (isClass(configFile >> "cfgPatches" >> "task_force_radio")) then {
-		_radio = ([missionConfigFile >> "CfgFactionEquipment" >> "tfar_radio"] call BIS_fnc_returnConfigEntry);
-	};
-	if (isClass(configFile >> "cfgPatches" >> "acre_main")) then {
-		_radio = ([missionConfigFile >> "CfgFactionEquipment" >> "acre_radio"] call BIS_fnc_returnConfigEntry);
-	};
+if (isClass(configFile >> "cfgPatches" >> "task_force_radio")) then {
+	_radio = ([missionConfigFile >> "CfgLoadouts" >> _unitLoadOut, "radioTFAR", ""] call BIS_fnc_returnConfigEntry);
+};
+
+if (isClass(configFile >> "cfgPatches" >> "acre_main")) then {
+	_radio = ([missionConfigFile >> "CfgLoadouts" >> _unitLoadOut, "radioACRE", ""] call BIS_fnc_returnConfigEntry);
 };
 
 // check inventory-container space at this point ??

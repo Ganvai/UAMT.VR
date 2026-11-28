@@ -965,7 +965,7 @@ class CfgLoadouts {
     class Groupleader: Rifleman {
 		terminal= "terminal_t3"; 	// String
 		binocs 	= "Laserdesignator"; 	// String 
-		itemsUniform[] 	= {
+		itemsUniform[] = {
 			"invStd_u",
 			"san_t1_u",
 			{"Laserbatteries",2}
@@ -978,7 +978,11 @@ class CfgLoadouts {
 			{"30Rnd_65x39_caseless_mag",4},
 			{"30Rnd_65x39_caseless_mag_Tracer",2},
 			{"9Rnd_45ACP_Mag",2}			
-		}; 
+		};
+		itemsBackPack[] += {
+			{"30Rnd_65x39_caseless_mag_Tracer",1},
+			{"SmokeShell",2}
+		};
     };
 	
 	//------------------------------------------------------------------------

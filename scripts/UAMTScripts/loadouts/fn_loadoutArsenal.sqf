@@ -21,75 +21,80 @@ _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "he
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "facewear",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "uniforms",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "vests",""] call BIS_fnc_returnConfigEntry );
-//_roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "backpack",""] call BIS_fnc_returnConfigEntry );
+_roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "backpack",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "primary",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "handgun",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "secondary",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "map",""] call BIS_fnc_returnConfigEntry );
-//_roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "terminal",""] call BIS_fnc_returnConfigEntry );
-//_roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "radio",""] call BIS_fnc_returnConfigEntry );
+_roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "terminal",""] call BIS_fnc_returnConfigEntry );
+_roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "radio",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "compass",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "watch",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "nvgs",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "binocs",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "itemsUniform",""] call BIS_fnc_returnConfigEntry );
+_roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "itemsUniformRS",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "itemsVest",""] call BIS_fnc_returnConfigEntry );
+_roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "itemsVestRS",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "itemsBackPack",""] call BIS_fnc_returnConfigEntry );
+_roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "itemsBackPackRS",""] call BIS_fnc_returnConfigEntry );
 _roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "arsenal",""] call BIS_fnc_returnConfigEntry );
+
 
 // handle terminal
 private _gps = [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "terminal",""] call BIS_fnc_returnConfigEntry;
-if (_gps != "") then {
-	if (_gps in ["terminal_t1","terminal_t2","terminal_t3"]) then {	
-		if (isClass(configFile >> "cfgPatches" >> "cTab")) then {
-			_gps = format ["ctab_%1",_gps];			
-		};
-		_gps = ([missionConfigFile >> "CfgFactionEquipment" >> _gps] call BIS_fnc_returnConfigEntry);
-	};
-	_roleItems pushBack _gps;
+if (isClass(configFile >> "cfgPatches" >> "cTab") ) then {
+	_gps = ([missionConfigFile >> "CfgFactionEquipment"  >> _unitLoadOut >> "terminalCTab",""] call BIS_fnc_returnConfigEntry);
 };
+_roleItems pushBack _gps;
 
 // handle SR radios
 private _radio = [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "radio",""] call BIS_fnc_returnConfigEntry;
-if (_radio != "") then {
-	if (isClass(configFile >> "cfgPatches" >> "task_force_radio")) then {
-		_radio = ([missionConfigFile >> "CfgFactionEquipment" >> "tfar_radio"] call BIS_fnc_returnConfigEntry);
-	};
-	if (isClass(configFile >> "cfgPatches" >> "acre_main")) then {
-		_radio = ([missionConfigFile >> "CfgFactionEquipment" >> "acre_radio"] call BIS_fnc_returnConfigEntry);
-	};
-	_roleItems pushBack _radio;
+if (isClass(configFile >> "cfgPatches" >> "task_force_radio")) then {
+	_radio = [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "radioTFAR",""] call BIS_fnc_returnConfigEntry;
+	_roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "longRangeTFAR",""] call BIS_fnc_returnConfigEntry );
 };
-
-// handle backpacks
-private _pack = ([missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "backpack","",[]] call BIS_fnc_returnConfigEntry);
-if ((count _pack) > 0) then {
-	{
-		if (_x in ["backpack_std","backpack_med","backpack_big"]) then {		
-			private _packArray = ([missionConfigFile >> "CfgFactionEquipment" >> _x] call BIS_fnc_returnConfigEntry);
-			_roleItems pushBack _packArray;	   
-		} else {
-			_roleItems pushBack _x;
-		};
-	} forEach _pack;
+if (isClass(configFile >> "cfgPatches" >> "acre_main")) then {
+	_radio = [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "radioACRE",""] call BIS_fnc_returnConfigEntry;
+	_roleItems pushback ( [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut >> "longRangeACRE",""] call BIS_fnc_returnConfigEntry );
 };
+_roleItems pushBack _radio;
 
 _roleItems = flatten _roleItems;
 _roleItems = _roleItems - [""];
 
 _arsenalItems = [];
+// Collect all Classnames from CfgFactionEquipment
+private _cfgNames = [];
+private _configArr = configProperties [missionConfigFile >> "CfgfactionEquipment"];
+
 {
-	// entry is string -> check CfgFactionEquipment for items
-	if (_x isEqualType "") then {
-		private _cfgFaction = ([missionConfigFile >> "CfgFactionEquipment", _x, ""] call BIS_fnc_returnConfigEntry);		
-		if (_cfgFaction isEqualType []) then {
-			_arsenalItems append _cfgFaction;
-		} else {
-			if (_x != "") then {
-				_arsenalItems pushBack _x;
+	_cfgNames pushback (configName _x);
+}forEach _configArr;
+
+{
+	_loopItem = _x;
+	if (_loopItem isEqualType "") then {
+		if (_loopItem in _cfgNames) then {
+			private _cfgFaction = ([missionConfigFile >> "CfgFactionEquipment", _loopItem, ""] call BIS_fnc_returnConfigEntry);
+			if (_cfgFaction isEqualType []) then {
+				_cfgFaction = flatten _cfgFaction;
+				_cfgFaction = _cfgFaction - [""];
+				{
+					if (_x isEqualType "") then {
+						_arsenalItems pushBack _x;
+					};
+				}forEach _cfgFaction;
+			} else {
+				if (_x != "") then {
+					_arsenalItems pushBack _x;
+				};
 			};
-		};				
-	};		
+		}
+		else {
+			_arsenalItems pushBack _x;
+		};
+	};
 }forEach _roleItems;
 
 _arsenalItems = flatten _arsenalItems;

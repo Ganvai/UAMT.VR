@@ -17,24 +17,38 @@ params ["_unitLoadOut","_value","_default"];
 
 private _ret = []; // return array
 
-// get cfg from loadout
-private _cfgEntry = ([missionConfigFile >> "CfgLoadouts" >> _unitLoadOut, _value, _default] call BIS_fnc_returnConfigEntry);	
+// Collect all Classnames from CfgFactionEquipment
+private _cfgNames = [];
+private _configArr = configProperties [missionConfigFile >> "CfgfactionEquipment"];
 
 {
-	// entry is string -> check CfgFactionEquipment for items
+	_cfgNames pushback (configName _x);
+}forEach _configArr;
+
+// Get all Items from the CFGLoadout entry
+private _cfgEntry = ([missionConfigFile >> "CfgLoadouts" >> _unitLoadOut, _value, _default] call BIS_fnc_returnConfigEntry);	
+
+// Loop over all returned Items
+{
+	// Check if entry is a string and its not empty
 	if (_x isEqualType "") then {
-		private _cfgFaction = ([missionConfigFile >> "CfgFactionEquipment", _x, _default] call BIS_fnc_returnConfigEntry);		
-		if (_cfgFaction isEqualType []) then {
+
+		if (_x in _cfgNames) then {
+			// Get the Entry from CfgFactionEquipment
+			private _cfgFaction = ([missionConfigFile >> "CfgFactionEquipment", _x, _default] call BIS_fnc_returnConfigEntry);
 			_ret append _cfgFaction;
-		} else {
+		}
+		else {
+			// _x is a String that is not "" and not in CfgFactionEquipment so it must be a regular Item-Class
+			// Add that Item to return array
 			if (_x != "") then {
 				_ret pushBack _x;
 			};
-		};				
-	};		
+		};
+	};
 	
 	// entry is array -> add it
-	if (_x isEqualType []) then {			
+	if (_x isEqualType []) then {
 		_ret pushBack _x;
 	};
 } forEach _cfgEntry;
