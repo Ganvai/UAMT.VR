@@ -569,12 +569,7 @@ class CfgFunctions
 			
 			class welcomeMessage{};
 			
-			//Loadout Functions
-			class loadoutApply{};
-			class loadoutArsenal{};
-			class loadoutCreate{};
-			class loadoutGetValue{};
-			class loadoutTake{};
+
 			
 			//Supply Crate Functions
 			class getItemMass{};
@@ -599,6 +594,21 @@ class CfgFunctions
 		};
 	};
 	
+	class UAMTlo
+	{
+		tag= "UAMTlo";
+		class UAMTloadoutFunctions {
+			file = "scripts\UAMTScripts\loadouts";
+
+			//Loadout Functions
+			class loadoutApply{};
+			class loadoutArsenal{};
+			class loadoutCreate{};
+			class loadoutGetValue{};
+			class loadoutTake{};
+		}
+
+	};
 	class UAMTvls
 	{
 	

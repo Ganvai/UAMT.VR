@@ -127,8 +127,8 @@ waitUntil{!isNull(player)};
 //------------------------------------------------------------------
 _playerLoadout = player getVariable "loadout";
 
-_loadoutArr = [_playerLoadout] call UAMT_fnc_loadoutCreate;
-[player,_loadoutArr] spawn UAMT_fnc_loadoutApply;
+_loadoutArr = [_playerLoadout] call UAMTlo_fnc_loadoutCreate;
+[player,_loadoutArr] spawn UAMTlo_fnc_loadoutApply;
 
 //------------------------------------------------------------------
 //------------------------------------------------------------------
@@ -235,7 +235,7 @@ _base_menu = ["Base Menu","Base Menu","images\Logo.paa",{},_conBaseMenu] call ac
 
 //Add Armory to ACE Menu GR Base
 if (getMissionConfigValue "allowArmory" == "true") then {
-	_armory = ["Armory","Armory","a3\ui_f\data\igui\cfg\cursors\iconrearmat_ca.paa",{call UAMT_fnc_loadoutArsenal},_conBaseMenu] call ace_interact_menu_fnc_createAction;
+	_armory = ["Armory","Armory","a3\ui_f\data\igui\cfg\cursors\iconrearmat_ca.paa",{call UAMTlo_fnc_loadoutArsenal},_conBaseMenu] call ace_interact_menu_fnc_createAction;
 	[(typeOf player), 1, ["ACE_SelfActions","Base Menu"], _armory] call ace_interact_menu_fnc_addActionToClass;
 };
 
