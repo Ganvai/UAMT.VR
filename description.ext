@@ -606,9 +606,12 @@ class CfgFunctions
 			class loadoutCreate{};
 			class loadoutGetValue{};
 			class loadoutTake{};
+			class loadoutGetAllRoleItems{};
+			class loadoutGetModSpecifics{};
 		}
 
 	};
+
 	class UAMTvls
 	{
 	

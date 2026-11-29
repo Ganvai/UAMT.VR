@@ -423,10 +423,10 @@ class CfgLoadouts {
 		
 		map 	= "ItemMap"; 	// String ItemMap
 		terminal= "itemGPS"; 	// String
-		terminalCTab = "";
+		terminalCTab = "ItemMicroDAGR";
 		radio 	= "ItemRadio"; 	// String
-		radioTFAR = "";
-		radioACRE = "";
+		radioTFAR = "TFAR_anprc152";
+		radioACRE = "ACRE_PRC152";
 		compass = "ItemCompass"; // String
 		watch 	= "ACE_Altimeter"; // String		
 		nvgs 	= "NVGoggles";	 // String
@@ -487,7 +487,7 @@ class CfgLoadouts {
 			"arifle_MXC_khk_F"
 		};
         insignia[] = {"CTRG"};	// Array
-		
+
 		ace_isMedic = 0; 		// 0 | 1 | 2
 		ace_isEngineer = 0;		// 0 | 1 | 2
 		ace_isEOD = false;		// true | false
@@ -791,6 +791,7 @@ class CfgLoadouts {
 	//------------------------------------------------------------------------
     class Squadleader: Rifleman {
 		binocs 	= "Rangefinder";
+		terminalCTab = "ItemAndroid";
 		itemsVest[] = {
 			"san_t1_v",
 			{"SmokeShellGreen",2},
@@ -807,6 +808,7 @@ class CfgLoadouts {
 	//------------------------------------------------------------------------
     class Groupleader: Rifleman {
 		binocs 	= "Laserdesignator";
+		terminalCTab = "ItemcTab";
 		itemsUniformRS[] = {
 			{"Laserbatteries",2}
 		};
@@ -820,6 +822,10 @@ class CfgLoadouts {
 			{"30Rnd_65x39_caseless_mag_Tracer",1},
 			{"SmokeShell",2}
 		};
+
+		// Longrange Items for Radio mods
+		longRangeTFAR = "TFAR_rt1523g_big";
+		longRangeACRE = "ACRE_PRC117F";
     };
 	
 	//------------------------------------------------------------------------
