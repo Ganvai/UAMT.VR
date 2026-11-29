@@ -38,10 +38,11 @@ _ctrlGroupFil lbSetValue [0,999];
 
 _ctrlGroupFil lbSetCurSel 0;
 
-// TODO call sppDialog_fnc_Boxes
+// Create Box List Entries
+
 _ctrlBox = _display displayCtrl 105;
 
-_boxArray = ["Box_NATO_Ammo_F","Box_NATO_Grenades_F","Box_NATO_Wps_F","Box_NATO_WpsLaunch_F","Box_NATO_WpsSpecial_F","Box_NATO_Support_F","Box_NATO_Equip_F","Box_NATO_Uniforms_F","B_supplyCrate_F","Box_NATO_AmmoVeh_F"];
+_boxArray = ([missionConfigFile >> "CfgSupplyPoint", "sppBoxes", []] call BIS_fnc_returnConfigEntry);
 
 {
 	_index = _ctrlBox lbAdd (getText (configFile >> "CfgVehicles" >> _x >> "displayName"));
@@ -53,9 +54,27 @@ _boxArray = ["Box_NATO_Ammo_F","Box_NATO_Grenades_F","Box_NATO_Wps_F","Box_NATO_
 
 _ctrlBox lbSetCurSel 0;
 
+_ctrlPresets = _display displayCtrl 120;
 
-// TODO init KeyboardShortcuts = ARROWLEFT + 1 / SHIFT+ARROWLEFT + 10 / ARROWRIGHT - 1 / SHIFT+ARROWRIGHT - 10
+_availablePresets = ([missionConfigFile >> "CfgSupplyPoint", "availablePresets", []] call BIS_fnc_returnConfigEntry);
 
+_index = _ctrlPresets lbAdd ("No Preset");
+_ctrlPresets lbSetData [_index,"No Preset"];
+_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
+_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
+_ctrlPresets lbSetPicture [_index, ""];
 
-// Create Empty Default Box in Background
+{
+	// Get all data from Preset class
+	_presetName = ([missionConfigFile >> "CfgSupplyPoint" >> _x, "Name", ""] call BIS_fnc_returnConfigEntry);
+	_presetBox = ([missionConfigFile >> "CfgSupplyPoint" >> _x, "Box", ""] call BIS_fnc_returnConfigEntry);
 
+	_index = _ctrlPresets lbAdd (_presetName);
+	_ctrlPresets lbSetData [_index,_x];
+	_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
+	_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
+	_ctrlPresets lbSetPicture [_index, (getText (configFile >> "CfgVehicles" >> _presetBox >> "editorPreview"))];
+
+}forEach _availablePresets;
+
+_ctrlPresets lbSetCurSel 0;

@@ -20,7 +20,7 @@ factionPath = "Nato-2035-Rework";
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 
-class CfgRoles {	
+class CfgRoles {
 	roles[] = {
 		{"Rifleman","Rifleman",0,{"ALL"}},
 		{"Grenadier","Grenadier",3,{"Alpha"}},
@@ -642,7 +642,6 @@ class CfgLoadouts {
 	//			AA-Assistant
 	//------------------------------------------------------------------------
     class AAAssistant: Rifleman {
-		backpack[]  = {"backpack_med"};
 		itemsBackPack[] = {
 			{"Titan_AA",1}
 		};
@@ -693,7 +692,6 @@ class CfgLoadouts {
 	//			EOD
 	//------------------------------------------------------------------------
     class EOD: Rifleman {
-		backpack[]  = {"backpack_med"};
 		itemsVest[] = {
 			"san_t1_v",
 			{"30Rnd_65x39_caseless_mag",4},
@@ -1038,5 +1036,47 @@ class CfgLoadouts {
 	//------------------------------------------------------------------------
 	class AVcommander: AVcrew {
 		terminalCTab= "terminal_t2";
+	};
+};
+
+//------------------------------------------------------------------------
+//			Supply Point Config
+//------------------------------------------------------------------------
+
+class CfgSupplyPoint {
+
+	// All Boxes that are available in the Supply Point
+	sppBoxes[] = {
+		"Box_NATO_Ammo_F",
+		"Box_NATO_Grenades_F",
+		"Box_NATO_Wps_F",
+		"Box_NATO_WpsLaunch_F",
+		"Box_NATO_WpsSpecial_F",
+		"Box_NATO_Support_F",
+		"Box_NATO_Equip_F",
+		"Box_NATO_Uniforms_F",
+		"B_supplyCrate_F",
+		"Box_NATO_AmmoVeh_F"
+	};
+
+	// All Presets that are available - Use Class Names!!!
+	availablePresets[] = {"preset1","preset2"};
+
+	class preset1 {
+		name = "Preset 1";
+		box = "Box_NATO_Ammo_F";
+		items[] = {
+			{"9Rnd_45ACP_Mag",1},
+			{"ACE_HandFlare_Green",1},
+			{"30Rnd_65x39_caseless_mag",1}
+		};
+	};
+
+	class preset2 {
+		name = "Preset 2";
+		box = "Box_EAF_AmmoOrd_F";
+		items[] = {
+			{"SmokeShellGreen",2},
+		};
 	};
 };

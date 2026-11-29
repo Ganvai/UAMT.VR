@@ -275,6 +275,28 @@ class sppDialog
 			onLBSelChanged = "call sppDialog_fnc_createBox";
 		};
 		
+		class PresetSelect: BoxSelect
+		{
+			type = 4;
+			idc = 120;
+			x = safeZoneX + safeZoneW * 0.668;
+			y = safeZoneY + safeZoneH * 0.805;
+			tooltip = "Select a premade Preset. You can still edit its contents or the box.";
+			onLBSelChanged = "";
+		};
+
+		class BtnPreset: BtnClose
+		{
+			type = 1;
+			idc = 121;
+			x = safeZoneX + safeZoneW * 0.618;
+			y = safeZoneY + safeZoneH * 0.805;
+			w = safeZoneW * 0.045;
+			h = safeZoneH * 0.025;
+			text = "Load Preset";
+			action = "call sppDialog_fnc_loadPreset";
+		};
+
 		class Weight
 		{
 			type = 0;

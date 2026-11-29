@@ -19,5 +19,6 @@ class sppDialog
 		class getBox {};
 		class closeSupplyPoint {};
 		class initSupplyPoint {};
+		class loadPreset {};
 	}; 
 };
