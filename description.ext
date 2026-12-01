@@ -525,6 +525,7 @@ class CfgFunctions
 	#include "Dialogs\sdpDialog\sdpDialogConfig.hpp"
 	#include "Dialogs\insDialog\insDialogConfig.hpp"
 	#include "Dialogs\sppDialog\sppDialogConfig.hpp"
+	#include "Dialogs\textInputDialog\textInputDialogConfig.hpp"
 	
 	class UAMT
 	{

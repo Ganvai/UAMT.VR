@@ -45,3 +45,6 @@
 #include "insDialog\insDialogHeloPaper.hpp"
 #include "insDialog\insDialogHALOPaper.hpp"
 
+
+//Standard Dialogs
+#include "textInputDialog\textInputDialog.hpp"
