@@ -130,7 +130,7 @@ class sppDialog
 			h = safeZoneH * 0.035;
 			sizeEx = "0.03 / (getResolution select 5)";
 			text = "Get Cargo Crate";
-			action = "call sppDialog_fnc_getBox";
+			action = "spawn sppDialog_fnc_getBox";
 		};
 		
 		
@@ -282,19 +282,19 @@ class sppDialog
 			x = safeZoneX + safeZoneW * 0.668;
 			y = safeZoneY + safeZoneH * 0.805;
 			tooltip = "Select a premade Preset. You can still edit its contents or the box.";
-			onLBSelChanged = "";
+			onLBSelChanged = "call sppDialog_fnc_loadPreset";
 		};
 
 		class BtnPreset: BtnClose
 		{
 			type = 1;
 			idc = 121;
-			x = safeZoneX + safeZoneW * 0.618;
+			x = safeZoneX + safeZoneW * 0.614;
 			y = safeZoneY + safeZoneH * 0.805;
-			w = safeZoneW * 0.045;
+			w = safeZoneW * 0.05;
 			h = safeZoneH * 0.025;
-			text = "Load Preset";
-			action = "call sppDialog_fnc_loadPreset";
+			text = "Save As Preset";
+			action = "spawn sppDialog_fnc_savePreset";
 		};
 
 		class Weight

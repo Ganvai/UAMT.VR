@@ -54,27 +54,5 @@ _boxArray = ([missionConfigFile >> "CfgSupplyPoint", "sppBoxes", []] call BIS_fn
 
 _ctrlBox lbSetCurSel 0;
 
-_ctrlPresets = _display displayCtrl 120;
-
-_availablePresets = ([missionConfigFile >> "CfgSupplyPoint", "availablePresets", []] call BIS_fnc_returnConfigEntry);
-
-_index = _ctrlPresets lbAdd ("No Preset");
-_ctrlPresets lbSetData [_index,"No Preset"];
-_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
-_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
-_ctrlPresets lbSetPicture [_index, ""];
-
-{
-	// Get all data from Preset class
-	_presetName = ([missionConfigFile >> "CfgSupplyPoint" >> _x, "Name", ""] call BIS_fnc_returnConfigEntry);
-	_presetBox = ([missionConfigFile >> "CfgSupplyPoint" >> _x, "Box", ""] call BIS_fnc_returnConfigEntry);
-
-	_index = _ctrlPresets lbAdd (_presetName);
-	_ctrlPresets lbSetData [_index,_x];
-	_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
-	_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
-	_ctrlPresets lbSetPicture [_index, (getText (configFile >> "CfgVehicles" >> _presetBox >> "editorPreview"))];
-
-}forEach _availablePresets;
-
-_ctrlPresets lbSetCurSel 0;
+call sppDialog_fnc_createBox;
+call sppDialog_fnc_getPresets;
