@@ -17,6 +17,8 @@ factionPath = "Nato-2035-Rework";
 // Roles format is {"Role-Name","Loadout Class"}
 // "Role-Name" 		-> STRING -> display Role Name in Loadout-Dialog; special characters and space allowed
 // "Loadout Class" 	-> STRING -> Loadout Class that is to be applied
+// "Acces Level"	-> NUMBER -> Access level for Units
+// "Group Limit"	-> STRING ARRAY -> Limits Loadout availability to Groups
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 
@@ -49,7 +51,7 @@ class CfgRoles {
 		{"Pilot","Pilot",0,{"X-Ray","Whisky"}},
 		{"Fighter-Pilot","FighterPilot",0,{"X-Ray","Whisky"}},
 		{"AV Crew","AVcrew",0,{"Badger"}},
-		{"AV Commander","AVcommander",0,{"Badger"}},
+		{"AV Commander","AVcommander",0,{"Badger"}}
 	};
 };
 
