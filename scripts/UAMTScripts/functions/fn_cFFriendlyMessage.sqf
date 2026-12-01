@@ -54,4 +54,4 @@ if (getMissionConfigValue "supportCustomAudio" == "false") then {
 
 _messageText = format ["%1 Suspect: %2",_messageText, (name _killer)];
 
-[_messageText,_id,_messageAudio,side _killer,1,"fffff","PLAIN DOWN"] call UAMT_fnc_quickMsg;
+[_messageText,_id,_messageAudio,side _killer,1,"ffffff","PLAIN DOWN"] call UAMT_fnc_quickMsg;
