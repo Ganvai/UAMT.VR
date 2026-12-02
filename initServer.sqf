@@ -736,6 +736,54 @@ if (getMissionConfigValue "rifFeature" == "true") then {
 	}forEach entities "CAManBase";
 };
 
+//------------------------------------------------------------------
+//------------------------------------------------------------------
+//
+//				Destroy Buildings
+//
+//------------------------------------------------------------------
+//------------------------------------------------------------------
+
+if (getMissionConfigValue "destroyBuildingsFeature" == "true") then {
+	_allMapMarkers = allMapMarkers;
+
+	{
+		if ( (_x find "mrkGBreak") != -1 ) then {
+			private _building = nearestBuilding (getMarkerPos _x);
+
+			private _allHitPoints = getAllHitPointsDamage _building;
+			private _windowHits = _allHitPoints select 0 select {
+				"glass" in toLower _x || "window" in toLower _x
+			};
+			{
+				_building setHitPointDamage [_x, 1];
+			} forEach _windowHits;
+			deleteMarker _x;
+		};
+
+		if ( (_x find "mrkBBreak") != -1 ) then {
+
+			_txt = markerText _x;
+			_nmb = 0;
+
+			if !(_txt isEqualTo "") then {
+				_nmb = parseNumber _txt;
+			};
+
+			private _building = nearestBuilding (getMarkerPos _x);
+
+			switch (_nmb) do {
+				case 1 : {_building setHitpointDamage ["Hitzone_1_hitpoint",1,false];};
+				case 2 : {_building setHitpointDamage ["Hitzone_2_hitpoint",1,false];};
+				case 12 : {_building setHitpointDamage ["Hitzone_1_hitpoint",1,false];_building setHitpointDamage ["Hitzone_2_hitpoint",1,false];};
+				default {_building setDamage [1,false]};
+			};
+
+			deleteMarker _x;
+		};
+	}forEach allMapMarkers;
+};
+
 
 //------------------------------------------------------------------
 //------------------------------------------------------------------

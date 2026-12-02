@@ -635,6 +635,29 @@ rifChance = 0.5;				// Chance a vehicle has an IED in %. 1 means every vehicle, 
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 //
+//					Destroy Buildings
+//
+// Sadly, the Edit Terrain Module in Eden is buggy in MP
+// I build a little, easy to handle alternative for Mission Makers
+// Just put an empty map marker on the building you want to destroy
+// and name it "mrkBBreak_1" (the number doesn't matter).
+// Put in the text the stage of destruction you want
+// 1 - Hitzone One destroyed
+// 2 - Hitzone Two destroyed
+// 12 - Both Sides destroyed
+// 0 - Building destroyed
+//
+// If you only want to destroy the windows (because AI won't shoot
+// through windows) name the Marker "mrkGBreak_1" (number doesn't
+// matter again). This doesn't need a text, it will just destroy
+// all windows.
+//------------------------------------------------------------------
+//------------------------------------------------------------------
+destroyBuildingsFeature = true;
+
+//------------------------------------------------------------------
+//------------------------------------------------------------------
+//
 //					Welcome  Message
 //
 // Shows a GUI Welcome MEssage that gives an Overview over the 
