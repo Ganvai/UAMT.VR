@@ -1068,7 +1068,7 @@ class CfgSupplyPoint {
 	};
 
 	// All Presets that are available - Use Class Names!!!
-	availablePresets[] = {"preset1","preset2"};
+	availablePresets[] = {"preset1","preset2","preset3","preset4","preset5","preset6"};
 
 	class preset1 {
 		name = "Preset 1";
@@ -1082,6 +1082,42 @@ class CfgSupplyPoint {
 
 	class preset2 {
 		name = "Preset 2";
+		box = "Box_EAF_AmmoOrd_F";
+		items[] = {
+			{"SmokeShellGreen",2},
+		};
+	};
+
+	class preset3 {
+		name = "Preset 3";
+		box = "Box_NATO_Ammo_F";
+		items[] = {
+			{"9Rnd_45ACP_Mag",1},
+			{"ACE_HandFlare_Green",1},
+			{"30Rnd_65x39_caseless_mag",1}
+		};
+	};
+
+	class preset4 {
+		name = "Preset 4";
+		box = "Box_EAF_AmmoOrd_F";
+		items[] = {
+			{"SmokeShellGreen",2},
+		};
+	};
+
+	class preset5 {
+		name = "Preset 5";
+		box = "Box_NATO_Ammo_F";
+		items[] = {
+			{"9Rnd_45ACP_Mag",1},
+			{"ACE_HandFlare_Green",1},
+			{"30Rnd_65x39_caseless_mag",1}
+		};
+	};
+
+	class preset6 {
+		name = "Preset 6";
 		box = "Box_EAF_AmmoOrd_F";
 		items[] = {
 			{"SmokeShellGreen",2},
