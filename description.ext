@@ -653,4 +653,18 @@ class CfgFunctions
 			class hfsScripted {};
 		};
 	};
+
+	class UAMTcm
+	{
+		tag="UAMTcm";
+		class UAMTcmFunctions
+		{
+			file = "scripts\UAMTScripts\cinematicVehicleMode";
+
+			class cVmInit {};
+			class spawnCinematicMode {};
+			class cinematicModeLand {};
+			class cinematicModeAir {};
+		};
+	};
 };

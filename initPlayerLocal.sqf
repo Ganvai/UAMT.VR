@@ -739,6 +739,21 @@ if (getMissionConfigValue "radiocodefeature" == "true") then {
 	[_radioAccess] execVM "scripts\UAMTScripts\RadioCode\RadiocodeMenu.sqf";
 };
 
+//------------------------------------------------------------------
+//------------------------------------------------------------------
+//
+//					Cinematic Vehicle Mode
+//
+//------------------------------------------------------------------
+//------------------------------------------------------------------
+if (getMissionConfigValue "cinematicVehicleMode" == "true") then {
+
+	//
+	_cVmCondition = { !(isNull objectParent player) };
+	_cVm = ["Cinematic Mode","Cinematic Mode","a3\ui_f\data\igui\cfg\cursors\iconrearmat_ca.paa",{call UAMTcm_fnc_cVmInit},_cVmCondition] call ace_interact_menu_fnc_createAction;
+	[(typeOf player), 1, ["ACE_SelfActions"], _cVm] call ace_interact_menu_fnc_addActionToClass;
+
+};
 
 //------------------------------------------------------------------
 //------------------------------------------------------------------

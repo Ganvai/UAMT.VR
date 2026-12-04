@@ -43,6 +43,7 @@ endAllDead = false;					// When activated ends the Mission when every player is 
 
 paperInterface = false;				// Switches the User Interface from Tablet to Clipboard and paper map. Works better for "olden times" settings.
 
+cinematicVehicleMode = true;		// Gives players in vehicles that are cargo seats the option to get a cinematic view during the drive.
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 //
