@@ -513,8 +513,10 @@ class CfgDebriefing
 
 class CfgFunctions
 {
-	#include "Dialogs\teleportDialog\teleportconfig.hpp"
+	#include "Dialogs\teleportDialog\teleportDialogconfig.hpp"
 	#include "Dialogs\artDialog\artDialogConfig.hpp"
+	#include "Dialogs\baseMenuDialog\baseMenuDialogConfig.hpp"
+	#include "Dialogs\loadoutDialog\loadoutDialogConfig.hpp"
 	#include "MissionSpecifics\missionCFGFunctions.hpp"
 	#include "Dialogs\doorkeypad\doorkeypad_config.hpp"
 

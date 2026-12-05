@@ -3,8 +3,14 @@
 #include "tempDialogPaper.hpp"
 #include "tempDialogTablet.hpp"
 
-#include "loadoutDialog\LoadoutDialog.hpp" 
-#include "teleportDialog\TeleportDialog.hpp"
+#include "baseMenuDialog\baseMenuDialogTablet.hpp"
+#include "baseMenuDialog\baseMenuDialogPaper.hpp"
+
+#include "loadoutDialog\loadoutDialogTablet.hpp"
+#include "loadoutDialog\loadoutDialogPaper.hpp"
+
+#include "teleportDialog\TeleportDialogTablet.hpp"
+#include "teleportDialog\TeleportDialogPaper.hpp"
 
 #include "timeDialog\timeDialogTablet.hpp"
 #include "timeDialog\timeDialogPaper.hpp"
@@ -48,3 +54,4 @@
 
 //Standard Dialogs
 #include "textInputDialog\textInputDialog.hpp"
+

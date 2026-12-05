@@ -1,7 +1,7 @@
-_index = lbCurSel 1000;
+_index = lbCurSel 100;
 
 // Get the group Variable from String from listbox
-_group = displayCtrl 1000 getVariable "groups" select _index;
+_group = displayCtrl 100 getVariable "groups" select _index;
 
 //Get a unit from the group to teleport to
 _target = units _group select 0;

@@ -4,7 +4,7 @@ _groups = [];
 	_groups pushBackUnique (group _x);
 }forEach allPlayers;
 
-_ctrl = displayCtrl 1000;
+_ctrl = displayCtrl 100;
 _ctrl setVariable ["groups", _groups];
 
 {

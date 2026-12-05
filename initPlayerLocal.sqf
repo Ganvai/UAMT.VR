@@ -230,34 +230,8 @@ if (getMissionConfigValue "mCC" == "true") then {
 _conBaseMenu = {player distance2D base < 100 || missionstarted == false};
 
 // Creating a Sub Menu Category Base with Logo
-_base_menu = ["Base Menu","Base Menu","images\Logo.paa",{},_conBaseMenu] call ace_interact_menu_fnc_createAction;
+_base_menu = ["Base Menu","Base Menu","images\Logo.paa",{call UAMTbmd_fnc_baseMenuCreateDialog},_conBaseMenu] call ace_interact_menu_fnc_createAction;
 [(typeOf player), 1, ["ACE_SelfActions"], _base_menu] call ace_interact_menu_fnc_addActionToClass;
-
-//Add Armory to ACE Menu GR Base
-if (getMissionConfigValue "allowArmory" == "true") then {
-	_armory = ["Armory","Armory","a3\ui_f\data\igui\cfg\cursors\iconrearmat_ca.paa",{call UAMTlo_fnc_loadoutArsenal},_conBaseMenu] call ace_interact_menu_fnc_createAction;
-	[(typeOf player), 1, ["ACE_SelfActions","Base Menu"], _armory] call ace_interact_menu_fnc_addActionToClass;
-};
-
-//Add Teleport to ACE Base Menu
-if (getMissionConfigValue "allowTeleport" == "true") then {
-	_teleport_action = ["Teleporter","Teleporter","a3\modules_f_tacops\data\civilianpresenceunit\icon32_ca.paa",{ _teleportDialog = createDialog "teleportDialog";},_conBaseMenu] call ace_interact_menu_fnc_createAction;
-	[(typeOf player), 1, ["ACE_SelfActions","Base Menu"], _teleport_action] call ace_interact_menu_fnc_addActionToClass;
-};
-
-//Add Loadout Menu to ACE Base Menu
-if (getMissionConfigValue "allowLoadouts" == "true") then {
-	_loadout_action = ["Loadouts","Loadouts","z\ace\addons\nametags\ui\icon_position_ffv.paa",{ _loadoutDialog = createDialog "loadoutDialog";},_conBaseMenu] call ace_interact_menu_fnc_createAction;
-	[(typeOf player), 1, ["ACE_SelfActions","Base Menu"], _loadout_action] call ace_interact_menu_fnc_addActionToClass;
-};
-
-_reset_loadout = ["Reset Loadout","Reset Loadout","a3\modules_f\data\iconrespawn_ca.paa",{ 	
-	private _loadoutArr = [(player getVariable ["loadout", ""])] call UAMT_fnc_loadoutCreate;
-	[player,_loadoutArr] spawn UAMT_fnc_loadoutApply;
-},_conBaseMenu] call ace_interact_menu_fnc_createAction;
-[(typeOf player), 1, ["ACE_SelfActions","Base Menu"], _reset_loadout] call ace_interact_menu_fnc_addActionToClass;
-
-
 
 
 //------------------------------------------------------------------
