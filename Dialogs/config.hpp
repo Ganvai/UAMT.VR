@@ -6,6 +6,9 @@
 #include "baseMenuDialog\baseMenuDialogTablet.hpp"
 #include "baseMenuDialog\baseMenuDialogPaper.hpp"
 
+#include "supportMenuDialog\supportMenuDialogTablet.hpp"
+#include "supportMenuDialog\supportMenuDialogPaper.hpp"
+
 #include "loadoutDialog\loadoutDialogTablet.hpp"
 #include "loadoutDialog\loadoutDialogPaper.hpp"
 

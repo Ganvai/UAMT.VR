@@ -139,6 +139,8 @@ aceDmgCnfg = 1; 	// Unit Damage Threshhold for ACE Medical
 // 
 //------------------------------------------------------------------
 //------------------------------------------------------------------
+// Defines who can call in Support functions. Can be groupIDs, a role name, a player variable or everything at once
+supportAccess[] = {"TOC","JTAC","Groupleader"};
 
 //------------------------------------------------------------------
 //					UAMT Message Config
@@ -146,10 +148,24 @@ aceDmgCnfg = 1; 	// Unit Damage Threshhold for ACE Medical
 // All Support features in the UAMT have custom messages as text and
 // with audio messages in english.
 //------------------------------------------------------------------
-supportMessages = true;			// Activate/Deactivate audio messages for all UAMT support functions. Not recommended as important informations for players will be lost.
-supportControlName = "TOC";		//The Name that is shown in Radio Messages from all Support Functions from UAMT. Something like TOC, Oberkommando, CO or whatever you come up with.
-supportCustomAudio = true;		//Plays Custom Audio messages. If you don't like them, set it to false. It will still send Status Reports,
-									//but just with generic radio chatter sound. And no, there will be no translations to other languages. English was hard enough XD.
+// Activate/Deactivate audio messages for all UAMT support functions. Not recommended as important informations for players will be lost.
+supportMessages = "true";
+
+// The Name that is shown in Radio Messages from all Support Functions from UAMT. Something like TOC, Oberkommando, CO or whatever you come up with.
+supportControlName = "TOC";
+
+// Sets audio notification for messages from the support function.
+// "custom": plays custom voice line radio messages (english only)
+// "generic": plays a generic radio message from Arma
+// "vibration": plays a little buzzer sound with the message
+// "silent": plays no audio cue at all. Messages will still appear on players screens who are in supportMessageList
+supportMessageAudio = "true";
+
+// Defines who will get the Support messages. Can be
+// "ALL" for all players
+// "CALLER" for just the one who called the support in
+// "ACCESS" for all who are in supportAccess
+supportMessageList = "ALL";
 
 //------------------------------------------------------------------
 //------------------------------------------------------------------
@@ -226,24 +242,6 @@ insCarVeh[] = {"insCar_1","insCar_2","insCar_3","insCar_4"}; // Array of Cars fo
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 //
-//					Casualty Feature
-//
-// Marks positions of killed Civilians (or friendlies if enabled)
-// including the shooters name.
-// Also gives audio and text messages with shooter name
-// 
-// Will use Support Audio Configs for messages.
-//------------------------------------------------------------------
-//------------------------------------------------------------------
-cFcivil = true; // Enables/Disables the Killed Civilian Feature
-cFfriendlies = true; // Enables messages when killing friendlys
-cFFriendlySides[] = {"west","independent"};	// Sides which are considered friendlies.
-											// Available sides: "west","east","indipendent"
-
-
-//------------------------------------------------------------------
-//------------------------------------------------------------------
-//
 // 						Supply Point Feature
 //
 // Activates the Supply Point Feature. Makes it possible to spawn
@@ -269,8 +267,6 @@ supplyPoints[]		= {						//Defines Objects that offer Supply Crate Spawn. Is a m
 						90},	  				//Direction relative to the Object. For example, if you want to spawn the crate at the back of a Truck, this should be 180
 						{supplypointMobile,7,180}
 					};
-
-
 
 //------------------------------------------------------------------
 //------------------------------------------------------------------
@@ -581,6 +577,24 @@ hfsRespawn = false;				// Enable respawn for lost helicopters. If false, the fir
 hfsRoles[] = {JTAC,Groupleader};	// Roles that can call in Heli Fire Support
 hfsRolesCMDR[] = {TOC,JTAC};			// Roles that can call in a Heli Fire Support from and to everywhere via Interface and map marker. Very powerful, meant for high ranking officers not at the front lines.
 hfsNoFireZones[] = {noFireZone_1};	// Areas where Heli Fire Support is prohibited. Place an area on the map and give it a variable name. Enter the variable name here. It doesn't matter if area is visible or not.
+
+
+//------------------------------------------------------------------
+//------------------------------------------------------------------
+//
+//					Casualty Feature
+//
+// Marks positions of killed Civilians (or friendlies if enabled)
+// including the shooters name.
+// Also gives audio and text messages with shooter name
+//
+// Will use Support Audio Configs for messages.
+//------------------------------------------------------------------
+//------------------------------------------------------------------
+cFcivil = true; // Enables/Disables the Killed Civilian Feature
+cFfriendlies = true; // Enables messages when killing friendlys
+cFFriendlySides[] = {"west","independent"};	// Sides which are considered friendlies.
+// Available sides: "west","east","indipendent"
 
 
 //-----------------------------------------------------------------------

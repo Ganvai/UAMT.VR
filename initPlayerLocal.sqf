@@ -220,7 +220,7 @@ if (getMissionConfigValue "mCC" == "true") then {
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 //
-//					Base Menu
+//					Available Menues
 //
 //------------------------------------------------------------------
 //------------------------------------------------------------------
@@ -230,9 +230,27 @@ if (getMissionConfigValue "mCC" == "true") then {
 _conBaseMenu = {player distance2D base < 100 || missionstarted == false};
 
 // Creating a Sub Menu Category Base with Logo
-_base_menu = ["Base Menu","Base Menu","images\Logo.paa",{call UAMTbmd_fnc_baseMenuCreateDialog},_conBaseMenu] call ace_interact_menu_fnc_createAction;
+_base_menu = ["Base Menu","Base Menu","images\Clan-Logo.paa",{call UAMTbmd_fnc_baseMenuCreateDialog},_conBaseMenu] call ace_interact_menu_fnc_createAction;
 [(typeOf player), 1, ["ACE_SelfActions"], _base_menu] call ace_interact_menu_fnc_addActionToClass;
 
+
+// Support Interface
+
+if (
+		(getMissionConfigValue "supplyDropFeature" == "true" || getMissionConfigValue "chtFeature" == "true" ||getMissionConfigValue "artiFeature" == "true" ||getMissionConfigValue "vlsFeature" == "true" || getMissionConfigValue "casFeature" == "true" ||getMissionConfigValue "hfsFeature" == "true") &&
+		(((getMissionConfigValue "supportAccess") findIf {_x == vehicleVarName player;} > -1) || ((getMissionConfigValue "supportAccess") findIf {_x == groupID group player;} > -1) || ((getMissionConfigValue "supportAccess") findIf {_x == player getVariable "loadout";} > -1))
+	) then {
+		// Creating a Sub Menu Category Base with Logo
+		_supportTerminal = ["Support Terminal","Support Terminal","\A3\ui_f\data\map\markers\nato\o_support.paa",{call UAMTsmD_fnc_supportMenuCreateDialog},{true}] call ace_interact_menu_fnc_createAction;
+		[(typeOf player), 1, ["ACE_SelfActions"], _supportTerminal] call ace_interact_menu_fnc_addActionToClass;
+};
+
+
+
+/*
+
+	DEPRECATED after GUI Support Interface
+	--------------------------------------
 
 //------------------------------------------------------------------
 //------------------------------------------------------------------
@@ -683,6 +701,7 @@ if (getMissionConfigValue "hfsFeature" == "true") then {
 		
 	}forEach (missionNameSpace getVariable ["hfsArray",[]]);
 };
+*/
 
 
 //------------------------------------------------------------------
