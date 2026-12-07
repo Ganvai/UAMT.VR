@@ -6,7 +6,7 @@ _currBox = uiNamespace getVariable ["sdpBox",objNull];
 
 if (_currBox isEqualTo objNull) exitWith {};
 
-if ((load _currBox >= 1) && (_amount > 0)) exitWith {
+if ((loadAbs _currBox >= 1000) && (_amount > 0)) exitWith {
 	playSound3D ["a3\missions_f_beta\data\sounds\firing_drills\drill_start.wss",player];
 };
 

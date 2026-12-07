@@ -159,7 +159,7 @@ supportControlName = "TOC";
 // "generic": plays a generic radio message from Arma
 // "vibration": plays a little buzzer sound with the message
 // "silent": plays no audio cue at all. Messages will still appear on players screens who are in supportMessageList
-supportMessageAudio = "true";
+supportMessageAudio = "custom";
 
 // Defines who will get the Support messages. Carefull: Case Sensitiv. Can be:
 // "ALL" for all players

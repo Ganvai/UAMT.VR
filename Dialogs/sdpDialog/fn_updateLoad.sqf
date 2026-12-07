@@ -8,7 +8,7 @@ _display = findDisplay 99100;
 _ctrlProg = _display displayCtrl 107;
 _ctrlWeight = _display displayCtrl 106;
 
-_load = load _currBox;
+_load = (loadAbs _currBox) / 1000;
 _maxLoad = maxLoad _currBox;
 _weight = format ["%1 lbs",(loadAbs _currBox)];
 
