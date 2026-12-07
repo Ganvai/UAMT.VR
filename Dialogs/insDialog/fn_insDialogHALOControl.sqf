@@ -5,7 +5,11 @@ params ["_haloPos","_haloDir",["_side",west]];
 _haloVeh = missionNameSpace getVariable [(getMissionConfigValue "insHALOVeh"),objNull];
 _grpHalo = group _haloVeh;
 _dir = _haloDir getDir _haloPos;
+_supportCustomAudio = true;
 
+if !(getMissionConfigValue "supportCustomAudio" isEqualto "custom") then {
+	_supportCustomAudio = false;
+};
 createMarker ["insHALOMrk",_haloPos];
 "insHALOMrk" setMarkerAlpha 1;
 "insHALOMrk" setMarkerType "hd_destroy_noShadow";
@@ -34,7 +38,7 @@ _haloMarker setMarkerText "HALO Aircraft";
 _haloMarker setMarkerType "hd_pickup_noShadow";
 
 if (getMissionConfigValue "supportMessages" == "true") then {
-	if (getMissionConfigValue "supportCustomAudio" == "true") then {
+	if (_supportCustomAudio) then {
 		["HALO Aircraft is ready and waiting for you. Get your parachutes and board the Aircraft.","Pilot","msg_HALOReady",_side] remoteExec ["UAMT_fnc_quickMsg",2];
 	}
 	else {
@@ -59,7 +63,7 @@ if (isClass(configFile >> "cfgPatches" >> "BackpackOnChest")) then {
 	[true, "taskinsParachute", [_description, _title, _waypoint], _haloCrate, true] call BIS_fnc_taskCreate;
 };
 
-[[_haloVeh,getMissionConfigValue "insHaloDoors",_haloPos,_dir,52,_haloCrate,_side,"scripts\UAMTScripts\insertion\insIntroHalo.sqf",getMissionConfigValue "supportMessages",getMissionConfigValue "supportCustomAudio"],"scripts\UAMTScripts\insertion\haloexecute.sqf"] remoteExec ["execVM",2];
+[[_haloVeh,getMissionConfigValue "insHaloDoors",_haloPos,_dir,52,_haloCrate,_side,"scripts\UAMTScripts\insertion\insIntroHalo.sqf",getMissionConfigValue "supportMessages",_supportCustomAudio],"scripts\UAMTScripts\insertion\haloexecute.sqf"] remoteExec ["execVM",2];
 
 waitUntil {sleep 1; {vehicle _x in _haloVeh} count (call BIS_fnc_listPlayers) == count(call BIS_fnc_listPlayers) || missionNameSpace getVariable ["insertionCancel",false]};
 

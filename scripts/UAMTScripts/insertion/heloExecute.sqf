@@ -1,6 +1,6 @@
 if (!isServer) exitWith {};
 
-params ["_insHeloArray",["_insHeloDoors",[]],["_side",west],["_introSequence","none"],["_uamtMsg","true"],["_uamtMsgName","TOC"],["_uamtAudio","false"]];
+params ["_insHeloArray",["_insHeloDoors",[]],["_side",west],["_introSequence","none"],["_uamtMsg","true"],["_uamtMsgName","TOC"],["_uamtAudio",false]];
 
 _insHeloVeh = [];
 
@@ -34,11 +34,11 @@ waitUntil {sleep 1; {vehicle _x in _insHeloVeh} count (call BIS_fnc_listPlayers)
 if (missionNameSpace getVariable ["insertionCancel",false]) exitWith {missionNameSpace setVariable ["insExecuteCancelled",true,true]};
 
 if (_uamtMsg == "true") then {
-	if (_uamtAudio == "true") then {
-		["Lift Off, Gentlemen. Fasten your seatbelts.","Pilot","msg_heloLift",_side] remoteExec ["UAMT_fnc_quickMsg"];
+	if (_uamtAudio) then {
+		["Lift Off, Gentlemen. Fasten your seatbelts.","Pilot","msg_heloLift",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
 	}
 	else {
-		["Lift Off, Gentlemen. Fasten your seatbelts.","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsg"];
+		["Lift Off, Gentlemen. Fasten your seatbelts.","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
 	};
 };
 		
@@ -104,11 +104,11 @@ if (_uamtMsg == "true") then {
 		if (!alive _helo) exitWith{};
 		
 		if (_uamtMsg == "true") then {
-			if (_uamtAudio == "true") then {
-				["We're closing in on the LZ. Get ready!","Pilot","msg_heloLZ",side _grpHelo] remoteExec ["UAMT_fnc_quickMsg",crew _helo arrayIntersect allPlayers];
+			if (_uamtAudio) then {
+				["We're closing in on the LZ. Get ready!","Pilot","msg_heloLZ",side _grpHelo] remoteExec ["UAMT_fnc_quickMsgPlay",crew _helo arrayIntersect allPlayers];
 			}
 			else {
-				["We're closing in on the LZ. Get ready!","Pilot","Radio",side _grpHelo] remoteExec ["UAMT_fnc_quickMsg",crew _helo arrayIntersect allPlayers];
+				["We're closing in on the LZ. Get ready!","Pilot","Radio",side _grpHelo] remoteExec ["UAMT_fnc_quickMsgPlay",crew _helo arrayIntersect allPlayers];
 			};
 		};
 		
@@ -117,11 +117,11 @@ if (_uamtMsg == "true") then {
 		if (!alive _helo) exitWith{};
 		
 		if (_uamtMsg == "true") then {
-			if (_uamtAudio == "true") then {
-				["Touchdown. Get out, Gentlemen. Good luck out there!","Pilot","msg_heloTouchdown",side _grpHelo] remoteExec ["UAMT_fnc_quickMsg",crew _helo arrayIntersect allPlayers];
+			if (_uamtAudio) then {
+				["Touchdown. Get out, Gentlemen. Good luck out there!","Pilot","msg_heloTouchdown",side _grpHelo] remoteExec ["UAMT_fnc_quickMsgPlay",crew _helo arrayIntersect allPlayers];
 			}
 			else {
-				["Touchdown. Get out, Gentlemen. Good luck out there!","Pilot","Radio",side _grpHelo] remoteExec ["UAMT_fnc_quickMsg",crew _helo arrayIntersect allPlayers];
+				["Touchdown. Get out, Gentlemen. Good luck out there!","Pilot","Radio",side _grpHelo] remoteExec ["UAMT_fnc_quickMsgPlay",crew _helo arrayIntersect allPlayers];
 			};
 		};
 

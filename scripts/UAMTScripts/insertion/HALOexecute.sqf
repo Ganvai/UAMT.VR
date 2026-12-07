@@ -1,6 +1,6 @@
 if (!isServer) exitWith {};
 
-params ["_haloVeh","_haloVehDoors","_dropPos","_dir","_timeToTransit","_haloCrate",["_side",west],["_intro","none"],["_pilotTalking","true"],["_uamtAudio","false"]];
+params ["_haloVeh","_haloVehDoors","_dropPos","_dir","_timeToTransit","_haloCrate",["_side",west],["_intro","none"],["_pilotTalking","true"],["_uamtAudio",false]];
 
 // Setting height for HALO vehicle depending on if its a heli or a plane
 _height = 4000;
@@ -77,11 +77,11 @@ waitUntil {sleep 1; ({(_x in _haloVeh)} count (call BIS_fnc_listPlayers) == coun
 if (missionNameSpace getVariable ["insertionCancel",false]) exitWith {missionNameSpace setVariable ["insExecuteCancelled",true,true]};
 
 if (_pilotTalking == "true") then {
-	if (_uamtAudio == "true") then {
-		["All personal aboard. Starting Engines. Prepare for lift off.","Pilot","msg_HALOStart",side _grpHalo] remoteExec ["UAMT_fnc_quickMsg"];
+	if (_uamtAudio) then {
+		["All personal aboard. Starting Engines. Prepare for lift off.","Pilot","msg_HALOStart",side _grpHalo] remoteExec ["UAMT_fnc_quickMsgPlay"];
 	}
 	else {
-		["All personal aboard. Starting Engines. Prepare for lift off","Pilot","Radio",side _grpHalo] remoteExec ["UAMT_fnc_quickMsg"];
+		["All personal aboard. Starting Engines. Prepare for lift off","Pilot","Radio",side _grpHalo] remoteExec ["UAMT_fnc_quickMsgPlay"];
 	};
 };
 
@@ -102,11 +102,11 @@ if (_intro != "none" && _intro != "") then {
 sleep _timeToTransit;
 
 if (_pilotTalking == "true") then {
-	if (_uamtAudio == "true") then {
-		["Okay, listen up. We will now start our climb to the jump height of 3000 meters. This will be a rapid pressure change, so be ready to pop your ears.","Pilot","msg_HALOClimbStart",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+	if (_uamtAudio) then {
+		["Okay, listen up. We will now start our climb to the jump height of 3000 meters. This will be a rapid pressure change, so be ready to pop your ears.","Pilot","msg_HALOClimbStart",_side] remoteExec ["UAMT_fnc_quickMsgPlay",2];
 	}
 	else {
-		["Okay, listen up. We will now start our climb to the jump height of 3000 meters. This will be a rapid pressure change, so be ready to pop your ears.","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+		["Okay, listen up. We will now start our climb to the jump height of 3000 meters. This will be a rapid pressure change, so be ready to pop your ears.","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsgPlay",2];
 	};
 };
 
@@ -192,22 +192,22 @@ if (!_BoC) then {
 sleep 10;
 
 if (_pilotTalking == "true") then {
-	if (_uamtAudio == "true") then {
-		["Setting course to Drop Zone. We will open the ramp one klick away. You coordinate your jump.","Pilot","msg_HALODropZone",_side] remoteExec ["UAMT_fnc_quickMsg"];
+	if (_uamtAudio) then {
+		["Setting course to Drop Zone. We will open the ramp one klick away. You coordinate your jump.","Pilot","msg_HALODropZone",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
 	}
 	else {
-		["Setting course to Drop Zone. We will open the ramp one klick away. You coordinate your jump.","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsg"];
+		["Setting course to Drop Zone. We will open the ramp one klick away. You coordinate your jump.","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
 	};
 };
 
 WaitUntil {sleep 0.1; (_dropPos distance2D _haloVeh < 1300)};
 
 if (_pilotTalking == "true") then {
-	if (_uamtAudio == "true") then {
-		["One Klick to the Drop Zone. Opening the Ramp... get ready to jump! (Double-Tab V).","Pilot","msg_HALOOpening",_side] remoteExec ["UAMT_fnc_quickMsg"];
+	if (_uamtAudio) then {
+		["One Klick to the Drop Zone. Opening the Ramp... get ready to jump! (Double-Tab V).","Pilot","msg_HALOOpening",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
 	}
 	else {
-		["One Klick to the Drop Zone. Opening the Ramp... get ready to jump! (Double-Tab V).","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsg"];
+		["One Klick to the Drop Zone. Opening the Ramp... get ready to jump! (Double-Tab V).","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
 	};
 };
 
@@ -219,11 +219,11 @@ if (_pilotTalking == "true") then {
 WaitUntil {sleep 0.1; (_dropPos distance2D _haloVeh < 800)};
 
 if (_pilotTalking == "true") then {
-	if (_uamtAudio == "true") then {
-		["Let's go, gentlemen!","Pilot","letsGo",_side] remoteExec ["UAMT_fnc_quickMsg"];
+	if (_uamtAudio) then {
+		["Let's go, gentlemen!","Pilot","letsGo",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
 	}
 	else {
-		["Let's go, gentlemen!","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsg"];
+		["Let's go, gentlemen!","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
 	};
 };
 

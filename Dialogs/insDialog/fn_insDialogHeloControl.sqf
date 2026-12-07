@@ -2,6 +2,11 @@ if (!isServer) exitWith {};
 
 params ["_insHeloArray",["_side",west]];
 
+_supportCustomAudio = true;
+
+if !(getMissionConfigValue "supportCustomAudio" == "custom") then {
+	_supportCustomAudio = false;
+};
 _insHeloVeh = [];
 
 {
@@ -9,7 +14,7 @@ _insHeloVeh = [];
 }forEach _insHeloArray;
 
 if (getMissionConfigValue "supportMessages" == "true") then {
-	if (getMissionConfigValue "supportCustomAudio" == "true") then {
+	if (_supportCustomAudio) then {
 		["Helicopters are standing by and waiting for you.","Pilot","msg_heloReady",_side] remoteExec ["UAMT_fnc_quickMsg",2];
 	}
 	else {
@@ -40,7 +45,7 @@ if (getMissionConfigValue "insIntro" == "true") then {
 	_introSequence = "scripts\UAMTScripts\insertion\insIntroHelis.sqf"
 };
 
-[[_insHeloArray,getMissionConfigValue "insHeloDoors",side player,_introSequence,getMissionConfigValue "supportMessages",getMissionConfigValue "supportControlName",getMissionConfigValue "supportCustomAudio"],"scripts\UAMTScripts\insertion\heloExecute.sqf"] remoteExec ["execVM",2];
+[[_insHeloArray,getMissionConfigValue "insHeloDoors",side player,_introSequence,getMissionConfigValue "supportMessages",getMissionConfigValue "supportControlName",_supportCustomAudio],"scripts\UAMTScripts\insertion\heloExecute.sqf"] remoteExec ["execVM",2];
 
 waitUntil {sleep 1; {vehicle _x in _insHeloVeh} count (call BIS_fnc_listPlayers) == count(call BIS_fnc_listPlayers) || missionNameSpace getVariable ["insertionCancel",false]};
 

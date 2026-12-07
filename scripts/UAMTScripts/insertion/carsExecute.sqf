@@ -4,7 +4,11 @@ params ["_side"];
 
 _supportMessages = getMissionConfigValue "supportMessages";
 _supportControlName = getMissionConfigValue "supportControlName";
-_supportCustomAudio = getMissionConfigValue "supportCustomAudio";
+_supportCustomAudio = true;
+
+if !(getMissionConfigValue "supportCustomAudio" isEqualto "custom") then {
+	_supportCustomAudio = false;
+};
 
 missionNameSpace setVariable ["insertionActual","GroundVehicles",true];
 
@@ -24,11 +28,11 @@ private _waypoint = "";
 [true, "task00boardVehicle", [_description, _title, _waypoint], _insCarVeh select 0, true] call BIS_fnc_taskCreate;
 
 if (_supportMessages == "true") then {
-	if (_supportCustomAudio == "true") then {
-		["Vehicles are fueled up and ready to go.",_supportControlName,"msg_carsReady",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+	if (_supportCustomAudio) then {
+		["Vehicles are fueled up and ready to go.",_supportControlName,"msg_carsReady",_side] remoteExec ["UAMT_fnc_quickMsgPlayPlay",2];
 	}
 	else {
-		["Vehicles are fueled up and ready to go.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+		["Vehicles are fueled up and ready to go.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsgPlay",2];
 	};
 };
 
