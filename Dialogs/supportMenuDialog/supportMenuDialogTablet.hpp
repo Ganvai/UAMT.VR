@@ -281,7 +281,7 @@ class supportMenuDialogTablet
 			soundEnter[] = {"\A3\ui_f\data\sound\RscButton\soundEnter",0.09,1.0};
 			soundEscape[] = {"\A3\ui_f\data\sound\RscButton\soundEscape",0.09,1.0};
 			soundPush[] = {"\A3\ui_f\data\sound\RscButton\soundPush",0.09,1.0};
-			action = "closeDialog 0; [] spawn sdpDialog_fnc_sdpCreateDialog"
+			action = "closeDialog 0; call sdpDialog_fnc_createDialog;";
 		};
 
 		// class Btn2: Btn1

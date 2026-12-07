@@ -23,11 +23,11 @@
 //
 // _spawnDistance NUMBER - Distance to _deliveryPos where the heli will spawn
 //
+// _inventory ARRAY - Multidimensional Array [[itemClass,Amount],[itemClass,Amount]];
+//
 // _side (Optional, default WEST) - Side of spawned helicopter -> Also used for Audio Messages Coloring
 //
 // _createMarker BOOL (Optional, default true) - Creates a Marker on the Drop position.
-//
-// _customLoad ARRAY (Optional, default []) - Multidimensional Array [[itemClass,Amount],[itemClass,Amount]]
 //
 // _damage BOOL (Optional, default false) - If Helicopter can be damaged
 //
@@ -43,7 +43,7 @@
 //-----------------------------------------------------------------------------------------------------------------------------------------------------
 if (!isServer) exitWith {};
 
-params ["_deliveryPos","_dir","_heliClass","_pilotClass","_spawnDistance",["_side",west],["_createMarker",true],["_customLoad",[]],["_damage",false],["_audio",false],["_customAudio",false],["_radioName","TOC"],["_UAMT",false]];
+params ["_deliveryPos","_dir","_heliClass","_pilotClass","_spawnDistance","_inventory",["_side",west],["_createMarker",true],["_damage",false],["_audio",false],["_customAudio",false],["_radioName","TOC"],["_UAMT",false]];
 
 // Set Status of sdp Function for Dialog
 if (_UAMT) then {
@@ -210,31 +210,14 @@ clearItemCargoGlobal _Box;
 clearMagazineCargoGlobal _Box;
 clearBackpackCargoGlobal _Box;
 
-// Fill the Supply Crate with items from _customLoad Array or attach Supply Point Function
-// custom load array should be format [[itemClass,itemCount],[itemClass,itemCount]]
-if (count _customLoad == 0) then {
-	_cargo = [getMissionConfigValue "supplyDropCargo",group player] call UAMT_fnc_supplyDropContents;
-	{
-		if (getNumber (configFile >> "CfgVehicles" >> _x select 0 >> "isbackpack") == 1) then {
-			_Box addBackpackCargoGlobal [_x select 0,_x select 1];
-		}
-		else {
-			_Box addItemCargoGlobal [_x select 0,_x select 1];
-		};
-	}forEach _cargo;	
-}
-else {
-	{
-		if (getNumber (configFile >> "CfgVehicles" >> _x select 0 >> "isbackpack") == 1) then {
-			_Box addBackpackCargoGlobal [_x select 0,_x select 1];
-		}
-		else {
-			_Box addItemCargoGlobal [_x select 0,_x select 1];
-		};
-		
-	}forEach _customLoad;
-};
+// Fill the Supply Crate with items from _inventory Array or attach Supply Point Function
+if (count (_inventory select 0) > 0) then {
 
+	for "_i" from 0 to (count (_inventory select 0)) do {
+		_Box addItemCargoGlobal [((_inventory select 0) select _i), ((_inventory select 1) select _i)];
+		_Box addBackpackCargoGlobal [((_inventory select 0) select _i), ((_inventory select 1) select _i)];
+	};
+};
 
 _Box HideObjectGlobal True;
 _Chute = CreateVehicle [_ChuteClass, [0,0,0], [], 0, "NONE"];

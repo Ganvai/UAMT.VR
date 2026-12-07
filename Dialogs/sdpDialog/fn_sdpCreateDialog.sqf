@@ -1,4 +1,7 @@
+params ["_sdpInventory"];
+
 _supplyDropStatus = missionNameSpace getVariable ["supplyDropStatus",0];
+player setVariable ["sdpInventory",_sdpInventory];
 
 if (_supplyDropStatus > 1) exitWith {
 	switch _supplyDropStatus do {

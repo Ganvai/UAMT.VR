@@ -38,6 +38,7 @@
 
 #include "sdpDialog\sdpDialogPaper.hpp"
 #include "sdpDialog\sdpDialogTablet.hpp"
+#include "sdpDialog\sdpInventory.hpp"
 
 #include "sppDialog\sppDialog.hpp"
 

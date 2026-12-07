@@ -10,6 +10,12 @@ if (_supplyDropStatus > 1) exitWith {
 	};
 };
 
+_sdpInventory = player getVariable ["sdpInventory",[]];
+
+if (count _sdpInventory < 1  ) exitWith {
+	["No Items selected for Supply Drop.", "Error"] call BIS_fnc_guiMessage;
+};
+
 _sdpTargetPos = getMarkerPos (player getVariable ["sdpMrkLocal",""]);
 
 if (_sdpTargetPos isEqualTo [0,0,0]) exitWith{
@@ -44,4 +50,4 @@ if ((getmissionConfigValue "supportMessageAudio") isEqualTo "custom") then {
 
 _supplyDropVehicle = getmissionConfigValue "supplyDropVehicle";
 
-[[_sdpTargetPos,_dir, _supplyDropVehicle,getmissionConfigValue "supplyDropPilot",getmissionConfigValue "supplyDropDist",side player,true,[],_supplyDropDamage,_uamtAudio,_uamtCustomAudio,getmissionConfigValue "supportControlName",true],UAMT_fnc_supplyDrop] remoteExec ["spawn",2];
+[[_sdpTargetPos,_dir, _supplyDropVehicle,getmissionConfigValue "supplyDropPilot",getmissionConfigValue "supplyDropDist",_sdpInventory,side player,true,_supplyDropDamage,_uamtCustomAudio,getmissionConfigValue "supportControlName",true],UAMT_fnc_supplyDrop] remoteExec ["spawn",2];
