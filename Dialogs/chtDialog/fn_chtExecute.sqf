@@ -88,16 +88,8 @@ if (getMissionConfigValue "chtDamage" == "false") then {
 	_x setskill ["Courage",1.0];
 }forEach _heliCrew;
 
-if (_audioMessages == "true") then {
-	_msg = "This is Helo Airtaxi. Pickup location recieved. We are on our way.";
-
-	if (_customAudio == "true") then {
-		[_msg,"Pilot","msg_transportConfirm",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		[_msg,"Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};
+_msg = "This is Helo Airtaxi. Pickup location recieved. We are on our way.";
+[_msg,_supportControlName,"msg_transportConfirm",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 _wp1 = _heliGrp addWaypoint [_pickupPos, 0];
 _wp1 setWaypointType "LOAD";
@@ -191,17 +183,8 @@ if (!canMove _heliVeh) exitWith {
 }forEach _heliCrew;
 
 _heliPassengers = crew _heliVeh arrayIntersect allPlayers;
-
-if (_audioMessages == "true") then {
-	_msg = "All ground personal on board. Get ready for Lift-Off.";
-
-	if (_customAudio == "true") then {
-		[_msg,"Pilot","msg_transportLiftOff",_side] remoteExec ["UAMT_fnc_quickMsg",_heliPassengers];
-	}
-	else {
-		[_msg,"Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",_heliPassengers];
-	};
-};
+_msg = "All ground personal on board. Get ready for Lift-Off.";
+[_msg,_supportControlName,"msg_transportConfirm",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
 
 _wp1 = _heliGrp addWaypoint [_destPos, 0];
 _wp1 setWaypointType "LOAD";
@@ -222,16 +205,8 @@ if (!canMove _heliVeh) exitWith {
 	[_heliVeh,_heliIndex,_side]call chtDialog_fnc_chtDestroyed;
 };
 
-if (_audioMessages == "true") then {
-	_msg = "Touchdown on designated Coordinates. Everybody get out. Good luck out there.";
-
-	if (_customAudio == "true") then {
-		[_msg,"Pilot","msg_transportArrival",_side] remoteExec ["UAMT_fnc_quickMsg",_heliPassengers];
-	}
-	else {
-		[_msg,"Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",_heliPassengers];
-	};
-};
+_msg = "Touchdown on designated Coordinates. Everybody get out. Good luck out there.";
+[_msg,_supportControlName,"msg_transportArrival",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
 
 sleep 10;
 
@@ -247,16 +222,8 @@ if (!canMove _heliVeh) exitWith {
 	[_heliVeh,_heliIndex,_side]call chtDialog_fnc_chtDestroyed;
 };
 
-if (_audioMessages == "true") then {
-	_msg = "Everybody is out. We are on our way back.";
-
-	if (_customAudio == "true") then {
-		[_msg,"Pilot","msg_transportBack",_side] remoteExec ["UAMT_fnc_quickMsg",_heliPassengers];
-	}
-	else {
-		[_msg,"Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",_heliPassengers];
-	};
-};
+_msg = "Everybody is out. We are on our way back.";
+[_msg,_supportControlName,"msg_transportBack",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
 
 deleteVehicle _pad1;
 deleteVehicle _pad2;
@@ -278,29 +245,11 @@ if (!canMove _heliVeh) exitWith {
 deleteVehicleCrew _heliVeh;
 deleteVehicle _heliVeh;
 
-if (_audioMessages == "true") then {
-	_msg = "All personal be advised: Transport helicopter is back at base.";
+_msg = "All personal be advised: Transport helicopter is back at base.";
+[_msg,_supportControlName,"msg_transportBase",_side,_player,false] remoteExec ["UAMT_fnc_supportMessage",2];
 
-	if (_customAudio == "true") then {
-		[_msg,"TOC","msg_transportAvailable",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		[_msg,"TOC","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};
-
-sleep 5;
-
-if (_audioMessages == "true") then {
-	_msg = "Preparing Helicopter for new transport request.";
-
-	if (_customAudio == "true") then {
-		[_msg,"TOC","msg_transportRefuel",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		[_msg,"TOC","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};	
+_msg = "Preparing Helicopter for new transport request.";
+[_msg,_supportControlName,"msg_transportRefuel",_side,_player,false] remoteExec ["UAMT_fnc_supportMessage",2];
 
 _cooldown = getMissionConfigValue "chtCooldown";
 
@@ -311,13 +260,5 @@ _heliTempArray = missionNameSpace getVariable "chtHeliArray";
 
 missionNameSpace setVariable ["chtHeliArray",_heliTempArray,true];
 
-if (_audioMessages == "true") then {
-	_msg = "All personal be advised: Transport helicopter is fueled up and standing by.";
-
-	if (_customAudio == "true") then {
-		[_msg,"TOC","msg_transportAvailable",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		[_msg,"TOC","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};
+_msg = "All personal be advised: Transport helicopter is fueled up and standing by.";
+[_msg,_supportControlName,"msg_transportAvailable",_side,_player,false] remoteExec ["UAMT_fnc_supportMessage",2];

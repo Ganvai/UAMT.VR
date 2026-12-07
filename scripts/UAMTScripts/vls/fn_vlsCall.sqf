@@ -65,4 +65,4 @@ if (!_result) exitWith {
 	cutText ["<t color='#ff0000' size='2' shadow = '2'>vls Strike was cancelled</t>", "PLAIN", 2, true, true];
 };
 
-[[_vlsTargetPos, side player,_ammoID],UAMTvls_fnc_vlsExecute] remoteExec ["spawn",2];
+[[_vlsTargetPos, side player,_ammoID,player],UAMTvls_fnc_vlsExecute] remoteExec ["spawn",2];

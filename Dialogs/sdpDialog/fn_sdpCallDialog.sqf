@@ -37,9 +37,9 @@ if ((getmissionConfigValue "supportMessages") == "false") then {
 	_uamtAudio = false;
 };
 
-_uamtCustomAudio = true;
-if ((getmissionConfigValue "supportCustomAudio") == "false") then {
-	_uamtCustomAudio = false;
+_uamtCustomAudio = false;
+if ((getmissionConfigValue "supportMessageAudio") isEqualTo "custom") then {
+	_uamtCustomAudio = true;
 };
 
 _supplyDropVehicle = getmissionConfigValue "supplyDropVehicle";

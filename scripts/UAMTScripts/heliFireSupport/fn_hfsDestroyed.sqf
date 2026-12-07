@@ -1,6 +1,6 @@
 if (!isServer) exitWith {};
 
-params ["_hfsIndex","_side"];
+params ["_hfsIndex","_side","_player"];
 
 _hfsArray = missionNameSpace getVariable ["hfsArray",0];
 
@@ -8,17 +8,7 @@ _audioMessages = getMissionConfigValue "supportMessages";
 _customAudio = getMissionConfigValue "supportCustomAudio";
 _supportControlName = getMissionConfigValue "supportControlName";
 
-if (_audioMessages == "true") then {
-	if (_customAudio == "true") then {
-		["All Units: Helicopters were destroyed.",_supportControlName,"msg_hfsDestroyed",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["All Units: Helicopters were destroyed.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-	
-	sleep 3;
-};
-
+["All Units: Helicopters were destroyed.",_supportControlName,"msg_hfsDestroyed",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 if (getMissionConfigValue "hfsRespawn" == "true") then {
 
@@ -47,14 +37,7 @@ if (getMissionConfigValue "hfsRespawn" == "true") then {
 
 	missionNameSpace setVariable ["hfsStatus",0,true];
 	
-	if (_audioMessages == "true") then {
-		if (_customAudio == "true") then {
-			["All Units be advised: Helicopters are standing by for firesupport.",_supportControlName,"msg_hfsAvailable",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		}
-		else {
-			["All Units be advised: Helicopters are standing by for firesupport.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		};
-	};
+	["All Units be advised: Helicopters are standing by for firesupport.",_supportControlName,"msg_hfsAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 }
 else {
 	missionNameSpace setVariable ["hfsStatus",0,true];
@@ -68,24 +51,11 @@ else {
 	
 	missionNameSpace setVariable ["hfsArray",_hfsArray,true];
 	
+
 	if _hfsStillAvailable then {
-		if (_audioMessages == "true") then {
-			if (_customAudio == "true") then {
-				["Remaining Helicopters are on standby.",_supportControlName,"msg_hfsRemainingStandBy",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			}
-			else {
-				["Remaining Helicopters are on standby.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			};
-		};
+		["Remaining Helicopters are on standby.",_supportControlName,"msg_hfsRemainingStandBy",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	}
 	else {
-		if (_audioMessages == "true") then {
-			if (_customAudio == "true") then {
-				["No rotary wing elements remaining. Helicopter firesupport not available.",_supportControlName,"msg_hfsEnd",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			}
-			else {
-				["No rotary wing elements remaining. Helicopter firesupport not available.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			};
-		};
+		["No rotary wing elements remaining. Helicopter firesupport not available.",_supportControlName,"msg_hfsEnd",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
 };

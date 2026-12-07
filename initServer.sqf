@@ -116,6 +116,20 @@ if (getMissionConfigValue "teleportObject" isNotEqualTo "") then {
 		] remoteExec ["BIS_fnc_holdActionAdd", 0, _teleportObject];
 	};
 };
+
+//------------------------------------------------------------------
+//						Support Message Access
+//------------------------------------------------------------------
+if (getMissionConfigValue "supportMessageList" isEqualTo "ACCESS") then {
+	addMissionEventHandler ["PlayerConnected", {
+		params ["_id", "_uid", "_name", "_jip", "_owner", "_idStr"];
+
+		if (((getMissionConfigValue "supportAccess") findIf {_x == vehicleVarName player;} > -1) || ((getMissionConfigValue "supportAccess") findIf {_x == groupID group player;} > -1) || ((getMissionConfigValue "supportAccess") findIf {_x == player getVariable "loadout";} > -1)) then {
+
+		};
+	}];
+};
+
 //------------------------------------------------------------------
 //						Quick Message Feature
 //------------------------------------------------------------------
@@ -124,24 +138,29 @@ if (getMissionConfigValue "teleportObject" isNotEqualTo "") then {
 missionNameSpace setVariable ["UAMTQMqueue",[],true];
 
 // Create the Queue Manager that runs for the whole mission on the server
-[] spawn {	
+[] spawn {
 	while {true} do {
 	
 		// Wait until an entry is added to the global sound queue
 		waitUntil {sleep 0.5; count (missionNameSpace getVariable ["UAMTQMqueue",[]]) > 0};
-		
+
+		_callTargets = [];
+
 		// Get all values from the new queue entry
 		_queueMsg = +((missionNameSpace getVariable ["UAMTQMqueue",[]]) select 0);
 		
 		diag_log _queueMsg;
 		// get the length ascertained by the queue manager
 		_length = _queueMsg select 7;
-		
+
+		_targets = _queueMsg select 8;
+		// Get the Targets for message
 		// delete the length entry from the array to avoid any backwards compatibility issues
 		_queueMsg deleteAt 7;
+		_queueMsg deleteAt 8;
 		
 		// play the message on all clients
-		_queueMsg remoteExec ["UAMT_fnc_quickMsgPlay"];
+		_queueMsg remoteExec ["UAMT_fnc_quickMsgPlay",_targets];
 		
 		// Delete the entry in the queue from the global queue array
 		(missionNameSpace getVariable "UAMTQMqueue") deleteAt 0;

@@ -17,4 +17,4 @@ closeDialog 0;
 deleteMarkerLocal (player getVariable ["hfsMrkLocal",""]);
 deleteMarkerLocal (player getVariable ["hfsDirMrkLocal",""]);
 
-[_hfsTargetPos,_dir, side player,_heliIndex,true] remoteExec ["UAMThfs_fnc_hfsExecute",2];
+[_hfsTargetPos,_dir, side player,_heliIndex,true,player] remoteExec ["UAMThfs_fnc_hfsExecute",2];

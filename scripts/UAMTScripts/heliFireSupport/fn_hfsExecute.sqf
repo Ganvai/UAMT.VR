@@ -1,6 +1,6 @@
 if (!isServer) exitWith {};
 
-params ["_pos","_dir","_side","_hfsIndex",["_createMarker",true]];
+params ["_pos","_dir","_side","_hfsIndex",["_createMarker",true],_player];
 
 missionNameSpace setVariable ["hfsStatus",2,true];
 
@@ -36,14 +36,7 @@ if (_createMarker) then {
 	_hfsMrk setMarkerText _hfsMrkText;
 };
 
-if (_audioMessages == "true") then {
-	if (_customAudio == "true") then {
-		["Be advised: Helicopters are en route to your position.",_supportControlName,"msg_hfsEnRoute",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["Be advised: Helicopters are en route to your position",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};
+["Be advised: Helicopters are en route to your position.",_supportControlName,"msg_hfsEnRoute",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 sleep (2 + getMissionConfigValue "hfsDelay");
 
@@ -89,17 +82,10 @@ _heloVehArr deleteAt _deleteArray;
 missionNameSpace setVariable ["hfsArray",_hfsArray,true];
 
 if ({alive _x} count _heloVehArr == 0) exitWith {
-	[_hfsIndex,_side] spawn UAMThfs_fnc_hfsDestroyed;
+	[_hfsIndex,_side,_player] spawn UAMThfs_fnc_hfsDestroyed;
 };
 
-if (_audioMessages == "true") then {
-	if (_customAudio == "true") then {
-		["All units: Helicopters arriving at target area.",_supportControlName,"msg_hfsArrive",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["All units: Helicopters arriving at target area.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};
+["All units: Helicopters arriving at target area.",_supportControlName,"msg_hfsArrive",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 _timer = time;
 
@@ -136,14 +122,7 @@ if ({alive _x} count _heloVehArr == 0) exitWith {
 
 missionNameSpace setVariable ["hfsStatus",3,true];
 
-if (_audioMessages == "true") then {
-	if (_customAudio == "true") then {
-		["Be advised: Helicopter-Element is Bingo fuel and RTB.",_supportControlName,"msg_hfsBingo",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["Be advised: Helicopter-Element is Bingo fuel and RTB.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};
+["Be advised: Helicopter-Element is Bingo fuel and RTB.",_supportControlName,"msg_hfsBingo",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 {
 	if (alive (_x select 0)) then {
@@ -220,11 +199,4 @@ sleep _cooldown;
 
 missionNameSpace setVariable ["hfsStatus",0,true];
 
-if (_audioMessages == "true") then {
-	if (_customAudio == "true") then {
-		["All Units be advised: Helicopters are standing by for fire support.",_supportControlName,"msg_hfsAvailable",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["All Units be advised: Helicopters are standing by for fire support.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};
+["All Units be advised: Helicopters are standing by for fire support.",_supportControlName,"msg_hfsAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];

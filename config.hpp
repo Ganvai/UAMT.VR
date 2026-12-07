@@ -161,11 +161,11 @@ supportControlName = "TOC";
 // "silent": plays no audio cue at all. Messages will still appear on players screens who are in supportMessageList
 supportMessageAudio = "true";
 
-// Defines who will get the Support messages. Can be
+// Defines who will get the Support messages. Carefull: Case Sensitiv. Can be:
 // "ALL" for all players
 // "CALLER" for just the one who called the support in
 // "ACCESS" for all who are in supportAccess
-supportMessageList = "ALL";
+supportMessageList = "ACCESS";
 
 //------------------------------------------------------------------
 //------------------------------------------------------------------

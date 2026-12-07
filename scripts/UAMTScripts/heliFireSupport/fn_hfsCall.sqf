@@ -34,4 +34,4 @@ _pos = getPos player;
 _dir = (getDir player) + 180;
 _side = side player;
 
-[[_pos,_dir,_side, _hfsIndex, true],UAMThfs_fnc_hfsExecute] remoteExec ["spawn",2];
+[[_pos,_dir,_side, _hfsIndex, true, player],UAMThfs_fnc_hfsExecute] remoteExec ["spawn",2];

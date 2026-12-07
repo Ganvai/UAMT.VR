@@ -1,6 +1,8 @@
 if (!isServer) exitWith {};
 
-params ["_targetPos","_dir","_side","_weaponTypesID",["_createMarker",true]];
+params ["_targetPos","_dir","_player","_weaponTypesID",["_createMarker",true]];
+
+_side = side _player;
 
 missionNameSpace setVariable ["casStatus",2,true];
 
@@ -28,24 +30,10 @@ if (_createMarker) then {
 
 // Getting the global variable config values
 _planeClass = getMissionConfigValue "casClass";
-_audioMessages = getMissionConfigValue "supportMessages";
-_customAudio = getMissionConfigValue "supportCustomAudio";
-_supportControlName = getMissionConfigValue "supportControlName";
 
-if (_audioMessages == "true") then {
-	_delayMike = ceil (getMissionConfigValue "casDelay" / 60);
-
-	_msg = format ["All Units be advised: CAS Aircraft is rerouted to your coordinates. ETA: %1 mike", _delayMike];
-
-	if (_customAudio == "true") then {
-		[_msg,_supportControlName,"msg_CASReroute",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		[_msg,_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-	
-	sleep 10;
-};
+_delayMike = ceil (getMissionConfigValue "casDelay" / 60);
+_msg = format ["All Units be advised: CAS Aircraft is rerouted to your coordinates. ETA: %1 mike", _delayMike];
+[_msg,_supportControlName,"msg_CASReroute",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 switch _weaponTypesID do {
 	case 0 : { missionNameSpace setVariable ["casMGruns",(missionNameSpace getVariable "casMGruns") - 1,true]; };
@@ -136,14 +124,8 @@ _ehFired = _plane addeventhandler [
 ];
 _plane setvariable ["ehFired",_ehFired];
 
-if (_audioMessages == "true") then {
-	if (_customAudio == "true") then {
-		["All Units be advised: CAS Aircraft is inbound.",_supportControlName,"msg_CASInbound",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["All Units be advised: CAS Aircraft is inbound.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};
+
+["All Units be advised: CAS Aircraft is inbound.",_supportControlName,"msg_CASInbound",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 //--- Approach
 _fire = [] spawn {waituntil {false}};
@@ -209,17 +191,8 @@ if (!canMove _plane) exitWith {
 
 	_plane setDamage 1;
 	
-	if (_audioMessages == "true") then {
-		if (_customAudio == "true") then {
-			["All Units be advised: CAS Element was lost during Firemission.",_supportControlName,"msg_CASLostFire",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		}
-		else {
-			["All Units be advised: CAS Element was lost during Firemission.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		};
+	["All Units be advised: CAS Element was lost during Firemission.",_supportControlName,"msg_CASLostFire",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
-		sleep 5;
-	};
-	
 	if (getMissionConfigValue "casPenalty" > 0 ) then {
 		_cooldown = getMissionConfigValue "casCooldown" + getMissionConfigValue "casPenalty";
 
@@ -229,26 +202,12 @@ if (!canMove _plane) exitWith {
 		
 		missionNameSpace setVariable ["casStatus",0,true];
 		
-		if (_audioMessages == "true") then {
-			if (_customAudio == "true") then {
-				["Be advised: New CAS is available.",_supportControlName,"msg_CASAvailable",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			}
-			else {
-				["Be advised: New CAS is available.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			};
-		};
+		["Be advised: New CAS is available.",_supportControlName,"msg_CASAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	}
 	else {
 		missionNameSpace setVariable ["casStatus",0,true];
 
-		if (_audioMessages == "true") then {
-			if (_customAudio == "true") then {
-				["No other CAS Aircrafts available. You are on your own now.",_supportControlName,"msg_CASNoCAS",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			}
-			else {
-				["No other CAS Aircrafts available. You are on your own now.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			};
-		};
+		["No other CAS Aircrafts available. You are on your own now.",_supportControlName,"msg_CASNoCAS",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
 };
 
@@ -264,14 +223,7 @@ if ({_x == "bomblauncher"} count _weaponTypes == 0) then {
 	};
 };
 
-if (_audioMessages == "true") then {
-	if (_customAudio == "true") then {
-		["CAS Firemission done. Aircraft is leaving the staging area.",_supportControlName,"msg_CASDone",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["CAS Firemission done. Aircraft is leaving the staging area.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};
+["CAS Firemission done. Aircraft is leaving the staging area.",_supportControlName,"msg_CASDone",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 waituntil {_plane distance _pos > _dis || !canMove _plane};
 
@@ -288,57 +240,26 @@ if (canMove _plane) then {
 		missionNameSpace setVariable ["casStatus",3,true];
 
 		_cooldownMike = ceil (getMissionConfigValue "casCooldown" / 60);
-		
-		if (_audioMessages == "true") then {
-			_msg = format ["Be advised: CAS Aircraft is returning to holding pattern and preparing for new strike. ETA: %1 mike",_cooldownMike];
-			
-			if (_customAudio == "true") then {
-				[_msg,_supportControlName,"msg_CASPrepare",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			}
-			else {
-				[_msg,_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			};
-			
-			sleep 10;
-		};
-		
+
+		_msg = format ["Be advised: CAS Aircraft is returning to holding pattern and preparing for new strike. ETA: %1 mike",_cooldownMike];
+		[_msg,_supportControlName,"msg_CASPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+
 		sleep getMissionConfigValue "casCooldown";
 		
 		missionNameSpace setVariable ["casStatus",0,true];
 
-		if (_audioMessages == "true") then {
-			if (_customAudio == "true") then {
-				["Be advised: New CAS is available.",_supportControlName,"msg_CASAvailable",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			}
-			else {
-				["Be advised: New CAS is available.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			};
-		};
+		["Be advised: New CAS is available.",_supportControlName,"msg_CASAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	}
 	else {
 	
 		missionNameSpace setVariable ["casStatus",0,true];
 
-		if (_audioMessages == "true") then {
-			if (_customAudio == "true") then {
-				["Be advised: Aircraft is bingo ammo and RTB. No more CAS Strikes available.",_supportControlName,"msg_CASLastCAS",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			}
-			else {
-				["Be advised: Aircraft is bingo ammo and RTB. No more CAS Strikes available.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			};
-		};
+		["Be advised: Aircraft is bingo ammo and RTB. No more CAS Strikes available.",_supportControlName,"msg_CASLastCAS",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
 } 
 else {
 	if (_audioMessages == "true") then {
-		if (_customAudio == "true") then {
-			["All Units be advised: CAS Element was lost on extraction.",_supportControlName,"msg_CASLostExtract",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		}
-		else {
-			["All Units be advised: CAS Element was lost on extraction.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		};
-	
-		sleep 5;
+		["All Units be advised: CAS Element was lost on extraction.",_supportControlName,"msg_CASLostExtract",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
 	
 	if (getMissionConfigValue "casPenalty" > 0 ) then {
@@ -346,28 +267,14 @@ else {
 
 		missionNameSpace setVariable ["casStatus",3,true];
 		
-		sleep _cooldown;		
-		
-		if (_audioMessages == "true") then {
-			if (_customAudio == "true") then {
-				["Be advised: New CAS is available.",_supportControlName,"msg_CASAvailable",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			}
-			else {
-				["Be advised: New CAS is available.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			};
-		};
+		sleep _cooldown;
+
+		["Be advised: New CAS is available.",_supportControlName,"msg_CASAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	}
 	else {
 
 		missionNameSpace setVariable ["casStatus",0,true];
 
-		if (_audioMessages == "true") then {
-			if (_customAudio == "true") then {
-				["No other CAS Aircrafts available. You are on your own now.",_supportControlName,"msg_CASNoCAS",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			}
-			else {
-				["No other CAS Aircrafts available. You are on your own now.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			};
-		};
+		["No other CAS Aircrafts available. You are on your own now.",_supportControlName,"msg_CASNoCAS",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
 };

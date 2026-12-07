@@ -74,4 +74,4 @@ if (!_result) exitWith {
 
 _dir = (getDir player) + 180;
 
-[[_casTargetPos,_dir, side player,_runID],UAMTcas_fnc_casExecute] remoteExec ["spawn",2];
+[[_casTargetPos,_dir, player,_runID],UAMTcas_fnc_casExecute] remoteExec ["spawn",2];

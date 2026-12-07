@@ -2,7 +2,7 @@ if (!isServer) exitWith {};
 
 missionNameSpace setVariable ["vlsStatus",2,true];
 
-params ["_targetPos","_side","_ammoID",["_createMarker",true]];
+params ["_targetPos","_side","_ammoID","_player",["_createMarker",true]];
 
 _vlsObj = missionNameSpace getVariable [(getMissionConfigValue "vlsName"),objNull];
 
@@ -23,18 +23,7 @@ if (_createMarker) then {
 	_vlsMrk setMarkerText _vlsMrkText;
 };
 
-if (_audioMessages == "true") then {
-	_msg = format ["Coordinates recieved. Preparing missile launch."];
-
-	if (_customAudio == "true") then {
-		[_msg,_supportControlName,"msg_vlsPrepare",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		[_msg,_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-
-	sleep 3.5;
-};
+["Coordinates recieved. Preparing missile launch.",_supportControlName,"msg_vlsPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 _vlsObj setVehicleAmmo 1;
 
@@ -51,34 +40,14 @@ else {
 if ( _ammo != _vlsObj currentMagazineTurret [0] ) then {
 	_vlsObj loadMagazine [[0],"weapon_VLS_01",_ammo];
 
-	if (_audioMessages == "true") then {
-		_msg = format ["Reloading Missile Array. Time to launch: 2.5 mike!"];
-
-		if (_customAudio == "true") then {
-			[_msg,_supportControlName,"msg_vlsReload",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		}
-		else {
-			[_msg,_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		};
-	};
+	["Reloading Missile Array. Time to launch: 2.5 mike!",_supportControlName,"msg_vlsReload",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 };
 
 sleep 1;
 
 waitUntil {sleep 1; weaponState [_vlsObj,[0]] #6 == 0 && weaponState [_vlsObj,[0]] #5 == 0 };
 
-if (_audioMessages == "true") then {
-	
-	_msg = format ["All units be advised: Missile away!"];
-	if (_customAudio == "true") then {
-		[_msg,_supportControlName,"msg_vlsAway",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		[_msg,_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-	
-	sleep 3.5;
-};
+["All units be advised: Missile away!",_supportControlName,"msg_vlsAway",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 sleep (getMissionConfigValue "vlsDelay");
 
@@ -96,6 +65,8 @@ waitUntil {missionNameSpace getVariable ["vlsMissile",objNull] != objNull };
 
 _vlsObj disableAI "FIREWEAPON";
 
+/*
+// Audio Files not existing so not needed
 waitUntil { sleep 0.5; (missionNameSpace getVariable ["vlsMissile",objNull] distance2D _target < 1000 || getPos (missionNameSpace getVariable ["vlsMissile",objNull]) select 2 > 1000) };
 
 _error = false;
@@ -104,36 +75,17 @@ if ((getPos (missionNameSpace getVariable ["vlsMissile",objNull])) select 2 > 10
 	_error = true;
 };
 
-if (_audioMessages == "true") then {
-	if (_customAudio == "true") then {
-		["Missile distance to target: 1000 meters",_supportControlName,"msg_vls1000",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["Missile distance to target: 1000 meters",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};
+
+// ["Missile distance to target: 1000 meters",_supportControlName,"msg_vls1000",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+*/
 
 waitUntil {sleep 0.5; !alive (missionNameSpace getVariable ["vlsMissile",objNull]) || (missionNameSpace getVariable ["vlsMissile",objNull]) distance2D _target > 2000 || _error};
 
 if (!alive (missionNameSpace getVariable ["vlsMissile",objNull]) && !_error) then {
-	if (_audioMessages == "true") then {
-		if (_customAudio == "true") then {
-			["Missile Impact",_supportControlName,"msg_vlsimpact",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		}
-		else {
-			["Missile Impact",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		};
-	};
+	["Missile Impact",_supportControlName,"msg_vlsimpact",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 }
 else {
-	if (_audioMessages == "true") then {
-		if (_customAudio == "true") then {
-			["Missile Guidance Error. Executing Selfdestruct.",_supportControlName,"msg_vlsSelfDestruct",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		}
-		else {
-			["Missile Guidance Error. Executing Selfdestruct.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		};
-	};
+	["Missile Guidance Error. Executing Selfdestruct.",_supportControlName,"msg_vlsSelfDestruct",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 	missionNameSpace getVariable ["vlsMissile",objNull] setDamage 1;
 };
@@ -143,30 +95,13 @@ missionNameSpace setVariable ["vlsStatus",3,true];
 sleep 5;
 
 if ( (missionNameSpace getVariable "vlsHERounds") > 0 || (missionNameSpace getVariable "vlsClusterRounds") > 0 ) then {
+
 	sleep (10 + getMissionConfigValue "vlsCooldown");
 
-	if (_audioMessages == "true") then {
-		_msg = format ["Be advised: VLS array is reloaded. Standing by for new coordinates."];
-
-		if (_customAudio == "true") then {
-			[_msg,_supportControlName,"msg_vlsAvailable",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		}
-		else {
-			[_msg,_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		};
-	};
+	["Be advised: VLS array is reloaded. Standing by for new coordinates.",_supportControlName,"msg_vlsAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 }
 else {
-	if (_audioMessages == "true") then {
-		_msg = format ["Be advised: VLS is bingo ammo. No more missile strikes available."];
-
-		if (_customAudio == "true") then {
-			[_msg,_supportControlName,"msg_vlsEnd",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		}
-		else {
-			[_msg,_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		};
-	};
+	["Be advised: VLS is bingo ammo. No more missile strikes available.",_supportControlName,"msg_vlsEnd",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 };
 
 _vlsObj setVehicleReceiveRemoteTargets false;

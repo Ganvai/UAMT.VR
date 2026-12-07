@@ -51,4 +51,4 @@ closeDialog 0;
 deleteMarkerLocal (player getVariable ["casStrikeMrkLocal",""]);
 deleteMarkerLocal (player getVariable ["casStrikeDirMrkLocal",""]);
 
-[_casTargetPos,_dir, side player,_weaponID,true] remoteExec ["UAMTcas_fnc_casExecute",2];
+[_casTargetPos,_dir, side player,_weaponID,true,player] remoteExec ["UAMTcas_fnc_casExecute",2];
