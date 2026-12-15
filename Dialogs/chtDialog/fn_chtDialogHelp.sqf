@@ -1,4 +1,4 @@
-_helpText = format [ "<t size='1.3'>Call Helicopter Transport</t><br/><br/>
+_helpText = "<t size='1.3'>Call Helicopter Transport</t><br/><br/>
 <t size='0.9' underline='1'>How To:</t><br/>
 <t size='0.9'>1. Choose a Helicopter for transport.<br/>
 2. Choose the Pickup Location on the Map.<br/>
@@ -12,7 +12,7 @@ _helpText = format [ "<t size='1.3'>Call Helicopter Transport</t><br/><br/>
 3. The Helicopter will land and wait at the Pickup Location for 5 minutes.<br/>
 4. All passengers can order the Helicopter to start and fly to the Drop Off Location once they are in the helicopter.<br/>
 5. Once every passenger is out at the Drop Off Location, the Helicopter will fly back to base.<br/>
-</t>", _noBoCMsg];
+</t>";
 
 [_helpText,"Help"]spawn BIS_fnc_guiMessage;
 

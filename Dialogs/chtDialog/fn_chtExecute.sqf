@@ -121,7 +121,7 @@ waitUntil {sleep 1; time - _timer > 600 || count (crew _heliVeh) > _crew || !can
 
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
-	[_heliVeh,_heliIndex,_side]call chtDialog_fnc_chtDestroyed;
+	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 };
 
 if (count (crew _heliVeh) == _crew) then {
@@ -130,10 +130,10 @@ if (count (crew _heliVeh) == _crew) then {
 
 waitUntil {sleep 1; time - _timer > 900 || count (crew _heliVeh) > _crew || !canMove _heliVeh};
 
-if  (time - _timer > getMissionConfigValue "chtTimeOut"  && count (crew _heliVeh) == _crew && canMove _heliVeh) exitWith {
+if  (time - _timer > 300  && count (crew _heliVeh) == _crew && canMove _heliVeh) exitWith {
 
 	if (count (crew _heliVeh) == _crew) then {
-		["Helo Airtaxi to TOC. Nobody showed up. Transport Helicopter is returning to base.","msg_transportRTBNoLoad",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+		["Helo Airtaxi to TOC. Nobody showed up. Transport Helicopter is returning to base.","msg_transportNoShow",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
 	
 	deleteVehicle _pad1;
@@ -149,19 +149,24 @@ if  (time - _timer > getMissionConfigValue "chtTimeOut"  && count (crew _heliVeh
 	WaitUntil {sleep 1; (_despawnPos distance2D _heliVeh < 50) || !canMove _heliVeh};
 
 	deleteVehicleCrew _heliVeh;
-	deleteVehicle _heliVeh;	
+	deleteVehicle _heliVeh;
+
+	_heliTempArray = missionNameSpace getVariable "chtHeliArray";
+	(_heliTempArray select _heliIndex) set [1,true];
+
+	missionNameSpace setVariable ["chtHeliArray",_heliTempArray,true];
 };
 
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
-	[_heliVeh,_heliIndex,_side]call chtDialog_fnc_chtDestroyed;
+	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 };
 
 waitUntil {sleep 1; _heliVeh getVariable ["_startOrders",false] || !canMove _heliVeh};
 
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
-	[_heliVeh,_heliIndex,_side]call chtDialog_fnc_chtDestroyed;
+	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 };
 
 // AI Behaviour
@@ -182,14 +187,14 @@ waitUntil {sleep 1;_destPos distance2D _heliVeh <  20 || !canMove _heliVeh};
 
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
-	[_heliVeh,_heliIndex,_side]call chtDialog_fnc_chtDestroyed;
+	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 };
 
 waitUntil {sleep 1;(velocity  _heliVeh select 2) > -0.2 &&	(getPosATL _heliVeh select 2) <  0.5 || !canMove  _heliVeh};
 
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
-	[_heliVeh,_heliIndex,_side]call chtDialog_fnc_chtDestroyed;
+	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 };
 
 _msg = "Touchdown on designated Coordinates. Everybody get out. Good luck out there.";
@@ -206,7 +211,7 @@ waitUntil {sleep 1; (count (crew _heliVeh) <= _crew) || !canMove _heliVeh};
 
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
-	[_heliVeh,_heliIndex,_side]call chtDialog_fnc_chtDestroyed;
+	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 };
 
 _msg = "Everybody is out. We are on our way back.";
@@ -226,7 +231,7 @@ WaitUntil {sleep 1; (_despawnPos distance2D _heliVeh < 100) || !canMove _heliVeh
 
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
-	[_heliVeh,_heliIndex,_side]call chtDialog_fnc_chtDestroyed;
+	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 };
 
 deleteVehicleCrew _heliVeh;
