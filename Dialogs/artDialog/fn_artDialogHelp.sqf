@@ -1,4 +1,4 @@
-_helpText = format [ "<t size='1.3'>Artillery Call</t><br/><br/>
+_helpText = "<t size='1.3'>Artillery Call</t><br/><br/>
 <t size='0.9' underline='1'>How To:</t><br/>
 <t size='0.9'>1. Choose an Artillery Element from the List 'Artillery'.<br/>
 2. Now choose the Ammunition for the strike.<br/>
@@ -14,7 +14,7 @@ _helpText = format [ "<t size='1.3'>Artillery Call</t><br/><br/>
 3. There can be 'No Fire Zones' on the Map in which some Ammunition of the Artillery might be prohibited (for example because of the risk of collateral damage).<br/>
 4. There is a warning message when the Position for the Strike is not in range for the Artillery. Artillery range can differ depending on wind and used ammunition.<br/>
 5. Some Artillery have a minimum distance. When your strike position is to close, you get also the 'not in Range'-Warning. Most of the mechanized Artillery Elements or Rocket-Ammunitions have this limitaion.<br/>
-</t>", _noBoCMsg];
+</t>";
 
 [_helpText,"Help"]spawn BIS_fnc_guiMessage;
 

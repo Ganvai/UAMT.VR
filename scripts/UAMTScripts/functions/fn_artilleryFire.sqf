@@ -74,12 +74,12 @@ else {
 };
 
 switch _dispPattern do {
-	case 1 : { _fireMode = {_pos = _center getPos [random _radius, random 360]} ; }; //Random Radius
 	case 2 : { _fireMode = {_pos = _center getPos [_radius * sqrt random 1, random 360]} ; }; //Random Area
 	case 3 : { _fireMode = {_pos = _center getPos [_radius * random [- 1, 0, 1], random 180]} ; }; // Normal Distribution
 	case 4 : { _fireMode = {_pos = _center getPos [_radius * (1 - abs random [- 1, 0, 1]), random 360]} ; }; // Inverted normal distribution, random radius
 	case 5 : { _fireMode = {_pos = _center getPos [_radius * sqrt (1 - abs random [- 1, 0, 1]), random 360]} ; }; //  Inverted normal distribution, random area
 	case 6 : { _fireMode = {_pos = _center getPos [sqrt (_innerRadius^2 + random (_radius^2 - _innerRadius^2)), random 360]} ; }; // Random Area Ring
+	default { _fireMode = {_pos = _center getPos [random _radius, random 360]} ; }; //Random Radius
 };
 
 if (typeName _condition == "CODE") then {

@@ -18,11 +18,11 @@ if (((((missionNameSpace getVariable "fullArti") select lbCurSel 9900101) select
 
 _text = format ['Radius: %1 m',_newValue];
 ctrlSetText [9900106, _text];
-(player getVariable "artMrkRadLocal") setMarkersize [_newValue,_newValue];
+(player getVariable "artMrkRadLocal") setMarkersizeLocal [_newValue,_newValue];
 
 if(_newValue > 0 && lbCurSel 9900105 > 0) then {
-	(player getVariable "artMrkRadLocal") setMarkerAlpha 1;
+	(player getVariable "artMrkRadLocal") setMarkerAlphaLocal 1;
 }
 else {
-	(player getVariable "artMrkRadLocal") setMarkerAlpha 0;
+	(player getVariable "artMrkRadLocal") setMarkerAlphaLocal 0;
 };

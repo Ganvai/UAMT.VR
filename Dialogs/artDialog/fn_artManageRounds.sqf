@@ -30,12 +30,12 @@ if (_ammoCount > 0 ) then {
 }
 else {
 	_sliderControl sliderSetRange [0, 0];
-	findDisplay 99001 displayCtrl 9900104 ctrlSetText ['Out of Ammo'];
+	findDisplay 99001 displayCtrl 9900104 ctrlSetText "Out of Ammo";
 };
 
 if (_sliderOld > (sliderRange _sliderControl) select 1) then {
-	_sliderControl sliderSetPosition (sliderRange _sliderControl) select 1;
-	_text = format ['%1 Rounds',(sliderRange _sliderControl) select 1];
+	_sliderControl sliderSetPosition ((sliderRange _sliderControl) select 1);
+	_text = format ['%1 Rounds',((sliderRange _sliderControl) select 1)];
 	findDisplay 99001 displayCtrl 9900104 ctrlSetText _text;
 }
 else {

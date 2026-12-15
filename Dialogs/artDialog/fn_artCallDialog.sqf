@@ -86,4 +86,4 @@ closeDialog 0;
 deleteMarkerLocal (player getVariable "artMrkLocal");
 deleteMarkerLocal (player getVariable "artMrkRadLocal");
 
-[_targetPos,_artIndex,_ammoIndex,_rounds,_pattern,_radius,side player] remoteExec ["artDialog_fnc_artExecuteDialog",2];
+[_targetPos,_artIndex,_ammoIndex,_rounds,_pattern,_radius,side player,player] remoteExec ["artDialog_fnc_artExecuteDialog",2];

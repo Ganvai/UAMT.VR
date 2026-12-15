@@ -1,29 +1,52 @@
-params ["_targetPos", "_artIndex", "_ammoIndex", "_rounds", "_pattern", "_radius","_side",["_createMarker",true]];
+if !(isServer) exitWith{};
 
-_audioMessages = getMissionConfigValue "supportMessages";
-_customAudio = getMissionConfigValue "supportCustomAudio";
-_supportControlName = getMissionConfigValue "supportControlName";
+params ["_targetPos", "_artIndex", "_ammoIndex", "_rounds", "_pattern", "_radius","_side","_caller",["_createMarker",true]];
 
-//Firemode Code Variable for Pattern Fire Modes
-_fireMode = {};
-_artiETA = 0;
+if (missionNameSpace getVariable ["artiStatus",0] != 0) exitWith {
+	["An artillery strike is already called and in progress. Wait until the Artilelry is available again and coordinate your Strike with the other units.", "Error"] remoteExec ["BIS_fnc_guiMessage",_caller];
+};
 
-_fullArti = missionNameSpace getVariable "fullArti";
-//Needed Resources from Artillery Config
-_artillery = (_fullArti select _artIndex) select 1;
-_artiAmmo = (((_fullArti select _artIndex) select 2) select _ammoIndex) select 0;
+// Get the artillery Array and check if call is correct
+private _fullArti = missionNameSpace getVariable "fullArti";
+if (_artIndex < 0 || _artIndex >= count _fullArti) exitWith {
+	["Wrong Artillery Index", "Error"] remoteExec ["BIS_fnc_guiMessage",_caller];
+};
 
-// Remove Ammo from Ammopool for Artillery
+// Get the artillery battery
+private _battery = _fullArti select _artIndex;
+
+// Get the ammo for the artillery
+private _ammoArr = _battery select 2;
+if (_ammoIndex < 0 || _ammoIndex >= count _ammoArr) exitWith {
+	["Wrong Ammo Index", "Error"] remoteExec ["BIS_fnc_guiMessage",_caller];
+};
+
+// Check if all Turrets are alive
+private _artiArr = ((_battery select 1) apply {missionNameSpace getVariable [_x,objNull]}) select {alive _x};
+if (_artiArr isEqualTo []) exitWith {
+	["No available artillery turrets.", "Error"] remoteExec ["BIS_fnc_guiMessage",_caller];
+};
+
+private _ammoEntry = _ammoArr select _ammoIndex;
+private _artiAmmo = _ammoEntry select 0;
+private _remaining = _ammoEntry select 2;
+
+// Now, change the Artillery status
+missionNameSpace setVariable ["artiStatus",2,true];
+
 _artiAmmoRemaining = (((_fullArti select _artIndex) select 2) select _ammoIndex) select 2;
 _artiNewAmmoCount = _artiAmmoRemaining - _rounds;
 (((_fullArti select _artIndex) select 2) select _ammoIndex) set [2,_artiNewAmmoCount];
 missionNameSpace setVariable ["fullArti",_fullArti,true];
 
-// Set ArtiStatus for Interface Control
-missionNameSpace setVariable ["artiStatus",2,true];
+//Firemode Code Variable for Pattern Fire Modes
+_fireMode = {};
+_artiETA = 0;
 
 _artCount = (missionnamespace getVariable ["artiStrikeCount",0]) + 1;
 missionnamespace setVariable ["artiStrikeCount",_artCount,true];
+
+private _markers = [];
 
 if (_createMarker) then {
 	
@@ -40,7 +63,10 @@ if (_createMarker) then {
 	_mrkRadName setMarkerAlpha 1;
 	_mrkRadName setMarkershape "ELLIPSE";
 	_mrkRadName setMarkersize [_radius,_radius];
+
+	_markers = [_mrkName,_mrkRadName];
 };
+
 // Make Objects from the String Array of Artillery Classnames
 _artiArr = [];
 {
@@ -52,18 +78,8 @@ _artiArr = [];
 _artiETA = _artiArr select 0 getArtilleryETA [_targetPos, _artiAmmo];
 
 // Confirm Firemission Message
-if (_audioMessages == "true") then {
-	_artiMessage = format ["All Units be advised: Artillery Coordinates recieved. Starting Firemission. Splash ETA: %1 Seconds", round _artiETA];
-
-	if (_customAudio == "true") then {
-		[_artiMessage,_supportControlName,"msg_ArtilleryStarting",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		[_artiMessage,_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-	
-	sleep 3;
-};
+_artiMessage = format ["All Units be advised: Artillery Coordinates recieved. Starting Firemission. Splash ETA: %1 Seconds", round _artiETA];
+[_artiMessage,"msg_ArtilleryStarting",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 // Set Timer for ETA Message
 _timer = time;
@@ -90,12 +106,11 @@ for "_i" from 1 to _rounds do {
 		_rotator = 0;
 	};
 };
-	
+
 if (_pattern == 0) then {
+
 	// Rapid Fire Mode
-	
 	_artiCount = count _artiArr;
-	
 	
 	// Spawn Fire execution
 	0 = [_artiArr,_artiAmmo,_targetPos,_shotsArray] spawn {
@@ -104,7 +119,7 @@ if (_pattern == 0) then {
 		
 		{		
 			// Set the right Ammo for Firemission
-			_x setVehicleAmmo 1;
+			[_x,1] remoteExec ["setVehicleAmmo",_x];
 			
 			// Execute Firemission
 			if ((_shotsArray select _forEachIndex) > 0) then {
@@ -116,7 +131,8 @@ if (_pattern == 0) then {
 	
 	sleep 10;
 	
-	waitUntil {sleep 2; unitReady (_artiArr select -1)};
+	_t0 = time;
+	waitUntil {sleep 2; unitReady (_artiArr select -1) || time - _t0 > 180};
 }
 else {
 	//All other Fire Modes
@@ -144,62 +160,47 @@ else {
 	waitUntil {sleep 1; {scriptDone _x} count _spawnHandles == count _artiArr};
 };
 
-// Send All Rounds Out Messsage
-if (_audioMessages == "true") then {
-	if (_customAudio == "true") then {
-		["Be advised: All rounds out.",_supportControlName,"msg_ArtilleryRounds",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["Be advised: All rounds out.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
+["Be advised: All rounds out.","msg_ArtilleryRounds",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
-	sleep 3;
+if (time < (_timer + _artiETA)) then {
+	waitUntil {sleep 1; time > _timer + _artiETA};
+	["Be advised: Splash.","msg_ArtillerySplash",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 };
 
-if (_audioMessages == "true") then {
-	if (time < (_timer + _artiETA)) then {
-		waitUntil {sleep 1; time > _timer + _artiETA};
-		
-		if (_customAudio == "true") then {
-			["Be advised: Splash.",_supportControlName,"msg_ArtillerySplash",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		}
-		else {
-			["Be advised: Splash.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		};
-		
-		sleep 3;
+if !(_markers isEqualTo []) then {
+	[_markers] spawn {
+		params ["_markers"];
+		sleep 60;
+		{deleteMarker _x;}forEach _markers;
 	};
 };
 
 missionNameSpace setVariable ["artiStatus",3,true];
 
-_cooldown = getMissionConfigValue "artiCooldown";
+// Is any ammo left in any battery?
+private _ammoLeft = 0;
+{
+	{
+		_ammoLeft = _ammoLeft + (_x select 2);
+	}forEach (_x select 2);
+}forEach (missionNameSpace getVariable ["fullArti",[]]);
 
+if (_ammoLeft > 0) then {
+	_cooldown = getMissionConfigValue "artiCooldown";
 
-if (_audioMessages == "true") then {
-
-	// Calculate Minutes for ETA message
-	_cooldownMike = ceil (getMissionConfigValue "artiCooldown" / 60);
-	
 	_msg = format ["All Units: Fire Mission done. Preparing new Strike. ETA: %1 mike.",_cooldownMike];
+	[_msg,_supportControlName,"msg_ArtilleryEnd",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
-	if (_customAudio == "true") then {
-		[_msg,_supportControlName,"msg_ArtilleryEnd",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		[_msg,_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};	
+	sleep _cooldown;
+
+	["Be advised: New Artillery Strike is available.","msg_ArtilleryAvailable",_side,_player] call UAMT_fnc_supportMessage;
+	missionNameSpace setVariable ["artiStatus",0,true];
+}
+else {
+	["All units, fire Mission done. This was the last strike available.","msg_ArtilleryLast",_side,_player] call UAMT_fnc_supportMessage;
+	missionNameSpace setVariable ["artiStatus",4,true];
 };
 
-sleep _cooldown;
 
-if (_audioMessages == "true") then {
-	if (_customAudio == "true") then {
-		["Be advised: New Artillery Strike is available.",_supportControlName,"msg_ArtilleryAvailable",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["Be advised: New Artillery Strike is available.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};
 
-missionNameSpace setVariable ["artiStatus",0,true];
+
