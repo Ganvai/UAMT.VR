@@ -597,7 +597,7 @@ cFcivilMessages = true; // Enables if a message is played. If false, only a mark
 cFfriendlies = true; // Enables messages when killing friendlys
 cFfriendliesMessages = true; // Enables if a message is played. If false, only a marker on the Map appears
 cFFriendlySides[] = {"west","independent"};	// Sides which are considered friendlies.
-// Available sides: "west","east","indipendent"
+// Available sides: "west","east","independent"
 
 // Configs for Messages:
 

@@ -574,6 +574,8 @@ class CfgFunctions
 			class welcomeMessage{};
 			
 			class supportMessage{};
+
+			class cfInit{};
 			
 			//Supply Crate Functions
 			class getItemMass{};
