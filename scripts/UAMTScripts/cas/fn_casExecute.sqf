@@ -2,16 +2,13 @@ if (!isServer) exitWith {};
 
 params ["_targetPos","_dir","_player","_weaponTypesID",["_createMarker",true]];
 
-if (missionNameSpace getVariable ["casStatus",0] != 0) exitWith {
+if (missionNameSpace getVariable ["casStatus",0] > 1) exitWith {
 	["Another CAS is currently in progress. Wait until it is done and coordinate with your teammates for another strike.", "Error"] remoteExec ["BIS_fnc_guiMessage",_player];
 };
 
 _side = side _player;
 
 missionNameSpace setVariable ["casStatus",2,true];
-
-_casCount = (missionnamespace getVariable ["casCount",0]) + 1;
-missionnamespace setVariable ["casCount",_casCount,true];
 
 if (_createMarker) then {
 	
@@ -35,19 +32,13 @@ if (_createMarker) then {
 // Getting the global variable config values
 _planeClass = getMissionConfigValue "casClass";
 
-_delayMike = ceil (getMissionConfigValue "casDelay" / 60);
-_msg = format ["All Units be advised: CAS Aircraft is rerouted to your coordinates. ETA: %1 mike", _delayMike];
-[_msg,"msg_CASReroute",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
-
-switch _weaponTypesID do {
-	case 0 : { missionNameSpace setVariable ["casMGruns",(missionNameSpace getVariable "casMGruns") - 1,true]; };
-	case 1 : { missionNameSpace setVariable ["casMisRuns",(missionNameSpace getVariable "casMisRuns") - 1,true]; };
-	case 2 : { missionNameSpace setVariable ["casMGruns",(missionNameSpace getVariable "casMGruns") - 1,true]; missionNameSpace setVariable ["casMisRuns",(missionNameSpace getVariable "casMisRuns") - 1,true]; };
-	case 3 : { missionNameSpace setVariable ["casBombRuns",(missionNameSpace getVariable "casBombRuns") - 1,true]; };
-};
-
 _planeCfg = configfile >> "cfgvehicles" >> _planeClass;
-if !(isclass _planeCfg) exitwith {["Vehicle class '%1' not found",_planeClass] call bis_fnc_error; false};
+if !(isclass _planeCfg) exitwith {
+	_msg = format ["Vehicle class '%1' not found. CAS was aborted.",_planeClass];
+	[_msg, "Error"] remoteExec ["BIS_fnc_guiMessage",_player];
+	missionNameSpace setVariable ["casStatus",0,true];
+	false
+};
 
 //--- Detect gun
 _weaponTypes = switch _weaponTypesID do {
@@ -72,10 +63,26 @@ _weapons = [];
 
 if (count _weapons == 0) exitwith {
 	if (_createMarker) then {deleteMarker _mrkName;deleteMarker _mrkDirName;};
-	["No weapon of types %2 wound on '%1'",_planeClass,_weaponTypes] call bis_fnc_error;
+	_msg = format ["No weapon of types %2 wound on '%1'",_planeClass,_weaponTypes];
+	[_msg, "Error"] remoteExec ["BIS_fnc_guiMessage",_player];
 	missionNameSpace setVariable ["casStatus",0,true];
 	false
 };
+
+_casCount = (missionnamespace getVariable ["casCount",0]) + 1;
+missionnamespace setVariable ["casCount",_casCount,true];
+
+switch _weaponTypesID do {
+	case 0 : { missionNameSpace setVariable ["casMGruns",(missionNameSpace getVariable "casMGruns") - 1,true]; };
+	case 1 : { missionNameSpace setVariable ["casMisRuns",(missionNameSpace getVariable "casMisRuns") - 1,true]; };
+	case 2 : { missionNameSpace setVariable ["casMGruns",(missionNameSpace getVariable "casMGruns") - 1,true]; missionNameSpace setVariable ["casMisRuns",(missionNameSpace getVariable "casMisRuns") - 1,true]; };
+	case 3 : { missionNameSpace setVariable ["casBombRuns",(missionNameSpace getVariable "casBombRuns") - 1,true]; };
+};
+
+
+_delayMike = ceil (getMissionConfigValue "casDelay" / 60);
+_msg = format ["All Units be advised: CAS Aircraft is rerouted to your coordinates. ETA: %1 mike", _delayMike];
+[_msg,"msg_CASReroute",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 //_posATL = getposatl _logic;
 _pos = +_targetPos;
@@ -214,7 +221,7 @@ if (!canMove _plane) exitWith {
 		["Be advised: New CAS is available.","msg_CASAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	}
 	else {
-		missionNameSpace setVariable ["casStatus",0,true];
+		missionNameSpace setVariable ["casStatus",4,true];
 
 		["No other CAS Aircrafts available. You are on your own now.","msg_CASNoCAS",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};

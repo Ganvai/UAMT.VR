@@ -16,14 +16,14 @@ if (_casTargetPos isEqualTo [0,0,0]) exitWith{
 
 _firezoneCheck = false;
 
-{	
-	_fireZoneCheck = _casTargetPos inArea _x;
-}forEach getMissionConfigValue "casNoFireZones";
-
 {
 	if (_casTargetPos inArea _x) exitWith {_fireZoneCheck = true;};
 }forEach getMissionConfigValue "casNoFireZones";
-	
+
+if (_fireZoneCheck) exitWith {
+	["Target is in No Fire Zone!", "Error"] call BIS_fnc_guiMessage;
+};
+
 _runName = "Machine Gun";
 _ammo = 1;
 
