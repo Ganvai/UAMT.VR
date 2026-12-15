@@ -150,25 +150,27 @@ UAMTQMqueue = [];
 		private _length = -1;
 		private _targets = 0;
 
+		// isNil to catch errors
 		isNil {
-			// delete the length and target entry from the array to avoid any backwards compatibility issues
-			if (count _queueMsg >= 9) then {
+
+			// Check if _queueMsg is large enough to have length
+			if (count _queueMsg >= 8) then {
 				_length = _queueMsg select 7;
-				_targets = _queueMsg select 8;
+
+				// Check if _queueMsg is large enought to have targets. If no targets are specified message will be send to all players
+				if (count _queueMsg >= 9) then {
+					_targets = _queueMsg select 8;
+				};
+
+				// Resize array for quick message play function
 				_queueMsg resize 7;
+
+				// Play the message
+				_queueMsg remoteExec ["UAMT_fnc_quickMsgPlay",_targets];
 			};
-
-			if (_targets isEqualTo []) then {
-				_targets = 0;
-			};
-
-			// play the message on all clients
-			_queueMsg remoteExec ["UAMT_fnc_quickMsgPlay",_targets];
-
-			// Sleep until the message was played and add additional 2 seconds to it
-
 		};
 
+		// Check if length was set and then sleep till message was played
 		if (_length >= 0) then {sleep (_length + 1)};
 	};
 };

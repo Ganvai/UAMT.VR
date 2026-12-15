@@ -113,8 +113,12 @@ if (_sound != "") then {
 };
 
 //Showing the formated Message
+UAMT_QMshownID = (missionNameSpace getVariable ["UAMT_QMshownID",0]) + 1;
+
+private _shownID = UAMT_QMshownID;
+
 titleText [_finalMsg, _style, 0.1, true, true];
 
 sleep _duration;
 
-titletext "";
+if (UAMT_QMshownID == _shownID) then {titleText ["","PLAIN",0.1]};
