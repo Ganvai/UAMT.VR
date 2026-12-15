@@ -130,7 +130,18 @@ class CfgSounds
 		sound[] = {"sounds\UAMTSounds\cht\msg_transportRefuel.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
-	
+
+	class msg_transportWaiting {
+		name = "msg_transportWaiting";										// how the sound is referred to in the editor
+		sound[] = {"sounds\UAMTSounds\cht\msg_transportWaiting.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
+	};
+
+	class msg_transportNoShow {
+		name = "msg_transportNoShow";										// how the sound is referred to in the editor
+		sound[] = {"sounds\UAMTSounds\cht\msg_transportNoShow.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
+	};
 	//--------------------------------------------------------------------------
 	// Artillery Messages
 	//--------------------------------------------------------------------------

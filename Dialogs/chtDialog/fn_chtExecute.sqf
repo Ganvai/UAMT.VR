@@ -1,9 +1,5 @@
 params ["_heliclass","_heliIndex","_pickupPos1", "_destPos1","_player"];
 
-_audioMessages = getMissionConfigValue "supportMessages";
-_customAudio = getMissionConfigValue "supportCustomAudio";
-_supportControlName = getMissionConfigValue "supportControlName";
-
 _heliPassengers = [];
 
 _side = side _player;
@@ -26,7 +22,6 @@ while { count _destPos < 1 } do
 	_destPos = _destPos1 findEmptyPosition [10, _max_distance, _heliClass];
 	_max_distance = _max_distance + 10;
 };
-
 
 _chtNumber = (missionNameSpace getVariable ["chtCount",0]) + 1;
 missionNameSpace setVariable ["chtCount",_chtNumber,true];
@@ -89,7 +84,7 @@ if (getMissionConfigValue "chtDamage" == "false") then {
 }forEach _heliCrew;
 
 _msg = "This is Helo Airtaxi. Pickup location recieved. We are on our way.";
-[_msg,_supportControlName,"msg_transportConfirm",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+[_msg,"msg_transportConfirm",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 _wp1 = _heliGrp addWaypoint [_pickupPos, 0];
 _wp1 setWaypointType "LOAD";
@@ -98,16 +93,8 @@ _wp1 setWaypointBehaviour "CARELESS";
 
 waitUntil {sleep  1;(velocity  _heliVeh select 2) > -0.2 &&	(getPosATL _heliVeh select 2) <  0.5};
 
-if (_audioMessages == "true") then {
-	_msg = "Helo Airtaxi touchdown. Board the chopper. Give the orders when everybody is on board.";
-
-	if (_customAudio == "true") then {
-		[_msg,"Pilot","msg_transportPickup",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		[_msg,"Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
-};
+_msg = "Helo Airtaxi touchdown. Board the chopper. Give the orders when everybody is on board.";
+[_msg,"msg_transportTouchdown",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 _heliVeh setVariable ["_startOrders",false];
 
@@ -138,7 +125,7 @@ if (!canMove _heliVeh) exitWith {
 };
 
 if (count (crew _heliVeh) == _crew) then {
-	["The Transport Helicopter is at the Pickup Zone but it can only wait for another five Minutes. If no personal is there, it will return to base.","TOC","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",_player];
+	["Helo Airtaxi still waiting at LZ. We can only wait for five more minutes.","msg_transportWaiting",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 };
 
 waitUntil {sleep 1; time - _timer > 900 || count (crew _heliVeh) > _crew || !canMove _heliVeh};
@@ -146,7 +133,7 @@ waitUntil {sleep 1; time - _timer > 900 || count (crew _heliVeh) > _crew || !can
 if  (time - _timer > getMissionConfigValue "chtTimeOut"  && count (crew _heliVeh) == _crew && canMove _heliVeh) exitWith {
 
 	if (count (crew _heliVeh) == _crew) then {
-		["Nobody showed up. Transport Helicopter is returning to base.","TOC","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",_player];
+		["Helo Airtaxi to TOC. Nobody showed up. Transport Helicopter is returning to base.","msg_transportRTBNoLoad",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
 	
 	deleteVehicle _pad1;
@@ -184,7 +171,7 @@ if (!canMove _heliVeh) exitWith {
 
 _heliPassengers = crew _heliVeh arrayIntersect allPlayers;
 _msg = "All ground personal on board. Get ready for Lift-Off.";
-[_msg,_supportControlName,"msg_transportConfirm",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
+[_msg,"msg_transportLiftOff",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
 
 _wp1 = _heliGrp addWaypoint [_destPos, 0];
 _wp1 setWaypointType "LOAD";
@@ -206,7 +193,7 @@ if (!canMove _heliVeh) exitWith {
 };
 
 _msg = "Touchdown on designated Coordinates. Everybody get out. Good luck out there.";
-[_msg,_supportControlName,"msg_transportArrival",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
+[_msg,"msg_transportArrival",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
 
 sleep 10;
 
@@ -223,7 +210,7 @@ if (!canMove _heliVeh) exitWith {
 };
 
 _msg = "Everybody is out. We are on our way back.";
-[_msg,_supportControlName,"msg_transportBack",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
+[_msg,"msg_transportBack",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
 
 deleteVehicle _pad1;
 deleteVehicle _pad2;
@@ -246,10 +233,10 @@ deleteVehicleCrew _heliVeh;
 deleteVehicle _heliVeh;
 
 _msg = "All personal be advised: Transport helicopter is back at base.";
-[_msg,_supportControlName,"msg_transportBase",_side,_player,false] remoteExec ["UAMT_fnc_supportMessage",2];
+[_msg,"msg_transportBase",_side,_player,false] remoteExec ["UAMT_fnc_supportMessage",2];
 
 _msg = "Preparing Helicopter for new transport request.";
-[_msg,_supportControlName,"msg_transportRefuel",_side,_player,false] remoteExec ["UAMT_fnc_supportMessage",2];
+[_msg,"msg_transportRefuel",_side,_player,false] remoteExec ["UAMT_fnc_supportMessage",2];
 
 _cooldown = getMissionConfigValue "chtCooldown";
 
@@ -261,4 +248,4 @@ _heliTempArray = missionNameSpace getVariable "chtHeliArray";
 missionNameSpace setVariable ["chtHeliArray",_heliTempArray,true];
 
 _msg = "All personal be advised: Transport helicopter is fueled up and standing by.";
-[_msg,_supportControlName,"msg_transportAvailable",_side,_player,false] remoteExec ["UAMT_fnc_supportMessage",2];
+[_msg,"msg_transportAvailable",_side,_player,false] remoteExec ["UAMT_fnc_supportMessage",2];
