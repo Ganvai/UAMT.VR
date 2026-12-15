@@ -1,4 +1,4 @@
-params ["_textMsg","_audioFile","_side",["_player",""],["_specialTargets",false];
+params ["_textMsg","_audioFile","_side",["_player",""],["_specialTargets",false]];
 
 _control = getMissionConfigValue ("supportControlName");
 _audio = getMissionConfigValue ("supportMessageAudio");
@@ -8,10 +8,10 @@ _targets = [];
 if (getMissionConfigValue "supportMessages" isEqualTo "false") exitWith {};
 
 switch _audio do {
-    case "custom" : {};
     case "generic" : {_audioFile = "Radio"};
     case "vibration" : {_audiofile = "OMPhoneRingSMS"};
     case "silent" : {_audioFile = ""};
+    default {};
 };
 
 if !(_specialTargets) then {
@@ -37,4 +37,4 @@ else {
 };
 
 
-[_msg,_control,_audioFile,_side,0.5,"fffff","PLAIN DOWN",_targets] remoteExec ["UAMT_fnc_quickMsg",2];
+[_textMsg,_control,_audioFile,_side,0.5,"fffff","PLAIN DOWN",_targets] remoteExec ["UAMT_fnc_quickMsg",2];

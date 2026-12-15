@@ -573,7 +573,7 @@ class CfgFunctions
 			
 			class welcomeMessage{};
 			
-
+			class supportMessage{};
 			
 			//Supply Crate Functions
 			class getItemMass{};
