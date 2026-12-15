@@ -79,8 +79,8 @@ _weaponsControl lbSetData [4,"3"];
 
 	_firezoneCheck = false;
 
-	{	
-		_fireZoneCheck = _pos inArea _x;
+	{
+		if (_casTargetPos inArea _x) exitWith {_fireZoneCheck = true;};
 	}forEach getMissionConfigValue "casNoFireZones";
 
 	if (_fireZoneCheck) exitWith {
