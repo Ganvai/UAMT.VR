@@ -124,7 +124,7 @@ if (_pattern == 0) then {
 	sleep 10;
 	
 	_t0 = time;
-	waitUntil {sleep 2; unitReady (_artiArr select -1) || time - _t0 > 180};
+	waitUntil {sleep 2; (_artiArr findIf {!unitReady _x}) == -1 || time - _t0 > 180};
 }
 else {
 	//All other Fire Modes

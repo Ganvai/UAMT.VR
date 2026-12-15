@@ -1,5 +1,7 @@
 params ["_artIndex", "_ammoIndex", "_rounds", "_pattern", ["_radius",0]];
 
+if (_pattern isEqualTo 0) then {_radius = 0};
+
 if (missionNameSpace getVariable ["artiStatus",0] >= 2) exitWith {
 	["An artillery strike is already called and in progress. Wait until the Artillery is available again and coordinate your Strike with the other units.", "Error"] call BIS_fnc_guiMessage;
 };
@@ -67,10 +69,9 @@ _ammoName = (((_fullArti select _artIndex) select 2) select _ammoIndex) select 1
 _patternName = "";
 switch _pattern do {
 	case 0 : {_patternName = "Rapid Fire";};
-	case 1 : {_patternName = "Extended Disperion";};
-	case 2 : {_patternName = "Area";};
-	case 3 : {_patternName = "Inverted Dispersion";};
-	case 4 : {_patternName = "Ring";};
+	case 1 : {_patternName = "Area";};
+	case 2 : {_patternName = "Inverted Dispersion";};
+	case 3 : {_patternName = "Ring";};
 };
 
 _resultText = format ["You are calling an Artillery Strike with %1 , %2 rounds of %3 in %4 Mode in a Radius of %5 meter. Do you Confirm.",_artName,_rounds,_ammoName,_patternName,_radius];

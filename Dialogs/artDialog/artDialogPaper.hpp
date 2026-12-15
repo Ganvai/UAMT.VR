@@ -322,7 +322,7 @@ class artDialogPaper
 				
 			};
 			tooltip = "Distributionpattern for the Artillery Strike";
-			onLBSelChanged = "if(_this select 1 > 0) then {(player getVariable 'artMrkRadLocal') setMarkersize [sliderPosition 9900107,sliderPosition 9900107];(player getVariable 'artMrkRadLocal') setMarkerAlpha 1;}else{(player getVariable 'artMrkRadLocal') setMarkerAlpha 0;}";
+			onLBSelChanged = "[sliderPosition 9900107] call artDialog_fnc_artCheckRadiusDialog;";
 		};
 		
 		// Distance - Slider
