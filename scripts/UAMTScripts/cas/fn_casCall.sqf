@@ -47,7 +47,7 @@ _casTargetPos set [2,0];
 _firezoneCheck = false;
 
 {	
-	_fireZoneCheck = _casTargetPos inArea _x;
+	if (_casTargetPos inArea _x) exitWith {_fireZoneCheck = true;};
 }forEach getMissionConfigValue "casNoFireZones";
 
 if (_fireZoneCheck) exitWith {
@@ -63,14 +63,14 @@ switch _runID do {
 };
 _resultText = format ["You are calling a CAS Strike on the designated coordinates with %1. Do you confirm?",_runName];
 
-missionNameSpace setVariable ["casStatus",1,true];
-
 _result = false;
 private _result = [_resultText, "Confirm CAS Firemission?", true, true] call BIS_fnc_guiMessage;
 
 if (!_result) exitWith {
 	missionNameSpace setVariable ["casStatus",0,true];
 };
+
+missionNameSpace setVariable ["casStatus",1,true];
 
 _dir = (getDir player) + 180;
 

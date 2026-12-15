@@ -4,7 +4,6 @@ if (missionNameSpace getVariable ["casStatus",0] >= 2) exitWith{
 	["A CAS Strike is currently in progress. Wait until CAS is available again.", "Error"] call BIS_fnc_guiMessage;
 };
 
-
 _casTargetPos = getMarkerPos (player getVariable ["casStrikeMrkLocal",""]);
 
 if (_weaponID == -1) exitWith{
@@ -21,9 +20,9 @@ _firezoneCheck = false;
 	_fireZoneCheck = _casTargetPos inArea _x;
 }forEach getMissionConfigValue "casNoFireZones";
 
-if (_fireZoneCheck) exitWith {
-	["Target is in No Fire Zone!", "Error"] call BIS_fnc_guiMessage;
-};
+{
+	if (_casTargetPos inArea _x) exitWith {_fireZoneCheck = true;};
+}forEach getMissionConfigValue "casNoFireZones";
 	
 _runName = "Machine Gun";
 _ammo = 1;
@@ -51,4 +50,4 @@ closeDialog 0;
 deleteMarkerLocal (player getVariable ["casStrikeMrkLocal",""]);
 deleteMarkerLocal (player getVariable ["casStrikeDirMrkLocal",""]);
 
-[_casTargetPos,_dir, side player,_weaponID,true,player] remoteExec ["UAMTcas_fnc_casExecute",2];
+[_casTargetPos,_dir, player,_weaponID,true] remoteExec ["UAMTcas_fnc_casExecute",2];
