@@ -47,7 +47,7 @@ switch _message do {
 
 _id = getMissionConfigValue "supportControlName";
 
-if (getMissionConfigValue "supportCustomAudio" == "false") then {
+if (getMissionConfigValue "supportMessageAudio" != "custom") then {
 		_messageAudio = "Radio";
 };
 
