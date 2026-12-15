@@ -49,7 +49,7 @@ if (getMissionConfigValue "armoryObject" isNotEqualTo "") then {
 			{},
 			{},
 			{
-				call UAMT_fnc_loadoutArsenal;
+				call UAMTlo_fnc_loadoutArsenal;
 			},
 			{},
 			[],

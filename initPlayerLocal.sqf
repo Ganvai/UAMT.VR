@@ -227,7 +227,7 @@ if (getMissionConfigValue "mCC" == "true") then {
 
 
 //Condition in which radius around the "base"-Object the Base-Menu is available
-_conBaseMenu = {player distance2D base < 100 || missionstarted == false};
+_conBaseMenu = { player distance2D base < 100 || {!(missionNameSpace getVariable ["missionstarted",true])} };
 
 // Creating a Sub Menu Category Base with Logo
 _base_menu = ["Base Menu","Base Menu","images\Clan-Logo.paa",{call UAMTbmd_fnc_baseMenuCreateDialog},_conBaseMenu] call ace_interact_menu_fnc_createAction;
