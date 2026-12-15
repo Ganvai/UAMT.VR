@@ -512,7 +512,9 @@ if (getMissionConfigValue "cFcivil" == "true") then {
 				_mrkr setMarkerColor "colorRed";
 				_mrkr setMarkerAlpha 0.5;
 				
-				[_killer] remoteExec ["UAMT_fnc_cFCivMessage",2];
+				if (getMissionConfigValue "cFcivilMessages" isEqualTo "true") then {
+					[_killer] remoteExec ["UAMT_fnc_cFCivMessage",2];
+				};
 			};
 		}];
 	}forEach units civilian;
@@ -536,7 +538,9 @@ if (getMissionConfigValue "cFcivil" == "true") then {
 				_mrkr setMarkerColor "colorRed";
 				_mrkr setMarkerAlpha 0.5;
 				
-				[_killer] remoteExec ["UAMT_fnc_cFCivMessage",2];
+				if (getMissionConfigValue "cFcivilMessages" isEqualTo "true") then {
+					[_killer] remoteExec ["UAMT_fnc_cFCivMessage",2];
+				};
 			};
 		}];
 	}forEach agents;
@@ -558,7 +562,9 @@ if (getMissionConfigValue "cFcivil" == "true") then {
 					_mrkr setMarkerColor "colorRed";
 					_mrkr setMarkerAlpha 0.5;
 					
-					[_killer] remoteExec ["UAMT_fnc_cFCivMessage",2];
+					if (getMissionConfigValue "cFcivilMessages" isEqualTo "true") then {
+						[_killer] remoteExec ["UAMT_fnc_cFCivMessage",2];
+					};
 				};
 			}];		
 		};
@@ -586,7 +592,9 @@ if (getMissionConfigValue "cFfriendlies" == "true") then {
 					_mrkr setMarkerColor "colorRed";
 					_mrkr setMarkerAlpha 0.5;
 					
-					[_killer] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
+					if (getMissionConfigValue "cFfriendliesMessages" isEqualTo "true") then {
+						[_killer] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
+					};
 				};
 			}];
 		}forEach units west;
@@ -609,7 +617,10 @@ if (getMissionConfigValue "cFfriendlies" == "true") then {
 					_mrkr setMarkerColor "colorRed";
 					_mrkr setMarkerAlpha 0.5;
 					
-					[_killer] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
+					if (getMissionConfigValue "cFfriendliesMessages" isEqualTo "true") then {
+						[_killer] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
+					};
+
 				};
 			}];
 		}forEach units east;
@@ -632,7 +643,10 @@ if (getMissionConfigValue "cFfriendlies" == "true") then {
 					_mrkr setMarkerColor "colorRed";
 					_mrkr setMarkerAlpha 0.5;
 					
-					[_killer] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
+					if (getMissionConfigValue "cFfriendliesMessages" isEqualTo "true") then {
+						[_killer] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
+					};
+
 				};
 			}];
 		}forEach units independent;

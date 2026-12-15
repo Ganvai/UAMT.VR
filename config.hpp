@@ -592,9 +592,27 @@ hfsNoFireZones[] = {noFireZone_1};	// Areas where Heli Fire Support is prohibite
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 cFcivil = true; // Enables/Disables the Killed Civilian Feature
+cFcivilMessages = true; // Enables if a message is played. If false, only a marker on the Map appears
+
 cFfriendlies = true; // Enables messages when killing friendlys
+cFfriendliesMessages = true; // Enables if a message is played. If false, only a marker on the Map appears
 cFFriendlySides[] = {"west","independent"};	// Sides which are considered friendlies.
 // Available sides: "west","east","indipendent"
+
+// Configs for Messages:
+
+// Sets audio notification for messages from the support function.
+// "custom": plays custom voice line radio messages (english only)
+// "generic": plays a generic radio message from Arma
+// "vibration": plays a little buzzer sound with the message
+// "silent": plays no audio cue at all. Messages will still appear on players screens who are in supportMessageList
+cFMessageAudio = "custom";
+
+// Sets reciever of Casualty Feature Message
+// "player": Only player who shot the friendly gets the message.
+// "ALL": Every player gets the message
+cFMessageReciever = "ALL";
+
 
 
 //-----------------------------------------------------------------------

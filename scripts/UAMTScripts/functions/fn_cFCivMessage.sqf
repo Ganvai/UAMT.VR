@@ -21,10 +21,11 @@ if (!isServer) exitWith {};
 
 params ["_killer"];
 
-_messageText = "";
-_messageAudio = "";
+private _messageText = "";
+private _messageAudio = "";
+private _targets = 0;
 
-_message = floor (random 4);
+private _message = floor (random 4);
 
 switch _message do {
 	case 0 : {
@@ -47,10 +48,17 @@ switch _message do {
 
 _id = getMissionConfigValue "supportControlName";
 
-if (getMissionConfigValue "supportMessageAudio" != "custom") then {
-		_messageAudio = "Radio";
+switch (getMissionConfigValue "cFMessageAudio") do {
+    case "generic":   {_messageAudio = "Radio"};
+    case "vibration": {_messageAudio = "OMPhoneRingSMS"};
+    case "silent":    {_messageAudio = ""};
+    default {};
+};
+
+if (getMissionConfigValue "cFMessageReciever" isEqualTo "player") then {
+	_targets = _killer;
 };
 
 _messageText = format ["%1 Suspect: %2",_messageText, (name _killer)];
 
-[_messageText,_id,_messageAudio,side _killer,5,"ffffff","PLAIN DOWN"] call UAMT_fnc_quickMsg;
+[_messageText,_id,_messageAudio,side _killer,5,"ffffff","PLAIN DOWN",true,_targets] call UAMT_fnc_quickMsg;
