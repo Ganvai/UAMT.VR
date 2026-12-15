@@ -566,7 +566,7 @@ if (getMissionConfigValue "cFcivil" == "true") then {
 						[_killer] remoteExec ["UAMT_fnc_cFCivMessage",2];
 					};
 				};
-			}];		
+			}];
 		};
 	}] call CBA_fnc_addClassEventHandler;
 };
@@ -620,7 +620,6 @@ if (getMissionConfigValue "cFfriendlies" == "true") then {
 					if (getMissionConfigValue "cFfriendliesMessages" isEqualTo "true") then {
 						[_killer] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
 					};
-
 				};
 			}];
 		}forEach units east;
@@ -646,7 +645,6 @@ if (getMissionConfigValue "cFfriendlies" == "true") then {
 					if (getMissionConfigValue "cFfriendliesMessages" isEqualTo "true") then {
 						[_killer] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
 					};
-
 				};
 			}];
 		}forEach units independent;

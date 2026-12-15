@@ -601,11 +601,11 @@ cFFriendlySides[] = {"west","independent"};	// Sides which are considered friend
 
 // Configs for Messages:
 
-// Sets audio notification for messages from the support function.
+// Sets audio notification for messages
 // "custom": plays custom voice line radio messages (english only)
 // "generic": plays a generic radio message from Arma
 // "vibration": plays a little buzzer sound with the message
-// "silent": plays no audio cue at all. Messages will still appear on players screens who are in supportMessageList
+// "silent": plays no audio cue at all. Messages will still appear on players screens depending on cFMessageReciever
 cFMessageAudio = "custom";
 
 // Sets reciever of Casualty Feature Message

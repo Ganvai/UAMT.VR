@@ -47,8 +47,6 @@ switch _message do {
 			};
 };
 
-_id = getMissionConfigValue "supportControlName";
-
 switch (getMissionConfigValue "cFMessageAudio") do {
     case "generic":   {_messageAudio = "Radio"};
     case "vibration": {_messageAudio = "OMPhoneRingSMS"};
@@ -62,4 +60,4 @@ if (getMissionConfigValue "cFMessageReciever" isEqualTo "player") then {
 
 _messageText = format ["%1 Suspect: %2",_messageText, (name _killer)];
 
-[_messageText,_id,_messageAudio,side _killer,5,"ffffff","PLAIN DOWN",true,_targets] call UAMT_fnc_quickMsg;
+[_messageText,getMissionConfigValue "supportControlName",_messageAudio,side _killer,5,"ffffff","PLAIN DOWN",true,_targets] call UAMT_fnc_quickMsg;
