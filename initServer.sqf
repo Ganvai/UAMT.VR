@@ -881,7 +881,7 @@ if isClass (configFile >> "CfgPatches" >> "ace_main") then
 		
 		//This Tent turns into an ACE Medical Facility when build, 
 		["Land_MedicalTent_01_NATO_generic_open_F",5]
-		]] call acex_fortify_fnc_registerObjects;
+		]] call ace_fortify_fnc_registerObjects;
 	}
 	else {
 		[west, -1, [
@@ -915,7 +915,7 @@ if isClass (configFile >> "CfgPatches" >> "ace_main") then
 		["CamoNet_OPFOR_big_F",5],
 		
 		["Land_MedicalTent_01_NATO_tropic_generic_open_F",5]
-		]] call acex_fortify_fnc_registerObjects;	
+		]] call ace_fortify_fnc_registerObjects;
 	};
 	
 	// These Eventhandlers transform the Tents of these type into Medical Tents. This is needed for the Tents build by the Fortify Tool to be at least somewhat useful.
