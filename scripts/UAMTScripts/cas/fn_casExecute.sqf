@@ -6,29 +6,6 @@ if (missionNameSpace getVariable ["casStatus",0] > 1) exitWith {
 	["Another CAS is currently in progress. Wait until it is done and coordinate with your teammates for another strike.", "Error"] remoteExec ["BIS_fnc_guiMessage",_player];
 };
 
-_side = side _player;
-
-missionNameSpace setVariable ["casStatus",2,true];
-
-if (_createMarker) then {
-	
-	_mrkName = format ["_USER_DEFINED casStrikeMrk%1",_casCount];
-	_mrkText = format ["CAS %1 Target",_casCount];
-	_mrkDirName = format ["_USER_DEFINED casStrikeDirMrk%1",_casCount];
-	_mrkDirText = format ["CAS %1 Approach Vektor",_casCount];
-
-	createMarker [_mrkName,_targetPos];
-	_mrkName setMarkerAlpha 1;
-	_mrkName setMarkerType "hd_destroy_noShadow";
-	_mrkName setMarkerText _mrkText;
-
-	createMarker [_mrkDirName,(_targetPos getPos [500,_dir])];
-	_mrkDirName setMarkerAlpha 1;
-	_mrkDirName setMarkerType "hd_arrow_noShadow";
-	_mrkDirName setMarkerText _mrkDirText;
-	_mrkDirName setMarkerDir (_dir + 180);
-};
-
 // Getting the global variable config values
 _planeClass = getMissionConfigValue "casClass";
 
@@ -37,6 +14,7 @@ if !(isclass _planeCfg) exitwith {
 	_msg = format ["Vehicle class '%1' not found. CAS was aborted.",_planeClass];
 	[_msg, "Error"] remoteExec ["BIS_fnc_guiMessage",_player];
 	missionNameSpace setVariable ["casStatus",0,true];
+	if (_createMarker) then {deleteMarker _mrkName;deleteMarker _mrkDirName;};
 	false
 };
 
@@ -69,8 +47,31 @@ if (count _weapons == 0) exitwith {
 	false
 };
 
+missionNameSpace setVariable ["casStatus",2,true];
+
+_side = side _player;
+
 _casCount = (missionnamespace getVariable ["casCount",0]) + 1;
 missionnamespace setVariable ["casCount",_casCount,true];
+
+if (_createMarker) then {
+
+	_mrkName = format ["_USER_DEFINED casStrikeMrk%1",_casCount];
+	_mrkText = format ["CAS %1 Target",_casCount];
+	_mrkDirName = format ["_USER_DEFINED casStrikeDirMrk%1",_casCount];
+	_mrkDirText = format ["CAS %1 Approach Vektor",_casCount];
+
+	createMarker [_mrkName,_targetPos];
+	_mrkName setMarkerAlpha 1;
+	_mrkName setMarkerType "hd_destroy_noShadow";
+	_mrkName setMarkerText _mrkText;
+
+	createMarker [_mrkDirName,(_targetPos getPos [500,_dir])];
+	_mrkDirName setMarkerAlpha 1;
+	_mrkDirName setMarkerType "hd_arrow_noShadow";
+	_mrkDirName setMarkerText _mrkDirText;
+	_mrkDirName setMarkerDir (_dir + 180);
+};
 
 switch _weaponTypesID do {
 	case 0 : { missionNameSpace setVariable ["casMGruns",(missionNameSpace getVariable "casMGruns") - 1,true]; };
