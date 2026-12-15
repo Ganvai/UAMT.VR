@@ -3,7 +3,7 @@ if !(isServer) exitWith{};
 params ["_targetPos", "_artIndex", "_ammoIndex", "_rounds", "_pattern", "_radius","_side","_caller",["_createMarker",true]];
 
 if (missionNameSpace getVariable ["artiStatus",0] != 0) exitWith {
-	["An artillery strike is already called and in progress. Wait until the Artilelry is available again and coordinate your Strike with the other units.", "Error"] remoteExec ["BIS_fnc_guiMessage",_caller];
+	["An artillery strike is already called and in progress. Wait until the Artillery is available again and coordinate your Strike with the other units.", "Error"] remoteExec ["BIS_fnc_guiMessage",_caller];
 };
 
 // Get the artillery Array and check if call is correct
@@ -29,7 +29,6 @@ if (_artiArr isEqualTo []) exitWith {
 
 private _ammoEntry = _ammoArr select _ammoIndex;
 private _artiAmmo = _ammoEntry select 0;
-private _remaining = _ammoEntry select 2;
 
 // Now, change the Artillery status
 missionNameSpace setVariable ["artiStatus",2,true];
@@ -67,19 +66,12 @@ if (_createMarker) then {
 	_markers = [_mrkName,_mrkRadName];
 };
 
-// Make Objects from the String Array of Artillery Classnames
-_artiArr = [];
-{
-	_obj = missionNamespace getVariable [_x, objNull];
-	_artiArr pushback _obj;
-} forEach _artillery;
-
 // Calculating ETA Timer for ETA Message
-_artiETA = _artiArr select 0 getArtilleryETA [_targetPos, _artiAmmo];
+_artiETA = (_artiArr select 0 getArtilleryETA [_targetPos, _artiAmmo]) max 0;
 
 // Confirm Firemission Message
 _artiMessage = format ["All Units be advised: Artillery Coordinates recieved. Starting Firemission. Splash ETA: %1 Seconds", round _artiETA];
-[_artiMessage,"msg_ArtilleryStarting",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+[_artiMessage,"msg_ArtilleryStarting",_side,_caller] remoteExec ["UAMT_fnc_supportMessage",2];
 
 // Set Timer for ETA Message
 _timer = time;
@@ -143,15 +135,15 @@ else {
 			_pos = [0,0,0];
 			
 			for "_i" from 1 to _condition do {
-				_innerRadius = _radius - 20;
+				_innerRadius = (_radius - 20) max 0;
 				[_targetPos,_radius,_innerRadius] call _fireMode;
 				
 				[_arti, [_pos, _ammo, 1]] remoteExec ["doArtilleryFire", _arti];
 				
 				waitUntil {sleep 0.2; unitReady _arti;};
 				
-				if (!(canFire _arti)) then {diag_log format["Can not fire %1).", name _arti];};
-				_arti setVehicleAmmo 1;	
+				if (!(canFire _arti)) then {diag_log format["Can not fire %1.", name _arti];};
+				[_arti,1] remoteExec ["setVehicleAmmo",_arti];
 			};
 		};
 		_spawnHandles pushBack _artiSpawn;
@@ -160,11 +152,11 @@ else {
 	waitUntil {sleep 1; {scriptDone _x} count _spawnHandles == count _artiArr};
 };
 
-["Be advised: All rounds out.","msg_ArtilleryRounds",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+["Be advised: All rounds out.","msg_ArtilleryRounds",_side,_caller] remoteExec ["UAMT_fnc_supportMessage",2];
 
 if (time < (_timer + _artiETA)) then {
 	waitUntil {sleep 1; time > _timer + _artiETA};
-	["Be advised: Splash.","msg_ArtillerySplash",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+	["Be advised: Splash.","msg_ArtillerySplash",_side,_caller] remoteExec ["UAMT_fnc_supportMessage",2];
 };
 
 if !(_markers isEqualTo []) then {
@@ -188,16 +180,18 @@ private _ammoLeft = 0;
 if (_ammoLeft > 0) then {
 	_cooldown = getMissionConfigValue "artiCooldown";
 
+	_cooldownMike = ceil (_cooldown / 60);
+
 	_msg = format ["All Units: Fire Mission done. Preparing new Strike. ETA: %1 mike.",_cooldownMike];
-	[_msg,_supportControlName,"msg_ArtilleryEnd",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+	[_msg,"msg_ArtilleryEnd",_side,_caller] remoteExec ["UAMT_fnc_supportMessage",2];
 
 	sleep _cooldown;
 
-	["Be advised: New Artillery Strike is available.","msg_ArtilleryAvailable",_side,_player] call UAMT_fnc_supportMessage;
+	["Be advised: New Artillery Strike is available.","msg_ArtilleryAvailable",_side,_caller] call UAMT_fnc_supportMessage;
 	missionNameSpace setVariable ["artiStatus",0,true];
 }
 else {
-	["All units, fire Mission done. This was the last strike available.","msg_ArtilleryLast",_side,_player] call UAMT_fnc_supportMessage;
+	["All units, fire Mission done. This was the last strike available.","msg_ArtilleryLast",_side,_caller] call UAMT_fnc_supportMessage;
 	missionNameSpace setVariable ["artiStatus",4,true];
 };
 

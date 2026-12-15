@@ -1,7 +1,7 @@
 params ["_artIndex", "_ammoIndex", "_rounds", "_pattern", ["_radius",0]];
 
 if (missionNameSpace getVariable ["artiStatus",0] >= 2) exitWith {
-	["An artillery strike is already called and in progress. Wait until the Artilelry is available again and coordinate your Strike with the other units.", "Error"] call BIS_fnc_guiMessage;
+	["An artillery strike is already called and in progress. Wait until the Artillery is available again and coordinate your Strike with the other units.", "Error"] call BIS_fnc_guiMessage;
 };
 
 _targetPos = getMarkerPos (player getVariable "artMrkLocal");

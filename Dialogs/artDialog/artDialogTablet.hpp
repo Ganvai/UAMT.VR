@@ -274,7 +274,7 @@ class artDialogTablet
 				
 			};
 			tooltip = "Dispersionpattern for the Artillery Strike";
-			onLBSelChanged = "if(_this select 1 > 0) then {'artMrkRadLocal' setMarkersize [sliderPosition 9900107,sliderPosition 9900107];'artMrkRadLocal' setMarkerAlpha 1;}else{'artMrkRadLocal' setMarkerAlpha 0;}";
+			onLBSelChanged = "if(_this select 1 > 0) then {(player getVariable 'artMrkRadLocal') setMarkersize [sliderPosition 9900107,sliderPosition 9900107];(player getVariable 'artMrkRadLocal') setMarkerAlpha 1;}else{(player getVariable 'artMrkRadLocal') setMarkerAlpha 0;}";
 		};
 
 		class CtrlLow2: CtrlHi2
