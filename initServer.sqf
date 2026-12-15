@@ -496,64 +496,17 @@ if (getMissionConfigValue "AFBActivated" == "true") then {
 
 if (getMissionConfigValue "cFcivil" == "true") then {
 
-	{
-		_x addEventHandler ["Killed", {
-			params ["_unit", "_killer", "_instigator", "_useEffects"];
-
-			if (isPlayer _killer) then {
-				
-				_id = format ["civscriptid%1",_unit];
-				_text = format ["Civilian casualty. Suspected Shooter: %1.", name  _killer];
-				
-				_mrkr = createMarker [_id,getPosASL _unit];
-				_mrkr setMarkerShape "ICON";
-				_mrkr setMarkerType "hd_warning";
-				_mrkr setMarkerText _text;
-				_mrkr setMarkerColor "colorRed";
-				_mrkr setMarkerAlpha 0.5;
-				
-				if (getMissionConfigValue "cFcivilMessages" isEqualTo "true") then {
-					[_killer] remoteExec ["UAMT_fnc_cFCivMessage",2];
-				};
-			};
-		}];
-	}forEach units civilian;
-	
-	{ alive (_x getVariable ["agentObject", objNull]) } count agents;
-
-	{
-		_agent = agent _x;
-		_agent addEventHandler ["Killed", {
-			params ["_unit", "_killer", "_instigator", "_useEffects"];
-
-			if (isPlayer _killer) then {
-				
-				_id = format ["civscriptid%1",_unit];
-				_text = format ["Civilian casualty. Suspected Shooter: %1.", name  _killer];
-				
-				_mrkr = createMarker [_id,getPosASL _unit];
-				_mrkr setMarkerShape "ICON";
-				_mrkr setMarkerType "hd_warning";
-				_mrkr setMarkerText _text;
-				_mrkr setMarkerColor "colorRed";
-				_mrkr setMarkerAlpha 0.5;
-				
-				if (getMissionConfigValue "cFcivilMessages" isEqualTo "true") then {
-					[_killer] remoteExec ["UAMT_fnc_cFCivMessage",2];
-				};
-			};
-		}];
-	}forEach agents;
-	
 	["CAManBase", "init", {
 		if (side (_this select 0) == civilian) then {
 			(_this select 0) addEventHandler ["Killed", {
 				params ["_unit", "_killer", "_instigator", "_useEffects"];
 
-				if (isPlayer _killer) then {
+					private _shooter = if (isNull _instigator) then {_killer} else {_instigator};
+
+					if (isPlayer _shooter) then {
 					
 					_id = format ["civscriptid%1",_unit];
-					_text = format ["Civilian casualty. Suspected Shooter: %1.", name  _killer];
+					_text = format ["Civilian casualty. Suspected Shooter: %1.", name  _shooter];
 					
 					_mrkr = createMarker [_id,getPosASL _unit];
 					_mrkr setMarkerShape "ICON";
@@ -563,7 +516,7 @@ if (getMissionConfigValue "cFcivil" == "true") then {
 					_mrkr setMarkerAlpha 0.5;
 					
 					if (getMissionConfigValue "cFcivilMessages" isEqualTo "true") then {
-						[_killer] remoteExec ["UAMT_fnc_cFCivMessage",2];
+						[_shooter] remoteExec ["UAMT_fnc_cFCivMessage",2];
 					};
 				};
 			}];
@@ -573,82 +526,34 @@ if (getMissionConfigValue "cFcivil" == "true") then {
 
 if (getMissionConfigValue "cFfriendlies" == "true") then {
 
-	_sides = getMissionConfigValue "cFFriendlySides";
-	
-	if ("west" in _sides) then {
-		{
-			_x addEventHandler ["Killed", {
+	["CAManBase", "init", {
+		_sides = getMissionConfigValue "cFFriendlySides";
+
+		if (str (side (_this select 0)) in _sides) then {
+			(_this select 0) addEventHandler ["Killed", {
 				params ["_unit", "_killer", "_instigator", "_useEffects"];
 
-				if (isPlayer _killer) then {
-					
-					_id = format ["cFscriptid%1",_unit];
-					_text = format ["Friendly casualty. Suspected Shooter: %1.", name  _killer];
-					
-					_mrkr = createMarker [_id,getPosASL _unit];
-					_mrkr setMarkerShape "ICON";
-					_mrkr setMarkerType "hd_warning";
-					_mrkr setMarkerText _text;
-					_mrkr setMarkerColor "colorRed";
-					_mrkr setMarkerAlpha 0.5;
-					
-					if (getMissionConfigValue "cFfriendliesMessages" isEqualTo "true") then {
-						[_killer] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
+					private _shooter = if (isNull _instigator) then {_killer} else {_instigator};
+
+					if (isPlayer _shooter) then {
+
+						_id = format ["cFscriptid%1",_unit];
+						_text = format ["Friendly casualty. Suspected Shooter: %1.", name  _shooter];
+
+						_mrkr = createMarker [_id,getPosASL _unit];
+						_mrkr setMarkerShape "ICON";
+						_mrkr setMarkerType "hd_warning";
+						_mrkr setMarkerText _text;
+						_mrkr setMarkerColor "colorRed";
+						_mrkr setMarkerAlpha 0.5;
+
+						if (getMissionConfigValue "cFfriendliesMessages" isEqualTo "true") then {
+							[_shooter] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
+						};
 					};
-				};
-			}];
-		}forEach units west;
-	};
-
-	if ("east" in _sides) then {
-		{
-			_x addEventHandler ["Killed", {
-				params ["_unit", "_killer", "_instigator", "_useEffects"];
-
-				if (isPlayer _killer) then {
-					
-					_id = format ["cFscriptid%1",_unit];
-					_text = format ["Friendly casualty. Suspected Shooter: %1.", name  _killer];
-					
-					_mrkr = createMarker [_id,getPosASL _unit];
-					_mrkr setMarkerShape "ICON";
-					_mrkr setMarkerType "hd_warning";
-					_mrkr setMarkerText _text;
-					_mrkr setMarkerColor "colorRed";
-					_mrkr setMarkerAlpha 0.5;
-					
-					if (getMissionConfigValue "cFfriendliesMessages" isEqualTo "true") then {
-						[_killer] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
-					};
-				};
-			}];
-		}forEach units east;
-	};
-
-	if ("independent" in _sides) then {
-		{
-			_x addEventHandler ["Killed", {
-				params ["_unit", "_killer", "_instigator", "_useEffects"];
-
-				if (isPlayer _killer) then {
-					
-					_id = format ["cFscriptid%1",_unit];
-					_text = format ["Friendly casualty. Suspected Shooter: %1.", name  _killer];
-					
-					_mrkr = createMarker [_id,getPosASL _unit];
-					_mrkr setMarkerShape "ICON";
-					_mrkr setMarkerType "hd_warning";
-					_mrkr setMarkerText _text;
-					_mrkr setMarkerColor "colorRed";
-					_mrkr setMarkerAlpha 0.5;
-					
-					if (getMissionConfigValue "cFfriendliesMessages" isEqualTo "true") then {
-						[_killer] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
-					};
-				};
-			}];
-		}forEach units independent;
-	};
+				}];
+			};
+	}] call CBA_fnc_addClassEventHandler;
 };
 
 //------------------------------------------------------------------
