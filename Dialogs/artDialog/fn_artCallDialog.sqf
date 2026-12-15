@@ -69,9 +69,10 @@ _ammoName = (((_fullArti select _artIndex) select 2) select _ammoIndex) select 1
 _patternName = "";
 switch _pattern do {
 	case 0 : {_patternName = "Rapid Fire";};
-	case 1 : {_patternName = "Area";};
-	case 2 : {_patternName = "Inverted Dispersion";};
-	case 3 : {_patternName = "Ring";};
+	case 1 : {_patternName = "Extended Dispersion";};
+	case 2 : {_patternName = "Area";};
+	case 3 : {_patternName = "Inverted Dispersion";};
+	case 4 : {_patternName = "Ring";};
 };
 
 _resultText = format ["You are calling an Artillery Strike with %1 , %2 rounds of %3 in %4 Mode in a Radius of %5 meter. Do you Confirm.",_artName,_rounds,_ammoName,_patternName,_radius];

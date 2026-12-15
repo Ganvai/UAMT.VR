@@ -140,7 +140,8 @@ else {
 				
 				[_arti, [_pos, _ammo, 1]] remoteExec ["doArtilleryFire", _arti];
 				
-				waitUntil {sleep 0.2; unitReady _arti;};
+				_t0 = time;
+				waitUntil {sleep 0.2; unitReady _arti || time - _t0 > 180};
 				
 				if (!(canFire _arti)) then {diag_log format["Can not fire %1.", name _arti];};
 				[_arti,1] remoteExec ["setVehicleAmmo",_arti];
@@ -149,7 +150,8 @@ else {
 		_spawnHandles pushBack _artiSpawn;
 	}forEach _artiArr;
 	
-	waitUntil {sleep 1; {scriptDone _x} count _spawnHandles == count _artiArr};
+	_t0 = time;
+	waitUntil {sleep 1; {scriptDone _x} count _spawnHandles == count _artiArr  || time - _t0 > 240};
 };
 
 ["Be advised: All rounds out.","msg_ArtilleryRounds",_side,_caller] remoteExec ["UAMT_fnc_supportMessage",2];
