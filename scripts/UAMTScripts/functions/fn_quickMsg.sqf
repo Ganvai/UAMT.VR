@@ -33,24 +33,24 @@
 // Quick Method: ["Message"] call UAMT_fnc_quickMsg;
 //
 // Method with all customisations:
-// ["Message","Caller ID","SoundClassName","ff8800",1,"fffff","PLAIN DOWN"] call UAMT_fnc_quickMsg;
+// ["Message","Caller ID","SoundClassName","ff8800",1,"ffffff","PLAIN DOWN",true,[TargetArray]] call UAMT_fnc_quickMsg;
 //
 // If you want to use a default value, use 'nil' as value.
-// ["Message","Caller ID",nil,nil,1,"fffff","PLAIN DOWN"] call UAMT_fnc_quickMsg;
+// ["Message","Caller ID",nil,nil,1,"ffffff","PLAIN DOWN"] call UAMT_fnc_quickMsg;
 //--------------------------------------------------------------------------------------------------------------------------
 //--------------------------------------------------------------------------------------------------------------------------
 
 // Backwards compatibility for old UAMT versions
 if !(isServer) exitWith {};
 
-params ["_msg",["_id",""],["_sound","Radio"],["_idColor",west],["_duration",0.5],["_txtColor","ffffff"],["_style","PLAIN DOWN"],["_QMqueue",true],["_targets",0]];
+params ["_msg",["_id",""],["_sound","Radio"],["_idColor",west],["_duration",5],["_txtColor","ffffff"],["_style","PLAIN DOWN"],["_QMqueue",true],["_targets",0]];
 
 _length = _duration;
 
 // Check if the Message should be played on the global queue or with direct prompt -> Danger of overlapping audio recordings
 if (_QMqueue) then {
 	
-	if !(_sound isEqualTo "Radio" && _sound isEqualTo "" && _sound isEqualTo "OMPhoneRingSMS") then {
+	if !(_sound in ["Radio","","OMPhoneRingSMS"]) then {
 
 		// Try to find the sound class in CFGSounds
 		_cfgSoundArray = ["CFGSounds",_sound,"sound"] call BIS_fnc_getCfgDataArray;
@@ -58,7 +58,7 @@ if (_QMqueue) then {
 		// If the soundclass doesn't exist, it plays a generic message
 		if (isNil "_cfgSoundArray" || _cfgSoundArray isEqualTo []) then {
 			_sound = "Radio";
-			_duration = 0.5;
+			_duration = 5;
 		}
 		else {
 			// If the soundclass exists get the length of the soundfile
@@ -78,8 +78,10 @@ if (_QMqueue) then {
 
 	_queueArr = [_msg,_id,_sound,_idColor,((_length + 1) / 10),_txtColor,_style,_length,_targets];
 	
-	(missionNameSpace getVariable ["UAMTQMqueue",[]]) pushback _queueArr;
+	if (isNil "UAMTQMqueue") then { UAMTQMqueue = [] };
+
+	UAMTQMqueue pushback _queueArr;
 }
 else {
-	[_msg,_id,_sound,_idColor,_duration,_txtColor,_style,_targets] remoteExec ["UAMT_fnc_quickMsgPlay"];
+	[_msg,_id,_sound,_idColor,_duration,_txtColor,_style] remoteExec ["UAMT_fnc_quickMsgPlay",_targets];
 };

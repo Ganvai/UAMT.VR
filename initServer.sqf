@@ -135,38 +135,39 @@ if (getMissionConfigValue "supportMessageList" isEqualTo "ACCESS") then {
 //------------------------------------------------------------------
 
 //Create the Variable that handles the message queue
-missionNameSpace setVariable ["UAMTQMqueue",[],true];
+UAMTQMqueue = [];
 
 // Create the Queue Manager that runs for the whole mission on the server
 [] spawn {
 	while {true} do {
 	
 		// Wait until an entry is added to the global sound queue
-		waitUntil {sleep 0.5; count (missionNameSpace getVariable ["UAMTQMqueue",[]]) > 0};
+		waitUntil {sleep 0.5; count UAMTQMqueue > 0};
 
-		_callTargets = [];
+		// Get Value from Queue and delete it so if it is faulty, it never blocks the script
+		// Values are: [msg,id,sound,idColor,duration,txtColor,style,length,targets]
+		private _queueMsg = UAMTQMqueue deleteAt 0;
+		private _length = 0;
+		private _targets = 0;
 
-		// Get all values from the new queue entry
-		_queueMsg = +((missionNameSpace getVariable ["UAMTQMqueue",[]]) select 0);
-		
-		diag_log _queueMsg;
-		// get the length ascertained by the queue manager
-		_length = _queueMsg select 7;
+		isNil {
+			// delete the length and target entry from the array to avoid any backwards compatibility issues
+			if (count _queueMsg < 9) then {
+				_length = _queueMsg select 7;
+				_targets = _queueMsg select 8;
+				_queueMsg resize 7;
+			};
 
-		_targets = _queueMsg select 8;
-		// Get the Targets for message
-		// delete the length entry from the array to avoid any backwards compatibility issues
-		_queueMsg deleteAt 7;
-		_queueMsg deleteAt 8;
-		
-		// play the message on all clients
-		_queueMsg remoteExec ["UAMT_fnc_quickMsgPlay",_targets];
-		
-		// Delete the entry in the queue from the global queue array
-		(missionNameSpace getVariable "UAMTQMqueue") deleteAt 0;
-		
-		// Sleep until the message was played and add additional 2 seconds to it
-		sleep (_length + 1);
+			if (_targets isEqualTo []) then {
+				_targets = 0;
+			};
+
+			// play the message on all clients
+			_queueMsg remoteExec ["UAMT_fnc_quickMsgPlay",_targets];
+
+			// Sleep until the message was played and add additional 2 seconds to it
+			sleep (_length + 1);
+		};
 	};
 };
 

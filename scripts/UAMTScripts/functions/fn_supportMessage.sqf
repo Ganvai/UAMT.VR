@@ -37,4 +37,4 @@ else {
 };
 
 
-[_textMsg,_control,_audioFile,_side,0.5,"fffff","PLAIN DOWN",_targets] remoteExec ["UAMT_fnc_quickMsg",2];
+[_textMsg,_control,_audioFile,_side,0.5,"ffffff","PLAIN DOWN",true,_targets] remoteExec ["UAMT_fnc_quickMsg",2];

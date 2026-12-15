@@ -46,7 +46,7 @@ if (isDedicated) exitWith {};
 params ["_msg",["_id",""],["_sound","Radio"],["_idColor",west],["_duration",0.5],["_txtColor","ffffff"],["_style","PLAIN DOWN"]];
 
 // Defining variable for later
-_finalMsg = "";
+private _finalMsg = "";
 
 // If an _id is given, set it to the beginning of the _finalMsg variable
 if (_id != "") then {
@@ -55,13 +55,9 @@ if (_id != "") then {
 	if (typeName _idColor == "SIDE") then {
 		switch _idColor do {
 			case east: {_idColor = "FF800000";};
-			
 			case independent: {_idColor = "FF008000";};
-			
 			case civilian: {_idColor = "FF660080";};
-			
-			//Using Blu-For color as default value
-			default {_idColor = "FF004C99";};
+			default {_idColor = "FF004C99";}; // BLUFOR
 		};
 	};
 	
@@ -79,7 +75,7 @@ else {
 	_finalMsg = format ["%1<t color='#%2' size='1.5' shadow = '2'>%3</t>", _finalMsg, _txtColor, _msg select 0];
 	
 	// Delete the first line
-	_msg = _msg deleteAt 0;
+	_msg deleteAt 0;
 
 	// Add all other lines to the message and add a linebreak before it.
 	{
@@ -117,4 +113,4 @@ if (_sound != "") then {
 };
 
 //Showing the formated Message
-titleText [_finalMsg, _style, _duration, true, true];
+titleText [_finalMsg, _style, (_duration / 10), true, true];
