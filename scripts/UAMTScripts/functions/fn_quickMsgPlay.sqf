@@ -43,7 +43,7 @@
 // For Server Performance
 if (isDedicated) exitWith {};
 
-params ["_msg",["_id",""],["_sound","Radio"],["_idColor",west],["_duration",0.5],["_txtColor","ffffff"],["_style","PLAIN DOWN"]];
+params ["_msg",["_id",""],["_sound","Radio"],["_idColor",west],["_duration",5],["_txtColor","ffffff"],["_style","PLAIN DOWN"]];
 
 // Defining variable for later
 private _finalMsg = "";

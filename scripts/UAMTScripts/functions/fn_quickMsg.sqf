@@ -76,7 +76,7 @@ if (_QMqueue) then {
 		};
 	};
 
-	_queueArr = [_msg,_id,_sound,_idColor,((_length + 1) / 10),_txtColor,_style,_length,_targets];
+	_queueArr = [_msg,_id,_sound,_idColor,_length,_txtColor,_style,_length,_targets];
 	
 	if (isNil "UAMTQMqueue") then { UAMTQMqueue = [] };
 
