@@ -211,6 +211,8 @@ if (!canMove _plane) exitWith {
 	
 	["All Units be advised: CAS Element was lost during Firemission.","msg_CASLostFire",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
+	if (_createMarker) then {deleteMarker _mrkName;deleteMarker _mrkDirName;};
+
 	if (getMissionConfigValue "casPenalty" > 0 ) then {
 		_cooldown = getMissionConfigValue "casCooldown" + getMissionConfigValue "casPenalty";
 
@@ -227,8 +229,6 @@ if (!canMove _plane) exitWith {
 
 		["No other CAS Aircrafts available. You are on your own now.","msg_CASNoCAS",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
-
-	if (_createMarker) then {deleteMarker _mrkName;deleteMarker _mrkDirName;};
 };
 
 _plane setvelocity velocity _plane;
