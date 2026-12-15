@@ -113,4 +113,8 @@ if (_sound != "") then {
 };
 
 //Showing the formated Message
-titleText [_finalMsg, _style, (_duration / 10), true, true];
+titleText [_finalMsg, _style, 0.1, true, true];
+
+sleep _duration;
+
+titletext "";

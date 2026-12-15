@@ -147,12 +147,12 @@ UAMTQMqueue = [];
 		// Get Value from Queue and delete it so if it is faulty, it never blocks the script
 		// Values are: [msg,id,sound,idColor,duration,txtColor,style,length,targets]
 		private _queueMsg = UAMTQMqueue deleteAt 0;
-		private _length = 0;
+		private _length = -1;
 		private _targets = 0;
 
 		isNil {
 			// delete the length and target entry from the array to avoid any backwards compatibility issues
-			if (count _queueMsg < 9) then {
+			if (count _queueMsg >= 9) then {
 				_length = _queueMsg select 7;
 				_targets = _queueMsg select 8;
 				_queueMsg resize 7;
@@ -166,8 +166,10 @@ UAMTQMqueue = [];
 			_queueMsg remoteExec ["UAMT_fnc_quickMsgPlay",_targets];
 
 			// Sleep until the message was played and add additional 2 seconds to it
-			sleep (_length + 1);
+
 		};
+
+		if (_length >= 0) then {sleep (_length + 1)};
 	};
 };
 
