@@ -527,32 +527,39 @@ if (getMissionConfigValue "cFcivil" == "true") then {
 if (getMissionConfigValue "cFfriendlies" == "true") then {
 
 	["CAManBase", "init", {
-		_sides = getMissionConfigValue "cFFriendlySides";
+		private _friendSides = (getMissionConfigValue "cFFriendlySides") apply {
+			switch (toLower _x) do {
+				case "west":        {west};
+				case "east":        {east};
+				case "independent": {independent};
+				default             {sideUnknown};
+			}
+		};
 
-		if (str (side (_this select 0)) in _sides) then {
+		if (side (_this select 0) in _friendSides) then {
 			(_this select 0) addEventHandler ["Killed", {
 				params ["_unit", "_killer", "_instigator", "_useEffects"];
 
-					private _shooter = if (isNull _instigator) then {_killer} else {_instigator};
+				private _shooter = if (isNull _instigator) then {_killer} else {_instigator};
 
-					if (isPlayer _shooter) then {
+				if (isPlayer _shooter) then {
 
-						_id = format ["cFscriptid%1",_unit];
-						_text = format ["Friendly casualty. Suspected Shooter: %1.", name  _shooter];
+					_id = format ["cFscriptid%1",_unit];
+					_text = format ["Friendly casualty. Suspected Shooter: %1.", name  _shooter];
 
-						_mrkr = createMarker [_id,getPosASL _unit];
-						_mrkr setMarkerShape "ICON";
-						_mrkr setMarkerType "hd_warning";
-						_mrkr setMarkerText _text;
-						_mrkr setMarkerColor "colorRed";
-						_mrkr setMarkerAlpha 0.5;
+					_mrkr = createMarker [_id,getPosASL _unit];
+					_mrkr setMarkerShape "ICON";
+					_mrkr setMarkerType "hd_warning";
+					_mrkr setMarkerText _text;
+					_mrkr setMarkerColor "colorRed";
+					_mrkr setMarkerAlpha 0.5;
 
-						if (getMissionConfigValue "cFfriendliesMessages" isEqualTo "true") then {
-							[_shooter] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
-						};
+					if (getMissionConfigValue "cFfriendliesMessages" isEqualTo "true") then {
+						[_shooter] remoteExec ["UAMT_fnc_cFFriendlyMessage",2];
 					};
-				}];
-			};
+				};
+			}];
+		};
 	}] call CBA_fnc_addClassEventHandler;
 };
 
