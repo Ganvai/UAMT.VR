@@ -19,7 +19,7 @@
 // _idColor = STRING or SIDE - Optional - Default: west (BluFor blue) - Color for the ID. If SIDE, the standard color from the side is chosen.
 //																		If STRING it has to be a RGB color Code WITHOUT the leading '#'
 //
-// _duration = NUMBER - Optional - Default: 0.5 (5 Seconds) - How long the message will be displayed. Number is * 10, so giving a 1 means the message will be displayed 10 seconds.
+// _length = NUMBER - Optional - Default: 5 (Seconds) - How long the message will be displayed. Number is * 10, so giving a 1 means the message will be displayed 10 seconds.
 //
 // _txtColor = STRING - Optional - Default: "ffffff" (White) - Color the text is displayed in. Has to be a six digit RGB code without the leading '#'
 //
@@ -43,9 +43,7 @@
 // Backwards compatibility for old UAMT versions
 if !(isServer) exitWith {};
 
-params ["_msg",["_id",""],["_sound","Radio"],["_idColor",west],["_duration",5],["_txtColor","ffffff"],["_style","PLAIN DOWN"],["_QMqueue",true],["_targets",0]];
-
-_length = _duration;
+params ["_msg",["_id",""],["_sound","Radio"],["_idColor",west],["_length",5],["_txtColor","ffffff"],["_style","PLAIN DOWN"],["_QMqueue",true],["_targets",0]];
 
 // Check if the Message should be played on the global queue or with direct prompt -> Danger of overlapping audio recordings
 if (_QMqueue) then {
@@ -56,9 +54,9 @@ if (_QMqueue) then {
 		_cfgSoundArray = ["CFGSounds",_sound,"sound"] call BIS_fnc_getCfgDataArray;
 		
 		// If the soundclass doesn't exist, it plays a generic message
-		if (isNil "_cfgSoundArray" || _cfgSoundArray isEqualTo []) then {
+		if (isNil "_cfgSoundArray" || { _cfgSoundArray isEqualTo [] } ) then {
 			_sound = "Radio";
-			_duration = 5;
+			_length = _length max 5;
 		}
 		else {
 			// If the soundclass exists get the length of the soundfile
@@ -68,7 +66,7 @@ if (_QMqueue) then {
 			_soundID = playSound3D [getMissionPath _soundPath,objNull,false,[0,0,0],0,1,1,0,true];
 
 			// With the sound ID we can finally get the length of the sound
-			_length = (soundParams _soundID) select 2;
+			_length = (soundParams _soundID) param [2,5];
 
 			if (_length < 5) then {
 				_length = 5;
@@ -83,5 +81,5 @@ if (_QMqueue) then {
 	UAMTQMqueue pushback _queueArr;
 }
 else {
-	[_msg,_id,_sound,_idColor,_duration,_txtColor,_style] remoteExec ["UAMT_fnc_quickMsgPlay",_targets];
+	[_msg,_id,_sound,_idColor,_length,_txtColor,_style] remoteExec ["UAMT_fnc_quickMsgPlay",_targets];
 };

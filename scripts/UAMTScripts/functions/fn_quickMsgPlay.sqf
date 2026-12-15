@@ -22,7 +22,7 @@
 // _idColor = STRING or SIDE - Optional - Default: west (BluFor blue) - Color for the ID. If SIDE, the standard color from the side is chosen. 
 //																		If STRING it has to be a RGB color Code WITHOUT the leading '#'
 //
-// _duration = NUMBER - Optional - Default: 0.5 (5 Seconds) - How long the message will be displayed. Number is * 10, so giving a 1 means the message will be displayed 10 seconds.
+// _duration = NUMBER - Optional - Default: 5 (Seconds) - How long the message will be displayed. Number is * 10, so giving a 1 means the message will be displayed 10 seconds.
 //
 // _txtColor = STRING - Optional - Default: "ffffff" (White) - Color the text is displayed in. Has to be a six digit RGB code without the leading '#'
 //
@@ -33,10 +33,10 @@
 // EXECUTION:
 //
 // Method with all customisations:
-// ["Message","Caller ID","SoundClass from CfgSound","ff8800",1,"fffff","PLAIN DOWN"] remoteExec ["UAMT_fnc_quickMsg"];
+// ["Message","Caller ID","SoundClass from CfgSound","ff8800",1,"ffffff","PLAIN DOWN"] remoteExec ["UAMT_fnc_quickMsgPlay"];
 //
 // If you want to use a default value, use 'nil' as value.
-// ["Message","Caller ID",nil,nil,1,"fffff","PLAIN DOWN"] remoteExec ["UAMT_fnc_quickMsg"];
+// ["Message","Caller ID",nil,nil,1,"ffffff","PLAIN DOWN"] remoteExec ["UAMT_fnc_quickMsgPlay"];
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
