@@ -138,4 +138,6 @@ waitUntil {sleep  1;
 	_timeout || _landed || _destroyed
 };
 
+deleteVehicle _landingPad;
+
 _return
