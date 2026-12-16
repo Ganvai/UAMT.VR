@@ -85,7 +85,7 @@ if (_landingReturn isEqualTo "destroyed") exitWith {
 };
 
 {
-	_x disableAI "MOVE";
+	[_x,"MOVE"]remoteExec ["disableAI",_x];
 }forEach _heliCrew;
 
 _heliVeh setVelocity [0,0,-0.05];
@@ -132,7 +132,7 @@ if  (time - _timer > 300  && count (crew _heliVeh) == _crew && canMove _heliVeh)
 	};
 
 	{
-		_x enableAI "MOVE";
+		[_x,"MOVE"] remoteExec ["enableAI",_x];
 	}forEach _heliCrew;
 
 	_wp1 = _heliGrp addWaypoint [_despawnPos, 0];
@@ -172,7 +172,7 @@ _msg = "All ground personal on board. Get ready for Lift-Off.";
 [_msg,"msg_transportLiftOff",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
 
 {
-	_x enableAI "MOVE";
+	[_x,"MOVE"] remoteExec ["enableAI",_x];
 }forEach _heliCrew;
 
 _landingReturn = "";
@@ -187,7 +187,7 @@ if (_landingReturn isEqualTo "destroyed") exitWith {
 };
 
 {
-	_x disableAI "MOVE";
+	[_x,"MOVE"] remoteExec ["disableAI",_x];
 }forEach _heliCrew;
 
 _heliVeh setVelocity [0,0,-0.05];
@@ -209,7 +209,7 @@ _msg = "Everybody is out. We are on our way back.";
 [_msg,"msg_transportBack",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
 
 {
-	_x enableAI "MOVE";
+	[_x,"MOVE"] remoteExec ["enableAI",_x];
 }forEach _heliCrew;
 
 _wp1 = _heliGrp addWaypoint [_despawnPos, 0];

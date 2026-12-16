@@ -81,7 +81,7 @@ _wp1 setWaypointCompletionRadius 30;
 
 waitUntil {sleep  1;
 
-	if (((velocity _heliVeh select 2) > -0.2 && (getPos _heliVeh select 2) < 0.7 && _heliVeh distance2D _startPos > (_distance / 2) && _heliVeh distance2D _destination < 40) && canMove _heliVeh) then {
+	if (((velocity _heliVeh select 2) > -0.2 && (getPos _heliVeh select 2) < 0.8 && _heliVeh distance2D _destination < 40) && canMove _heliVeh) then {
 		_landed = true;
 		_return = "landed";
 	};
@@ -90,7 +90,7 @@ waitUntil {sleep  1;
 		_timeOut = true;
 	};
 
-	if (_heliVeh distance2D _destination < 40 || _timeOut) then {
+	if (_heliVeh distance2D _destination < 50 || _timeOut) then {
         if (_t1 isEqualTo 0) then {
             _t1 = time;
         };
