@@ -88,7 +88,7 @@ if (_landingReturn isEqualTo "destroyed") exitWith {
 	_x disableAI "MOVE";
 }forEach _heliCrew;
 
-_heliVeh setVelocity [0,0,0];
+_heliVeh setVelocity [0,0,-0.05];
 
 _msg = "Helo Airtaxi touchdown. Board the chopper. Give the orders when everybody is on board.";
 [_msg,"msg_transportPickup",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
@@ -190,7 +190,7 @@ if (_landingReturn isEqualTo "destroyed") exitWith {
 	_x disableAI "MOVE";
 }forEach _heliCrew;
 
-_heliVeh setVelocity [0,0,0];
+_heliVeh setVelocity [0,0,-0.05];
 
 _msg = "Touchdown on designated Coordinates. Everybody get out. Good luck out there.";
 [_msg,"msg_transportArrival",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];

@@ -18,30 +18,30 @@ _heliPlayers = [];
 
 // Get all AI Units in the Helicopter and limit their AI so they don't break of the landing
 {
-    if (!isPLayer _x && _x in (units _heliGrp)) then {
-        _x disableAI "AUTOCOMBAT";
-        _x disableAI "AUTOTARGET";
-        _x disableAI "TARGET";
-        _x disableAI "COVER";
-        _x disableAI "SUPPRESSION";
-        _x setskill ["Courage",1.0];
+	if (isPlayer _x) then {
+		_heliPlayers pushBack _x;
+	} else {
+		if (_x in (units _heliGrp)) then {
+            _x disableAI "AUTOCOMBAT";
+            _x disableAI "AUTOTARGET";
+            _x disableAI "TARGET";
+            _x disableAI "COVER";
+            _x disableAI "SUPPRESSION";
+            _x setskill ["Courage",1.0];
 
-        // Add Local Eventhandler to make it Zeus and HC proof
-        _x addEventHandler ["Local", {
-            params ["_entity", "_isLocal"];
-            if (_islocal) then {
-                _entity disableAI "AUTOCOMBAT";
-                _entity disableAI "AUTOTARGET";
-                _entity disableAI "TARGET";
-                _entity disableAI "COVER";
-                _entity disableAI "SUPPRESSION";
-                _entity setskill ["Courage",1.0];
-            };
-        }];
-    }
-    else {
-        // Get all Players in the Heli
-        _heliPlayers pushback _x;
+            // Add Local Eventhandler to make it Zeus and HC proof
+            _x addEventHandler ["Local", {
+                params ["_entity", "_isLocal"];
+                if (_islocal) then {
+                    _entity disableAI "AUTOCOMBAT";
+                    _entity disableAI "AUTOTARGET";
+                    _entity disableAI "TARGET";
+                    _entity disableAI "COVER";
+                    _entity disableAI "SUPPRESSION";
+                    _entity setskill ["Courage",1.0];
+                };
+            }];
+        }
     };
 }forEach _heliCrew;
 
@@ -81,7 +81,7 @@ _wp1 setWaypointCompletionRadius 30;
 
 waitUntil {sleep  1;
 
-	if (((velocity _heliVeh select 2) > -0.2 && (getPos _heliVeh select 2) < 0.7 && _heliVeh distance2D _startPos > (_distance / 2)) && canMove _heliVeh) then {
+	if (((velocity _heliVeh select 2) > -0.2 && (getPos _heliVeh select 2) < 0.7 && _heliVeh distance2D _startPos > (_distance / 2) && _heliVeh distance2D _destination < 40) && canMove _heliVeh) then {
 		_landed = true;
 		_return = "landed";
 	};
@@ -90,7 +90,7 @@ waitUntil {sleep  1;
 		_timeOut = true;
 	};
 
-	if (_heliVeh distance2D _destination < 50 || _timeOut) then {
+	if (_heliVeh distance2D _destination < 40 || _timeOut) then {
         if (_t1 isEqualTo 0) then {
             _t1 = time;
         };
@@ -103,7 +103,7 @@ waitUntil {sleep  1;
             [false] remoteExec ["allowDamage",_heliVeh];
 
             // Remove Velocity
-            _heliVeh setVelocity [0,0,0];
+            _heliVeh setVelocity [0,0,-0.1];
 
             // Set the Helicopter to the Landing Pad
             _heliVeh setPosATL (getPosATL _landingPad);
