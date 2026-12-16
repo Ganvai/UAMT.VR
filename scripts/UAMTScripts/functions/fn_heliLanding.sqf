@@ -81,7 +81,7 @@ _wp1 setWaypointCompletionRadius 30;
 
 waitUntil {sleep  1;
 
-	if (((velocity _heliVeh select 2) > -0.2 && (getPosATL _heliVeh select 2) < 0.5 && _heliVeh distance2D _destination > 60) && canMove _heliVeh) then {
+	if (((velocity _heliVeh select 2) > -0.2 && (getPosATL _heliVeh select 2) < 1.2 && _heliVeh distance2D _destination > 60) && canMove _heliVeh) then {
 		_landed = true;
 		_return = "landed";
 	};
@@ -95,15 +95,18 @@ waitUntil {sleep  1;
             _t1 = time;
         };
 
-        if ((time - _t1 > 60 && canMove _heliVeh) || _timeOut) then {
+        if ((time - _t1 > 120 && canMove _heliVeh) || _timeOut) then {
             // Check if Damage was allowed anyways
             _canBeDamaged = isDamageAllowed _heliVeh;
 
             // Disable Damage no matter what
             [false] remoteExec ["allowDamage",_heliVeh];
 
+            // Remove Velocity
+            _heliVeh setVelocity [0,0,0];
+
             // Set the Helicopter to the Landing Pad
-            _heliVeh setPos (getPosATL _landingPad);
+            _heliVeh setPosATL (getPosATL _landingPad);
 
             // Remove fueal for Helicopter
             [_heliVeh, 0] remoteExec ["setFuel",_heliVeh];

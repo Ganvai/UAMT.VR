@@ -84,6 +84,12 @@ if (_landingReturn isEqualTo "destroyed") exitWith {
 	deleteMarker _chtDropOffMrkName;
 };
 
+{
+	_x disableAI "MOVE";
+}forEach _crew;
+
+_heliVeh setVelocity [0,0,0];
+
 _msg = "Helo Airtaxi touchdown. Board the chopper. Give the orders when everybody is on board.";
 [_msg,"msg_transportPickup",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
@@ -125,8 +131,15 @@ if  (time - _timer > 300  && count (crew _heliVeh) == _crew && canMove _heliVeh)
 		["Helo Airtaxi to TOC. Nobody showed up. Transport Helicopter is returning to base.","msg_transportNoShow",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
 
+	{
+		_x enableAI "MOVE";
+	}forEach _crew;
+
 	_wp1 = _heliGrp addWaypoint [_despawnPos, 0];
 	_wp1 setWaypointType "MOVE";
+
+	deleteMarker _chtPickUpMrkName;
+	deleteMarker _chtDropOffMrkName;
 
 	WaitUntil {sleep 1; (_despawnPos distance2D _heliVeh < 50) || !canMove _heliVeh};
 
@@ -158,6 +171,10 @@ _heliPassengers = crew _heliVeh arrayIntersect allPlayers;
 _msg = "All ground personal on board. Get ready for Lift-Off.";
 [_msg,"msg_transportLiftOff",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
 
+{
+	_x enableAI "MOVE";
+}forEach _crew;
+
 _landingReturn = "";
 _landingReturn = [_heliVeh,_heliGrp,_destPos] call UAMT_fnc_heliLanding;
 
@@ -168,6 +185,12 @@ if (_landingReturn isEqualTo "destroyed") exitWith {
 	deleteMarker _chtPickUpMrkName;
 	deleteMarker _chtDropOffMrkName;
 };
+
+{
+	_x disableAI "MOVE";
+}forEach _crew;
+
+_heliVeh setVelocity [0,0,0];
 
 _msg = "Touchdown on designated Coordinates. Everybody get out. Good luck out there.";
 [_msg,"msg_transportArrival",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
@@ -184,6 +207,10 @@ if (!canMove _heliVeh) exitWith {
 
 _msg = "Everybody is out. We are on our way back.";
 [_msg,"msg_transportBack",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
+
+{
+	_x enableAI "MOVE";
+}forEach _crew;
 
 _wp1 = _heliGrp addWaypoint [_despawnPos, 0];
 _wp1 setWaypointType "MOVE";
