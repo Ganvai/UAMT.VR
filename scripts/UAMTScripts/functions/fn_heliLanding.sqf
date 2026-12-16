@@ -99,7 +99,7 @@ waitUntil {sleep  1;
 
         if ((time - _t1 > 120 && canMove _heliVeh) || _timeOut) then {
             // Check if Damage was allowed anyways
-            _canBeDamaged = isDamageAllowed _heliVeh;
+            private _canBeDamaged = isDamageAllowed _heliVeh;
 
             // Disable Damage no matter what
             [false] remoteExec ["allowDamage",_heliVeh];

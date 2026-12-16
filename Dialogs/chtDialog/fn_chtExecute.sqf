@@ -8,7 +8,7 @@ isNil {
 	private _entry = _heliArray param [_heliIndex,[]];
 
 	if (_entry param [1,false]) then {
-		(_heliTempArray select _heliIndex) set [1,false];
+		(_heliArray select _heliIndex) set [1,false];
 		missionNameSpace setVariable ["chtHeliArray",_heliArray,true];
 		_reserved = true;
 	};
