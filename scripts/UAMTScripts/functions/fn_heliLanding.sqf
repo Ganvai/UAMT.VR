@@ -78,10 +78,12 @@ _wp1 setWaypointStatements ["true", "vehicle this land ""GET IN"";"];
 _wp1 setWaypointBehaviour "CARELESS";
 _wp1 setWaypointCompletionRadius 30;
 
+// Control Sleep to give Helicopter time to start
+sleep 20;
 
 waitUntil {sleep  1;
 
-	if (((velocity _heliVeh select 2) > -0.2 && (getPos _heliVeh select 2) < 0.8 && _heliVeh distance2D _destination < 40) && canMove _heliVeh) then {
+	if (((((velocity _heliVeh select 2) > -0.2 && (getPos _heliVeh select 2) < 0.8) || isTouchingGround _heliVeh) && _heliVeh distance2D _startPos > (_distance / 2) && _heliVeh distance2D _destination < 40) && canMove _heliVeh) then {
 		_landed = true;
 		_return = "landed";
 	};
