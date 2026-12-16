@@ -566,7 +566,9 @@ class CfgFunctions
 
 			class civPresLooks{};
 
-			class heliTaxiCall{};			
+			class heliLanding{};
+
+			class heliTaxiCall{};
 			class heliTaxiFly{};
 		
 			class heliTaxiHopCall{};

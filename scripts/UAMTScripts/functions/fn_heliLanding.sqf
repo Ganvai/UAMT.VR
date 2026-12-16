@@ -1,0 +1,141 @@
+params ["_heliVeh","_heliGrp","_destination"];
+
+// Declaring Function variables
+private _calcTimeout = 0;
+private _timeout = false;
+private _landed = false;
+private _destroyed = false;
+private _tO = time;
+private _t1 = 0;
+private _return = "";
+
+// Create Landing Pad for Helo
+_landingPad = "Land_HelipadEmpty_F" createVehicle _destination;
+
+// Get the Crew
+_heliCrew = crew _heliVeh;
+_heliPlayers = [];
+
+// Get all AI Units in the Helicopter and limit their AI so they don't break of the landing
+{
+    if !(isPLayer _x) then {
+        _x disableAI "AUTOCOMBAT";
+        _x disableAI "AUTOTARGET";
+        _x disableAI "TARGET";
+        _x disableAI "COVER";
+        _x disableAI "SUPPRESSION";
+        _x setskill ["Courage",1.0];
+
+        // Add Local Eventhandler to make it Zeus and HC proof
+        _x addEventHandler ["Local", {
+            params ["_entity", "_isLocal"];
+            if (_islocal) then {
+                _entity disableAI "AUTOCOMBAT";
+                _entity disableAI "AUTOTARGET";
+                _entity disableAI "TARGET";
+                _entity disableAI "COVER";
+                _entity disableAI "SUPPRESSION";
+                _entity setskill ["Courage",1.0];
+            };
+        }];
+    }
+    else {
+        // Get all Players in the Heli
+        _heliPlayers pushback _x;
+    };
+}forEach _heliCrew;
+
+
+// Calculate timeOut
+
+// Get Max Speed of Helicopter
+private _maxSpeed = getNumber (configFile >> "CfgVehicles" >> _class >> "maxSpeed");
+
+// Set Maxspeed to 200 if not found
+if (_maxSpeed <= 0) then {_maxSpeed = 200};
+
+// Calculate average Speed as AI flies much slower
+private _avgSpeed = (_maxSpeed * 0.5) / 3.6;
+
+// Calculate flight distance
+private _distance = (getPosATL _heliVeh) distance2D _destination;
+
+// Calculate the flightTime
+private _flightTime = _distance / _avgSpeed;
+
+// Calculate a _timeOut value with a buffer
+private _calcTimeout = _flightTime + 100;
+
+// Make _timeOut at least 120 for short stretches
+round (_calcTimeout max 120);
+
+
+// Give the Helicopter a Waypoint to the _destination
+_wp1 = _heliGrp addWaypoint [_destination, 0];
+_wp1 setWaypointType "MOVE";
+_wp1 setWaypointStatements ["true", "vehicle this land ""GET IN"";"];
+_wp1 setWaypointBehaviour "CARELESS";
+_wp1 setWaypointCompletionRadius 30;
+
+
+waitUntil {sleep  1;
+
+	if ((velocity _heliVeh select 2) > -0.2 && (getPosATL _heliVeh select 2) < 0.5 && canMove _heliVeh) then {
+		_landed = true;
+		_return = "landed";
+	};
+
+	if (time - tO > _calcTimeout && _heliVeh distance2D _pickupPos > 50 && canMove _heliVeh) then {
+		_timeOut = true;
+	};
+
+	if (_heliVeh distance2D _pickupPos < 50 || _timeOut) then {
+        if (_t1 isEqualTo 0) then {
+            _t1 = time;
+        };
+
+        if ((time - _t1 > 60 && canMove _heliVeh) || _timeOut) then {
+            // Check if Damage was allowed anyways
+            _canBeDamaged = isDamageAllowed _heliVeh;
+
+            // Disable Damage no matter what
+            [false] remoteExec ["allowDamage",_heliVeh];
+
+            // Set the Helicopter to the Landing Pad
+            _heliVeh setPos (getPosATL _landingPad);
+
+            // Remove fueal for Helicopter
+            [_heliVeh, 0] remoteExec ["setFuel",_heliVeh];
+
+            // Show Info message for Players on Helicopter
+            ["Due to Arma being Arma, Helicopter was forced on its Landing Position","PLAIN",0.1]remoteExec ["titletext",_heliPlayers];
+
+            // Wait some time for players to get out or in
+            sleep 10;
+
+            ["","PLAIN",0.1]remoteExec ["titletext",_heliPlayers];
+
+            sleep 50;
+
+            // Give fuel back to the Helicopter.
+            [_heliVeh, 1] remoteExec ["setFuel",_heliVeh];
+
+            // If Heli could be damaged before, set it back on
+            if _canBeDamaged then {
+                [true] remoteExec ["allowDamage",_heliVeh];
+            };
+
+            _landed = true;
+            _return = "forced";
+        };
+	};
+
+	if !(canMove _heliVeh) then {
+		_destroyed = true;
+		_return = "destroyed";
+	};
+
+	_timeout || _landed || _destroyed
+};
+
+_return
