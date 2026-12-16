@@ -30,21 +30,12 @@ if (_dropOff isEqualTo [0,0,0]) exitWith {
 };
 _heliIndex = _display displayCtrl 9900601 lbValue _lbCurSel;
 
-if ((((missionNameSpace getVariable "chtHeliArray") select _heliIndex) select 1) == false) exitWith {
-	["The Helicopter you wanted to call is currently in use. Coordinate with your group and call another one.", "Error"] call BIS_fnc_guiMessage;
-};
-
 _result = false;
 private _result = ["You are calling a Helicopter Transport? Do you acknowledge?", "Confirm Helicopter Transport Call?", true, true] call BIS_fnc_guiMessage;
 
 if (!_result) exitWith {};
 
 _heliclass = ((missionNameSpace getVariable "chtHeliArray") select _heliIndex) select 0;
-
-_heliTempArray = missionNameSpace getVariable "chtHeliArray";
-(_heliTempArray select _heliIndex) set [1,false];
-
-missionNameSpace setVariable ["chtHeliArray",_heliTempArray,true];
 
 [_heliclass, _heliIndex,getMarkerPos _pickUpMrk, getMarkerPos _dropOffMrk, player]remoteExec ["chtDialog_fnc_chtExecute",2];
 

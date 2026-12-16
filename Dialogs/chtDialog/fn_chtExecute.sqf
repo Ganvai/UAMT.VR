@@ -1,36 +1,48 @@
 params ["_heliclass","_heliIndex","_pickupPos1", "_destPos1","_player"];
 
+if ((((missionNameSpace getVariable "chtHeliArray") select _heliIndex) select 1) == false) exitWith {
+	["The Helicopter you wanted to call is currently in use. Coordinate with your group and call another one.", "Error"] remoteExec ["BIS_fnc_guiMessage",_player];
+};
+
+_heliTempArray = missionNameSpace getVariable "chtHeliArray";
+(_heliTempArray select _heliIndex) set [1,false];
+
+missionNameSpace setVariable ["chtHeliArray",_heliTempArray,true];
+
+// Declaring Variables
 private _landingReturn = "";
+private _heliPassengers = [];
+private _side = side _player;
 
-_heliPassengers = [];
+private _spawnPos = getMarkerPos (getMissionConfigValue "chtSpawn");
+private _despawnPos = getMarkerPos (getMissionConfigValue "chtDespawn");
 
-_side = side _player;
+private _pickUpPos = [];
+private _destPos = [];
+private _max_distance = 20;
 
-_spawnPos = getMarkerPos (getMissionConfigValue "chtSpawn");
-_despawnPos = getMarkerPos (getMissionConfigValue "chtDespawn");
-
-_pickUpPos = [];
-_max_distance = 20;
+// Find a safe position for the helicopter to land at pickup
 while { count _pickUpPos < 1 } do
 {
 	_pickUpPos = _pickupPos1 findEmptyPosition [10, _max_distance, _heliClass];
 	_max_distance = _max_distance + 10;
+	if (_max_distance >= 100) exitWith {_pickUpPos = _pickupPos1};
 };
 
-_destPos = [];
-_max_distance = 20;
+// Find a safe position for the helicopter to land at destination
 while { count _destPos < 1 } do
 {
 	_destPos = _destPos1 findEmptyPosition [10, _max_distance, _heliClass];
 	_max_distance = _max_distance + 10;
+	if (_max_distance >= 100) exitWith {_destPos = _destPos1};
 };
 
-_chtNumber = (missionNameSpace getVariable ["chtCount",0]) + 1;
+private _chtNumber = (missionNameSpace getVariable ["chtCount",0]) + 1;
 missionNameSpace setVariable ["chtCount",_chtNumber,true];
 
-_chtPickUpMrkName = format ["_USER_DEFINED chtPickUpMrk%1",_chtNumber];
-_pickUpPosText = format ["Transport %1 - PickUp LZ",_chtNumber];
-_dropOffPosText = format ["Transport %1 - Drop Off LZ",_chtNumber];
+private _chtPickUpMrkName = format ["_USER_DEFINED chtPickUpMrk%1",_chtNumber];
+private _pickUpPosText = format ["Transport %1 - PickUp LZ",_chtNumber];
+private _dropOffPosText = format ["Transport %1 - Drop Off LZ",_chtNumber];
 
 createMarker [_chtPickUpMrkName,_pickupPos];
 _chtPickUpMrkName setMarkerAlpha 1;
@@ -47,7 +59,7 @@ _chtDropOffMrkName setMarkerText _dropOffPosText;
 _spawnPos set [2,100];
 
 // Get direction to spawn heli
-_dir = _spawnPos getDir _pickupPos;
+private _dir = _spawnPos getDir _pickupPos;
 
 // Spawn the heli
 _heliSide = _side;
@@ -58,10 +70,10 @@ if (getMissionConfigValue "chtCivil" == "true") then {
 _transVeh = [_spawnPos, _dir, _heliclass, _heliSide] call BIS_fnc_spawnVehicle;
 
 // Get Variables for later use
-_heliGrp = _transVeh select 2;
-_heliCrew = _transVeh select 1;
-_heliVeh = _transVeh select 0;
-_crew = count _heliCrew;
+private _heliGrp = _transVeh select 2;
+private _heliCrew = _transVeh select 1;
+private _heliVeh = _transVeh select 0;
+private _crew = count _heliCrew;
 
 // Move Helicopter to the exact location
 _heliVeh setPos _spawnPos;
