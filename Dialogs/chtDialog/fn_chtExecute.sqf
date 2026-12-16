@@ -1,5 +1,7 @@
 params ["_heliclass","_heliIndex","_pickupPos1", "_destPos1","_player"];
 
+private _landingReturn = "";
+
 _heliPassengers = [];
 
 _side = side _player;
@@ -41,10 +43,6 @@ _chtDropOffMrkName setMarkerAlpha 1;
 _chtDropOffMrkName setMarkerType "hd_end_noShadow";
 _chtDropOffMrkName setMarkerText _dropOffPosText;
 
-//Spawn invisible helipads
-_pad1 = "Land_HelipadEmpty_F" createVehicle _pickupPos;
-_pad2 = "Land_HelipadEmpty_F" createVehicle _destPos;
-
 // Set position for spawn to 100 meter height
 _spawnPos set [2,100];
 
@@ -73,54 +71,18 @@ if (getMissionConfigValue "chtDamage" == "false") then {
 	{_x allowDamage false;} forEach _heliCrew;
 };
 
-// AI Behaviour
-{
-	_x disableAI "AUTOCOMBAT";
-	_x disableAI "AUTOTARGET";
-	_x disableAI "TARGET";
-	_x disableAI "COVER";
-	_x disableAI "SUPPRESSION";
-	_x setskill ["Courage",1.0];
-}forEach _heliCrew;
-
 _msg = "This is Helo Airtaxi. Pickup location recieved. We are on our way.";
 [_msg,"msg_transportConfirm",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
-_wp1 = _heliGrp addWaypoint [_pickupPos, 0];
-_wp1 setWaypointType "LOAD";
-_wp1 setWaypointStatements ["true", "vehicle this land ""GET IN"";"];
-_wp1 setWaypointBehaviour "CARELESS";
-_wp1 setWaypointCompletionRadius 30;
+_landingReturn = [_heliVeh,_heliGrp,_pickUpPos] call UAMT_fnc_heliLanding;
 
-_timeout = false;
-_landed = false;
-_destroyed = false;
-_tO = time;
+waitUntil {sleep 1; _landingReturn != ""};
 
-waitUntil {sleep  1;
-
-	if ((velocity  _heliVeh select 2) > -0.2 &&	(getPosATL _heliVeh select 2) <  0.5 && canMove _heliVeh) then {
-		_landed = true;
-	};
-
-	if (time - tO > 300 && _heliVeh distance2D _pickupPos < 100) then {
-		_timeout = true;
-	};
-
-	if (_heliVeh distance2D _pickupPos < 50)
-
-	if !(canMove _heliVeh) then {
-		_destroyed = true;
-	};
-
-	_timeout || _landed || _destroyed
+if (_landingReturn isEqualTo "destroyed") exitWith {
+	[_heliVeh,_heliIndex,_side,_player] call chtDialog_fnc_chtDestroyed;
+	deleteMarker _chtPickUpMrkName;
+	deleteMarker _chtDropOffMrkName;
 };
-
-if (time) then {
-
-};
-
-
 
 _msg = "Helo Airtaxi touchdown. Board the chopper. Give the orders when everybody is on board.";
 [_msg,"msg_transportPickup",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
@@ -140,21 +102,17 @@ _heliVeh setVariable ["_startOrders",false];
 
 // AI Behaviour
 sleep 10;
-{
-	_x disableAI "MOVE";
-}forEach _heliCrew;
+
+[_heliVeh, 0]remoteExec ["setFuel";_heliVeh];
 
 _timer = time;
 
 waitUntil {sleep 1; time - _timer > 600 || count (crew _heliVeh) > _crew || !canMove _heliVeh};
 
 if (!canMove _heliVeh) exitWith {
-	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 	deleteMarker _chtPickUpMrkName;
 	deleteMarker _chtDropOffMrkName;
-	deleteVehicle _pad1;
-	deleteVehicle _pad2;
 };
 
 if (count (crew _heliVeh) == _crew) then {
@@ -168,13 +126,8 @@ if  (time - _timer > 300  && count (crew _heliVeh) == _crew && canMove _heliVeh)
 	if (count (crew _heliVeh) == _crew) then {
 		["Helo Airtaxi to TOC. Nobody showed up. Transport Helicopter is returning to base.","msg_transportNoShow",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
-	
-	deleteVehicle _pad1;
-	deleteVehicle _pad2;
-	// AI Behaviour
-	{
-		_x enableAI "MOVE";
-	}forEach _heliCrew;
+
+	[_heliVeh, 1]remoteExec ["setFuel";_heliVeh];
 
 	_wp1 = _heliGrp addWaypoint [_despawnPos, 0];
 	_wp1 setWaypointType "MOVE";
@@ -191,18 +144,14 @@ if  (time - _timer > 300  && count (crew _heliVeh) == _crew && canMove _heliVeh)
 };
 
 if (!canMove _heliVeh) exitWith {
-	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 	deleteMarker _chtPickUpMrkName;
 	deleteMarker _chtDropOffMrkName;
-	deleteVehicle _pad1;
-	deleteVehicle _pad2;
 };
 
 waitUntil {sleep 1; _heliVeh getVariable ["_startOrders",false] || !canMove _heliVeh};
 
 if (!canMove _heliVeh) exitWith {
-	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 	deleteMarker _chtPickUpMrkName;
 	deleteMarker _chtDropOffMrkName;
@@ -210,40 +159,22 @@ if (!canMove _heliVeh) exitWith {
 	deleteVehicle _pad2;
 };
 
-// AI Behaviour
-{
-	_x enableAI "MOVE";
-}forEach _heliCrew;
+[_heliVeh, 1]remoteExec ["setFuel";_heliVeh];
 
 _heliPassengers = crew _heliVeh arrayIntersect allPlayers;
+
 _msg = "All ground personal on board. Get ready for Lift-Off.";
 [_msg,"msg_transportLiftOff",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
 
-_wp1 = _heliGrp addWaypoint [_destPos, 0];
-_wp1 setWaypointType "LOAD";
-_wp1 setWaypointStatements ["true", "vehicle this land ""GET IN"";"];
-_wp1 setWaypointBehaviour "CARELESS";
+_landingReturn = "";
+_landingReturn = [_heliVeh,_heliGrp,_destPos] call UAMT_fnc_heliLanding;
 
-waitUntil {sleep 1;_destPos distance2D _heliVeh <  20 || !canMove _heliVeh};
+waitUntil {sleep 1; _landingReturn != ""};
 
-if (!canMove _heliVeh) exitWith {
-	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
-	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
+if (_landingReturn isEqualTo "destroyed") exitWith {
+	[_heliVeh,_heliIndex,_side,_player] call chtDialog_fnc_chtDestroyed;
 	deleteMarker _chtPickUpMrkName;
 	deleteMarker _chtDropOffMrkName;
-	deleteVehicle _pad1;
-	deleteVehicle _pad2;
-};
-
-waitUntil {sleep 1;(velocity  _heliVeh select 2) > -0.2 &&	(getPosATL _heliVeh select 2) <  0.5 || !canMove  _heliVeh};
-
-if (!canMove _heliVeh) exitWith {
-	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
-	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
-	deleteMarker _chtPickUpMrkName;
-	deleteMarker _chtDropOffMrkName;
-	deleteVehicle _pad1;
-	deleteVehicle _pad2;
 };
 
 _msg = "Touchdown on designated Coordinates. Everybody get out. Good luck out there.";
@@ -251,31 +182,19 @@ _msg = "Touchdown on designated Coordinates. Everybody get out. Good luck out th
 
 sleep 10;
 
-// AI Behaviour
-{
-	_x disableAI "MOVE";
-}forEach _heliCrew;
+[_heliVeh, 1]remoteExec ["setFuel";_heliVeh];
 
 waitUntil {sleep 1; (count (crew _heliVeh) <= _crew) || !canMove _heliVeh};
 
 if (!canMove _heliVeh) exitWith {
-	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 	deleteMarker _chtPickUpMrkName;
 	deleteMarker _chtDropOffMrkName;
-	deleteVehicle _pad1;
-	deleteVehicle _pad2;
 };
 
 _msg = "Everybody is out. We are on our way back.";
 [_msg,"msg_transportBack",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
 
-deleteVehicle _pad1;
-deleteVehicle _pad2;
-// AI Behaviour
-{
-	_x enableAI "MOVE";
-}forEach _heliCrew;
 
 _wp1 = _heliGrp addWaypoint [_despawnPos, 0];
 _wp1 setWaypointType "MOVE";
@@ -283,12 +202,9 @@ _wp1 setWaypointType "MOVE";
 WaitUntil {sleep 1; (_despawnPos distance2D _heliVeh < 100) || !canMove _heliVeh};
 
 if (!canMove _heliVeh) exitWith {
-	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 	deleteMarker _chtPickUpMrkName;
 	deleteMarker _chtDropOffMrkName;
-	deleteVehicle _pad1;
-	deleteVehicle _pad2;
 };
 
 deleteVehicleCrew _heliVeh;
