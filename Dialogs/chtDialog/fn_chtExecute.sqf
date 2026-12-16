@@ -103,8 +103,6 @@ _heliVeh setVariable ["_startOrders",false];
 // AI Behaviour
 sleep 10;
 
-[_heliVeh, 0]remoteExec ["setFuel";_heliVeh];
-
 _timer = time;
 
 waitUntil {sleep 1; time - _timer > 600 || count (crew _heliVeh) > _crew || !canMove _heliVeh};
@@ -126,8 +124,6 @@ if  (time - _timer > 300  && count (crew _heliVeh) == _crew && canMove _heliVeh)
 	if (count (crew _heliVeh) == _crew) then {
 		["Helo Airtaxi to TOC. Nobody showed up. Transport Helicopter is returning to base.","msg_transportNoShow",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
-
-	[_heliVeh, 1]remoteExec ["setFuel";_heliVeh];
 
 	_wp1 = _heliGrp addWaypoint [_despawnPos, 0];
 	_wp1 setWaypointType "MOVE";
@@ -155,11 +151,7 @@ if (!canMove _heliVeh) exitWith {
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
 	deleteMarker _chtPickUpMrkName;
 	deleteMarker _chtDropOffMrkName;
-	deleteVehicle _pad1;
-	deleteVehicle _pad2;
 };
-
-[_heliVeh, 1]remoteExec ["setFuel";_heliVeh];
 
 _heliPassengers = crew _heliVeh arrayIntersect allPlayers;
 
@@ -182,8 +174,6 @@ _msg = "Touchdown on designated Coordinates. Everybody get out. Good luck out th
 
 sleep 10;
 
-[_heliVeh, 1]remoteExec ["setFuel";_heliVeh];
-
 waitUntil {sleep 1; (count (crew _heliVeh) <= _crew) || !canMove _heliVeh};
 
 if (!canMove _heliVeh) exitWith {
@@ -194,7 +184,6 @@ if (!canMove _heliVeh) exitWith {
 
 _msg = "Everybody is out. We are on our way back.";
 [_msg,"msg_transportBack",_side,_heliPassengers,true] remoteExec ["UAMT_fnc_supportMessage",2];
-
 
 _wp1 = _heliGrp addWaypoint [_despawnPos, 0];
 _wp1 setWaypointType "MOVE";

@@ -1,13 +1,13 @@
 params ["_heliVeh","_heliGrp","_destination"];
 
 // Declaring Function variables
-private _calcTimeout = 0;
 private _timeout = false;
 private _landed = false;
 private _destroyed = false;
 private _tO = time;
 private _t1 = 0;
 private _return = "";
+private _startPos = getPosATL _heliVeh;
 
 // Create Landing Pad for Helo
 _landingPad = "Land_HelipadEmpty_F" createVehicle _destination;
@@ -49,6 +49,7 @@ _heliPlayers = [];
 // Calculate timeOut
 
 // Get Max Speed of Helicopter
+rivate _class = typeOf _heliVeh;
 private _maxSpeed = getNumber (configFile >> "CfgVehicles" >> _class >> "maxSpeed");
 
 // Set Maxspeed to 200 if not found
@@ -67,7 +68,7 @@ private _flightTime = _distance / _avgSpeed;
 private _calcTimeout = _flightTime + 100;
 
 // Make _timeOut at least 120 for short stretches
-round (_calcTimeout max 120);
+_calcTimeout = round (_calcTimeout max 120);
 
 
 // Give the Helicopter a Waypoint to the _destination
@@ -80,16 +81,16 @@ _wp1 setWaypointCompletionRadius 30;
 
 waitUntil {sleep  1;
 
-	if ((velocity _heliVeh select 2) > -0.2 && (getPosATL _heliVeh select 2) < 0.5 && canMove _heliVeh) then {
+	if (((velocity _heliVeh select 2) > -0.2 && (getPosATL _heliVeh select 2) < 0.5 && _heliVeh distance2D _destination > 60) && canMove _heliVeh) then {
 		_landed = true;
 		_return = "landed";
 	};
 
-	if (time - tO > _calcTimeout && _heliVeh distance2D _pickupPos > 50 && canMove _heliVeh) then {
+	if (time - _tO > _calcTimeout && _heliVeh distance2D _destination > 50 && canMove _heliVeh) then {
 		_timeOut = true;
 	};
 
-	if (_heliVeh distance2D _pickupPos < 50 || _timeOut) then {
+	if (_heliVeh distance2D _destination < 50 || _timeOut) then {
         if (_t1 isEqualTo 0) then {
             _t1 = time;
         };
@@ -108,7 +109,7 @@ waitUntil {sleep  1;
             [_heliVeh, 0] remoteExec ["setFuel",_heliVeh];
 
             // Show Info message for Players on Helicopter
-            ["Due to Arma being Arma, Helicopter was forced on its Landing Position","PLAIN",0.1]remoteExec ["titletext",_heliPlayers];
+            ["Due to Arma being Arma, Helicopter was forced on its Landing Position","PLAIN",0.1] remoteExec ["titletext",_heliPlayers];
 
             // Wait some time for players to get out or in
             sleep 10;
