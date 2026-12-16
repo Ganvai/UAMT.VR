@@ -90,11 +90,40 @@ _wp1 = _heliGrp addWaypoint [_pickupPos, 0];
 _wp1 setWaypointType "LOAD";
 _wp1 setWaypointStatements ["true", "vehicle this land ""GET IN"";"];
 _wp1 setWaypointBehaviour "CARELESS";
+_wp1 setWaypointCompletionRadius 30;
 
-waitUntil {sleep  1;(velocity  _heliVeh select 2) > -0.2 &&	(getPosATL _heliVeh select 2) <  0.5};
+_timeout = false;
+_landed = false;
+_destroyed = false;
+_tO = time;
+
+waitUntil {sleep  1;
+
+	if ((velocity  _heliVeh select 2) > -0.2 &&	(getPosATL _heliVeh select 2) <  0.5 && canMove _heliVeh) then {
+		_landed = true;
+	};
+
+	if (time - tO > 300 && _heliVeh distance2D _pickupPos < 100) then {
+		_timeout = true;
+	};
+
+	if (_heliVeh distance2D _pickupPos < 50)
+
+	if !(canMove _heliVeh) then {
+		_destroyed = true;
+	};
+
+	_timeout || _landed || _destroyed
+};
+
+if (time) then {
+
+};
+
+
 
 _msg = "Helo Airtaxi touchdown. Board the chopper. Give the orders when everybody is on board.";
-[_msg,"msg_transportTouchdown",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+[_msg,"msg_transportPickup",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 _heliVeh setVariable ["_startOrders",false];
 
@@ -122,6 +151,10 @@ waitUntil {sleep 1; time - _timer > 600 || count (crew _heliVeh) > _crew || !can
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
+	deleteMarker _chtPickUpMrkName;
+	deleteMarker _chtDropOffMrkName;
+	deleteVehicle _pad1;
+	deleteVehicle _pad2;
 };
 
 if (count (crew _heliVeh) == _crew) then {
@@ -160,6 +193,10 @@ if  (time - _timer > 300  && count (crew _heliVeh) == _crew && canMove _heliVeh)
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
+	deleteMarker _chtPickUpMrkName;
+	deleteMarker _chtDropOffMrkName;
+	deleteVehicle _pad1;
+	deleteVehicle _pad2;
 };
 
 waitUntil {sleep 1; _heliVeh getVariable ["_startOrders",false] || !canMove _heliVeh};
@@ -167,6 +204,10 @@ waitUntil {sleep 1; _heliVeh getVariable ["_startOrders",false] || !canMove _hel
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
+	deleteMarker _chtPickUpMrkName;
+	deleteMarker _chtDropOffMrkName;
+	deleteVehicle _pad1;
+	deleteVehicle _pad2;
 };
 
 // AI Behaviour
@@ -188,6 +229,10 @@ waitUntil {sleep 1;_destPos distance2D _heliVeh <  20 || !canMove _heliVeh};
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
+	deleteMarker _chtPickUpMrkName;
+	deleteMarker _chtDropOffMrkName;
+	deleteVehicle _pad1;
+	deleteVehicle _pad2;
 };
 
 waitUntil {sleep 1;(velocity  _heliVeh select 2) > -0.2 &&	(getPosATL _heliVeh select 2) <  0.5 || !canMove  _heliVeh};
@@ -195,6 +240,10 @@ waitUntil {sleep 1;(velocity  _heliVeh select 2) > -0.2 &&	(getPosATL _heliVeh s
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
+	deleteMarker _chtPickUpMrkName;
+	deleteMarker _chtDropOffMrkName;
+	deleteVehicle _pad1;
+	deleteVehicle _pad2;
 };
 
 _msg = "Touchdown on designated Coordinates. Everybody get out. Good luck out there.";
@@ -212,6 +261,10 @@ waitUntil {sleep 1; (count (crew _heliVeh) <= _crew) || !canMove _heliVeh};
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
+	deleteMarker _chtPickUpMrkName;
+	deleteMarker _chtDropOffMrkName;
+	deleteVehicle _pad1;
+	deleteVehicle _pad2;
 };
 
 _msg = "Everybody is out. We are on our way back.";
@@ -232,6 +285,10 @@ WaitUntil {sleep 1; (_despawnPos distance2D _heliVeh < 100) || !canMove _heliVeh
 if (!canMove _heliVeh) exitWith {
 	waitUntil { sleep 1; {isPlayer _x} count (crew _heliVeh) == 0 };
 	[_heliVeh,_heliIndex,_side,_player]call chtDialog_fnc_chtDestroyed;
+	deleteMarker _chtPickUpMrkName;
+	deleteMarker _chtDropOffMrkName;
+	deleteVehicle _pad1;
+	deleteVehicle _pad2;
 };
 
 deleteVehicleCrew _heliVeh;

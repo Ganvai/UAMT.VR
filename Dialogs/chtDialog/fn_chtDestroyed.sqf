@@ -4,14 +4,14 @@ deleteVehicleCrew _heliVeh;
 _heliVeh setDamage 1;
 
 _msg = "All personal be advised: Transport Helicopter was destroyed.";
-[_msg,"msg_transportDestroyed",_side,_player,true] remoteExec ["UAMT_fnc_supportMessage",2];
+[_msg,"msg_transportDestroyed",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 sleep 4;
 
-if (getMissionConfigValue "chtRespawn" > 0) then {
+if (parseNumber getMissionConfigValue "chtRespawn" > 0) then {
 
 	_msg = "Preparing Helicopter for new transport request.";
-	[_msg,"msg_transportRefuel",_side,_player,true] remoteExec ["UAMT_fnc_supportMessage",2];
+	[_msg,"msg_transportRefuel",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 	_sleepy = parseNumber getMissionConfigValue  "chtRespawn";
 	sleep _sleepy;
@@ -22,5 +22,5 @@ if (getMissionConfigValue "chtRespawn" > 0) then {
 	missionNameSpace setVariable ["chtHeliArray",_heliTempArray,true];
 
 	_msg = "All personal be advised: Transport helicopter is fueled up and standing by.";
-	[_msg,"msg_transportAvailable",_side,_player,true] remoteExec ["UAMT_fnc_supportMessage",2];
+	[_msg,"msg_transportAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 };

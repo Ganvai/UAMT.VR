@@ -50,4 +50,5 @@ missionNameSpace setVariable ["chtHeliArray",_heliTempArray,true];
 
 deleteMarkerLocal _pickUpMrk;
 deleteMarkerLocal _dropOffMrk;
+onMapSingleClick "";
 closeDialog 0;
