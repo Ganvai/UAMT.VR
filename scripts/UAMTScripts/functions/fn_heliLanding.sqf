@@ -10,11 +10,11 @@ private _return = "";
 private _startPos = getPosATL _heliVeh;
 
 // Create Landing Pad for Helo
-_landingPad = "Land_HelipadEmpty_F" createVehicle _destination;
+private _landingPad = "Land_HelipadEmpty_F" createVehicle _destination;
 
 // Get the Crew
-_heliCrew = crew _heliVeh;
-_heliPlayers = [];
+private _allInHeli = crew _heliVeh;
+private _heliPlayers = [];
 
 // Get all AI Units in the Helicopter and limit their AI so they don't break of the landing
 {
@@ -43,7 +43,7 @@ _heliPlayers = [];
             }];
         }
     };
-}forEach _heliCrew;
+}forEach _allInHeli;
 
 
 // Calculate timeOut
@@ -72,7 +72,7 @@ _calcTimeout = round (_calcTimeout max 120);
 
 
 // Give the Helicopter a Waypoint to the _destination
-_wp1 = _heliGrp addWaypoint [_destination, 0];
+private _wp1 = _heliGrp addWaypoint [_destination, 0];
 _wp1 setWaypointType "MOVE";
 _wp1 setWaypointStatements ["true", "vehicle this land ""GET IN"";"];
 _wp1 setWaypointBehaviour "CARELESS";

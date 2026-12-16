@@ -1,13 +1,22 @@
 params ["_heliclass","_heliIndex","_pickupPos1", "_destPos1","_player"];
 
-if ((((missionNameSpace getVariable "chtHeliArray") select _heliIndex) select 1) == false) exitWith {
-	["The Helicopter you wanted to call is currently in use. Coordinate with your group and call another one.", "Error"] remoteExec ["BIS_fnc_guiMessage",_player];
+// Check and reserve the Helicopter in one unscheduled step, so two calls cannot both succeed
+private _reserved = false;
+
+isNil {
+	private _heliArray = missionNameSpace getVariable ["chtHeliArray",[]];
+	private _entry = _heliArray param [_heliIndex,[]];
+
+	if (_entry param [1,false]) then {
+		(_heliTempArray select _heliIndex) set [1,false];
+		missionNameSpace setVariable ["chtHeliArray",_heliArray,true];
+		_reserved = true;
+	};
 };
 
-_heliTempArray = missionNameSpace getVariable "chtHeliArray";
-(_heliTempArray select _heliIndex) set [1,false];
-
-missionNameSpace setVariable ["chtHeliArray",_heliTempArray,true];
+if (!_reserved) exitWith {
+	["The Helicopter you wanted to call is currently in use. Coordinate with your group and call another one.", "Error"] remoteExec ["BIS_fnc_guiMessage",_player];
+};
 
 // Declaring Variables
 private _landingReturn = "";
@@ -24,17 +33,19 @@ private _max_distance = 20;
 // Find a safe position for the helicopter to land at pickup
 while { count _pickUpPos < 1 } do
 {
+	if (_max_distance > 100) exitWith {_pickUpPos = _pickupPos1};
 	_pickUpPos = _pickupPos1 findEmptyPosition [10, _max_distance, _heliClass];
 	_max_distance = _max_distance + 10;
-	if (_max_distance >= 100) exitWith {_pickUpPos = _pickupPos1};
 };
+
+_max_distance = 20;
 
 // Find a safe position for the helicopter to land at destination
 while { count _destPos < 1 } do
 {
+	if (_max_distance > 100) exitWith {_destPos = _destPos1};
 	_destPos = _destPos1 findEmptyPosition [10, _max_distance, _heliClass];
 	_max_distance = _max_distance + 10;
-	if (_max_distance >= 100) exitWith {_destPos = _destPos1};
 };
 
 private _chtNumber = (missionNameSpace getVariable ["chtCount",0]) + 1;
