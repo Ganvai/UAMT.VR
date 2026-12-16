@@ -18,7 +18,7 @@ _heliPlayers = [];
 
 // Get all AI Units in the Helicopter and limit their AI so they don't break of the landing
 {
-    if !(isPLayer _x) then {
+    if (!isPLayer _x && _x in (units _heliGrp)) then {
         _x disableAI "AUTOCOMBAT";
         _x disableAI "AUTOTARGET";
         _x disableAI "TARGET";
@@ -49,7 +49,7 @@ _heliPlayers = [];
 // Calculate timeOut
 
 // Get Max Speed of Helicopter
-rivate _class = typeOf _heliVeh;
+private _class = typeOf _heliVeh;
 private _maxSpeed = getNumber (configFile >> "CfgVehicles" >> _class >> "maxSpeed");
 
 // Set Maxspeed to 200 if not found
@@ -81,7 +81,7 @@ _wp1 setWaypointCompletionRadius 30;
 
 waitUntil {sleep  1;
 
-	if (((velocity _heliVeh select 2) > -0.2 && (getPosATL _heliVeh select 2) < 1.2 && _heliVeh distance2D _destination > 60) && canMove _heliVeh) then {
+	if (((velocity _heliVeh select 2) > -0.2 && (getPos _heliVeh select 2) < 0.7 && _heliVeh distance2D _startPos > (_distance / 2)) && canMove _heliVeh) then {
 		_landed = true;
 		_return = "landed";
 	};

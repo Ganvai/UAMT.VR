@@ -86,7 +86,7 @@ if (_landingReturn isEqualTo "destroyed") exitWith {
 
 {
 	_x disableAI "MOVE";
-}forEach _crew;
+}forEach _heliCrew;
 
 _heliVeh setVelocity [0,0,0];
 
@@ -133,7 +133,7 @@ if  (time - _timer > 300  && count (crew _heliVeh) == _crew && canMove _heliVeh)
 
 	{
 		_x enableAI "MOVE";
-	}forEach _crew;
+	}forEach _heliCrew;
 
 	_wp1 = _heliGrp addWaypoint [_despawnPos, 0];
 	_wp1 setWaypointType "MOVE";
@@ -173,7 +173,7 @@ _msg = "All ground personal on board. Get ready for Lift-Off.";
 
 {
 	_x enableAI "MOVE";
-}forEach _crew;
+}forEach _heliCrew;
 
 _landingReturn = "";
 _landingReturn = [_heliVeh,_heliGrp,_destPos] call UAMT_fnc_heliLanding;
@@ -188,7 +188,7 @@ if (_landingReturn isEqualTo "destroyed") exitWith {
 
 {
 	_x disableAI "MOVE";
-}forEach _crew;
+}forEach _heliCrew;
 
 _heliVeh setVelocity [0,0,0];
 
@@ -210,7 +210,7 @@ _msg = "Everybody is out. We are on our way back.";
 
 {
 	_x enableAI "MOVE";
-}forEach _crew;
+}forEach _heliCrew;
 
 _wp1 = _heliGrp addWaypoint [_despawnPos, 0];
 _wp1 setWaypointType "MOVE";
