@@ -68,7 +68,7 @@ private _flightTime = _distance / _avgSpeed;
 private _calcTimeout = _flightTime + 100;
 
 // Make _timeOut at least 120 for short stretches
-_calcTimeout = 30; round (_calcTimeout max 120);
+_calcTimeout = round (_calcTimeout max 120);
 
 
 // Give the Helicopter a Waypoint to the _destination
@@ -120,12 +120,14 @@ waitUntil {sleep  1;
             [["Due to Arma being Arma, Helicopter was forced on its Landing Position","PLAIN",0.5]] remoteExec ["titletext",_heliPlayers];
 
             // Wait some time for players to get out or in
-            sleep 30;
+            waitUntil {sleep 1; ( { isPlayer _x } count (crew _heliVeh) == 0) };
 
             // Give fuel back to the Helicopter.
             [_heliVeh, 1] remoteExec ["setFuel",_heliVeh];
 
-            sleep 10;
+            sleep 2;
+
+            waitUntil {sleep 1; fuel _heliVeh > 0};
 
             // If Heli could be damaged before, set it back on
             if _canBeDamaged then {
