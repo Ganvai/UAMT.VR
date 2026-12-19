@@ -36,7 +36,7 @@
 // ["Message","Caller ID","SoundClass from CfgSound","ff8800",5,"ffffff","PLAIN DOWN"] remoteExec ["UAMT_fnc_quickMsgPlay"];
 //
 // If you want to use a default value, use 'nil' as value.
-// ["Message","Caller ID",nil,nil,1,"ffffff","PLAIN DOWN"] remoteExec ["UAMT_fnc_quickMsgPlay"];
+// ["Message","Caller ID",nil,nil,5,"ffffff","PLAIN DOWN"] remoteExec ["UAMT_fnc_quickMsgPlay"];
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 

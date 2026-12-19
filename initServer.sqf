@@ -135,7 +135,7 @@ if (getMissionConfigValue "supportMessageList" isEqualTo "ACCESS") then {
 //------------------------------------------------------------------
 
 //Create the Variable that handles the message queue
-UAMTQMqueue = [];
+if (isNil "UAMTQMqueue") then {UAMTQMqueue = []};
 
 // Create the Queue Manager that runs for the whole mission on the server
 [] spawn {

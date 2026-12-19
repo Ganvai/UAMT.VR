@@ -36,7 +36,7 @@
 // ["Message","Caller ID","SoundClassName","ff8800",5,"ffffff","PLAIN DOWN",true,[TargetArray]] call UAMT_fnc_quickMsg;
 //
 // If you want to use a default value, use 'nil' as value.
-// ["Message","Caller ID",nil,nil,1,"ffffff","PLAIN DOWN"] call UAMT_fnc_quickMsg;
+// ["Message","Caller ID",nil,nil,5,"ffffff","PLAIN DOWN"] call UAMT_fnc_quickMsg;
 //--------------------------------------------------------------------------------------------------------------------------
 //--------------------------------------------------------------------------------------------------------------------------
 
