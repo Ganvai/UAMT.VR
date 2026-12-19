@@ -22,7 +22,7 @@
 // _idColor = STRING or SIDE - Optional - Default: west (BluFor blue) - Color for the ID. If SIDE, the standard color from the side is chosen. 
 //																		If STRING it has to be a RGB color Code WITHOUT the leading '#'
 //
-// _duration = NUMBER - Optional - Default: 5 (Seconds) - How long the message will be displayed. Number is * 10, so giving a 1 means the message will be displayed 10 seconds.
+// _duration = NUMBER - Optional - Default: 5 (Seconds) - How long the message will be displayed.
 //
 // _txtColor = STRING - Optional - Default: "ffffff" (White) - Color the text is displayed in. Has to be a six digit RGB code without the leading '#'
 //
@@ -33,7 +33,7 @@
 // EXECUTION:
 //
 // Method with all customisations:
-// ["Message","Caller ID","SoundClass from CfgSound","ff8800",1,"ffffff","PLAIN DOWN"] remoteExec ["UAMT_fnc_quickMsgPlay"];
+// ["Message","Caller ID","SoundClass from CfgSound","ff8800",5,"ffffff","PLAIN DOWN"] remoteExec ["UAMT_fnc_quickMsgPlay"];
 //
 // If you want to use a default value, use 'nil' as value.
 // ["Message","Caller ID",nil,nil,1,"ffffff","PLAIN DOWN"] remoteExec ["UAMT_fnc_quickMsgPlay"];
@@ -112,13 +112,4 @@ if (_sound != "") then {
 	};
 };
 
-//Showing the formated Message
-UAMT_QMshownID = (missionNameSpace getVariable ["UAMT_QMshownID",0]) + 1;
-
-private _shownID = UAMT_QMshownID;
-
-titleText [_finalMsg, _style, 0.1, true, true];
-
-sleep _duration;
-
-if (UAMT_QMshownID == _shownID) then {titleText ["","PLAIN",0.1]};
+titleText [_finalMsg, _style, _duration / 10, true, true];

@@ -19,7 +19,7 @@
 // _idColor = STRING or SIDE - Optional - Default: west (BluFor blue) - Color for the ID. If SIDE, the standard color from the side is chosen.
 //																		If STRING it has to be a RGB color Code WITHOUT the leading '#'
 //
-// _length = NUMBER - Optional - Default: 5 (Seconds) - How long the message will be displayed. Number is * 10, so giving a 1 means the message will be displayed 10 seconds.
+// _length = NUMBER - Optional - Default: 5 (Seconds) - How long the message will be displayed.
 //
 // _txtColor = STRING - Optional - Default: "ffffff" (White) - Color the text is displayed in. Has to be a six digit RGB code without the leading '#'
 //
@@ -33,7 +33,7 @@
 // Quick Method: ["Message"] call UAMT_fnc_quickMsg;
 //
 // Method with all customisations:
-// ["Message","Caller ID","SoundClassName","ff8800",1,"ffffff","PLAIN DOWN",true,[TargetArray]] call UAMT_fnc_quickMsg;
+// ["Message","Caller ID","SoundClassName","ff8800",5,"ffffff","PLAIN DOWN",true,[TargetArray]] call UAMT_fnc_quickMsg;
 //
 // If you want to use a default value, use 'nil' as value.
 // ["Message","Caller ID",nil,nil,1,"ffffff","PLAIN DOWN"] call UAMT_fnc_quickMsg;
