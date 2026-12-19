@@ -25,7 +25,7 @@ else {
 };
 
 {
-	if (_x select 1 == true) then {
+	if (_x select 1) then {
 		_heliName = getText (configFile >> "CfgVehicles" >> (_x select 0) >> "displayName");
 		_index  = _display displayCtrl 9900601 lbAdd _heliName;
 		_display displayCtrl 9900601 lbSetValue [_index, _forEachIndex];

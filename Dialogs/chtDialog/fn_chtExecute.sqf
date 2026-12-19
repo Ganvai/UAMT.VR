@@ -126,7 +126,7 @@ _heliVeh setVariable ["_startOrders",false];
 	true,
 	true,
 	"",
-	"(_target getVariable ['_startOrders',false]) == false && vehicle _this == _target",
+	"!(_target getVariable ['_startOrders',false]) && vehicle _this == _target",
 	10]] remoteExec ["addAction",0,_heliVeh];
 
 // AI Behaviour
