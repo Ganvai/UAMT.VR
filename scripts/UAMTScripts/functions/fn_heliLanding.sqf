@@ -68,7 +68,7 @@ private _flightTime = _distance / _avgSpeed;
 private _calcTimeout = _flightTime + 100;
 
 // Make _timeOut at least 120 for short stretches
-_calcTimeout = round (_calcTimeout max 120);
+_calcTimeout = 30; round (_calcTimeout max 120);
 
 
 // Give the Helicopter a Waypoint to the _destination
@@ -102,33 +102,34 @@ waitUntil {sleep  1;
             private _canBeDamaged = isDamageAllowed _heliVeh;
 
             // Disable Damage no matter what
-            [false] remoteExec ["allowDamage",_heliVeh];
+            [_heliVeh,false] remoteExec ["allowDamage",_heliVeh];
 
             // Remove Velocity
-            _heliVeh setVelocity [0,0,-0.1];
+            _heliVeh setVelocity [0,0,0];
 
             // Set the Helicopter to the Landing Pad
-            _heliVeh setPosATL (getPosATL _landingPad);
+            private _hardLandingPos = getPos _landingPad;
+            _heliVeh setPos [_hardLandingPos select 0, _hardLandingPos select 1, (_hardLandingPos select 2) + 1];
 
-            // Remove fueal for Helicopter
+            _heliVeh setVelocity [0,0,0];
+
+            // Remove fuel for Helicopter
             [_heliVeh, 0] remoteExec ["setFuel",_heliVeh];
 
             // Show Info message for Players on Helicopter
-            ["Due to Arma being Arma, Helicopter was forced on its Landing Position","PLAIN",0.1] remoteExec ["titletext",_heliPlayers];
+            [["Due to Arma being Arma, Helicopter was forced on its Landing Position","PLAIN",0.5]] remoteExec ["titletext",_heliPlayers];
 
             // Wait some time for players to get out or in
-            sleep 10;
-
-            ["","PLAIN",0.1]remoteExec ["titletext",_heliPlayers];
-
-            sleep 50;
+            sleep 30;
 
             // Give fuel back to the Helicopter.
             [_heliVeh, 1] remoteExec ["setFuel",_heliVeh];
 
+            sleep 10;
+
             // If Heli could be damaged before, set it back on
             if _canBeDamaged then {
-                [true] remoteExec ["allowDamage",_heliVeh];
+                [_heliVeh,true] remoteExec ["allowDamage",_heliVeh];
             };
 
             _landed = true;

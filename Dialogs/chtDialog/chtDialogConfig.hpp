@@ -11,5 +11,6 @@ class chtDialog
 		class chtExecute {};
 		class chtChangeMrkNamesDialog {};
 		class chtDialogHelp{};
+		class chtDestroyed{};
 	}; 
 };
