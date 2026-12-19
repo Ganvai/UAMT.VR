@@ -119,15 +119,18 @@ waitUntil {sleep  1;
             // Show Info message for Players on Helicopter
             [["Due to Arma being Arma, Helicopter was forced on its Landing Position","PLAIN",0.5]] remoteExec ["titletext",_heliPlayers];
 
+            private _tHold = time;
             // Wait some time for players to get out or in
-            waitUntil {sleep 1; ( { isPlayer _x } count (crew _heliVeh) == 0) };
+            waitUntil {sleep 1; ( { isPlayer _x } count (crew _heliVeh) == 0) || time > _tHold + 180 || !alive _heliVeh};
 
             // Give fuel back to the Helicopter.
             [_heliVeh, 1] remoteExec ["setFuel",_heliVeh];
 
             sleep 2;
 
-            waitUntil {sleep 1; fuel _heliVeh > 0};
+            private _tHold = time;
+
+            waitUntil {sleep 1; fuel _heliVeh > 0 || time > _tHold + 20 || !alive _heliVeh};
 
             // If Heli could be damaged before, set it back on
             if _canBeDamaged then {
