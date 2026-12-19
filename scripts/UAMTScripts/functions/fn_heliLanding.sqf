@@ -128,7 +128,7 @@ waitUntil {sleep  1;
 
             sleep 2;
 
-            private _tHold = time;
+            _tHold = time;
 
             waitUntil {sleep 1; fuel _heliVeh > 0 || time > _tHold + 20 || !alive _heliVeh};
 
