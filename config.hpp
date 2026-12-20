@@ -655,7 +655,7 @@ rVifBombType = 0;				// Bomb Type: 0 means normal Vehicle detonation. 1 is a med
 // We have a function you can use in the units init if you want to have
 // specific units with IEDs. See more in:
 // "scripts\UAMTScripts\IEDFeature\fn_iedUnit.sqf"
-// This will work even with the rVif Feature disabled.
+// This will work even with the rif Feature disabled.
 //
 // If you have units that need to be NOT with IED put this into the units init:
 // this setVariable ["IEDFree",true,true];
