@@ -23,7 +23,7 @@ if (vehicle _target == _target) then {
 	private _teleportLocation = [];
 	private _maxDistance = 2;
 
-	while { count _teleportLocation < 1 || _maxDistance < 50} do {
+	while { count _teleportLocation < 1 && {_maxDistance =< 50} } do {
 		_teleportLocation = _centre findEmptyPosition [1, _maxDistance];
 		_maxDistance = _maxDistance + 2;
 	};
@@ -34,9 +34,21 @@ if (vehicle _target == _target) then {
 	};
 
 	if (vehicle player != player) then {moveOut player};
+
+	private _dmgAllowed = local player && isDamageAllowed player;
+	private _dmgAllowedTarget = local _target && isDamageAllowed _target
+
 	player allowDamage false;
+	_target allowDamage false;
 	player setPos _teleportLocation;
-	player allowDamage true;
+
+	if (_dmgAllowed) then {
+		[] spawn {sleep 2; player allowDamage true;}
+	};
+
+	if (_dmgAllowedTarget) then {
+		[_target] spawn {params ["_target"]; sleep 2;  _target allowDamage true;}
+	};
 }
 else {
 	// Target is in a vehicle: take a cargo seat
