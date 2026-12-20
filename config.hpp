@@ -300,7 +300,7 @@ supplyDropStatus 		= 0;			// The supplyStatus manages the accessebility of the f
 										//					publicVariable "supplyDropStatus";
 										//		IF YOU DON'T WANT ANY SUPPLY DROP use supplyDropFeature instead!
 										
-supplyDropMax			= 99;			// Limits the Supply Drops. As the Supply Drop is pretty powerful, you need to be careful how to balance the amount of available Drops for your Mission.
+supplyDropMax			= 2;			// Limits the Supply Drops. As the Supply Drop is pretty powerful, you need to be careful how to balance the amount of available Drops for your Mission.
 										// Even if you want supplies to be scarce, it's best practice to never use only one Drop. because Arma being Arma and the crate can get lost on Buildings or trees.
 
 supplyDropVehicle		= "B_Heli_Transport_03_unarmed_F"; 	// Vehicle Class of Supply Drop Helicopter. Only Helicopters are working. Theoretically you can use a plane, but they are to fast and the Supply Drop is likely to getting lost.
@@ -313,7 +313,7 @@ supplyDropDist 			= 1000;			// Gives the Minimum Distance from the delivery Posi
 										
 supplyDropDamage 		= false;		// Configure if the Supply Drop Helicopter can be damaged.
 
-supplyDropDelay 		= 1;			// Defines the delay until a new Supply Drop is available again. Balancing and "realism".
+supplyDropDelay 		= 5;			// Defines the delay until a new Supply Drop is available again. Balancing and "realism".
 
 supplyDropDelayPenalty 	= 10;			// Defines how much time is added as penalty when the Supply Drop Helicopter was destroyed on its mission. Balancing and "realism".
 
@@ -394,7 +394,7 @@ artillery[] = {
 						{					//Ammo Type Array
 								"12Rnd_230mm_rockets",		// Ammo Type Classname
 								"230mm Rockets",			// Ammy Type Display Name
-								300,							// Available Rounds of Ammo
+								18,							// Available Rounds of Ammo
 								true						// No Fire Zone (true means can not fire in no fire zone)
 						} 
 					},
@@ -405,10 +405,10 @@ artillery[] = {
 					"3x Sholef",
 					{sho_1,sho_2,sho_3},
 					{
-						{"32Rnd_155mm_Mo_shells","155mm Shells",100,true},
-						{"2Rnd_155mm_Mo_Cluster","155mm Cluster",50,true},
-						{"6Rnd_155mm_Mo_smoke","155mm Smoke",100,false},
-						{"2Rnd_155mm_Mo_LG","155mm Laser Guided",100,true}
+						{"32Rnd_155mm_Mo_shells","155mm Shells",5,true},
+						{"2Rnd_155mm_Mo_Cluster","155mm Cluster",3,true},
+						{"6Rnd_155mm_Mo_smoke","155mm Smoke",10,false},
+						{"2Rnd_155mm_Mo_LG","155mm Laser Guided",3,true}
 					},
 					true
 				},
@@ -417,9 +417,9 @@ artillery[] = {
 					"3x Mortars",
 					{mort_1,mort_2,mort_3},
 					{
-						{"8Rnd_82mm_Mo_shells","82mm Shells",800,true},
-						{"8Rnd_82mm_Mo_Flare_white","82mm Flare",800,false},
-						{"8Rnd_82mm_Mo_Smoke_white","82mm Smoke",800,false}
+						{"8Rnd_82mm_Mo_shells","82mm Shells",24,true},
+						{"8Rnd_82mm_Mo_Flare_white","82mm Flare",24,false},
+						{"8Rnd_82mm_Mo_Smoke_white","82mm Smoke",24,false}
 					},
 					true
 				}
@@ -484,8 +484,8 @@ vlsStatus = 0;					// The Status manages the accessebility of the function.
 								//					missionNameSpace setVariable ["vlsStatus",4,true];
 								//		IF YOU DON'T WANT ANY VLS set vlsFeature to false instead!
 
-vlsHERounds = 100;				// Count of Cruise Missiles that can be fired.
-vlsClusterRounds = 100;			// Count of Cluster Missiles that can be fired.
+vlsHERounds = 2;				// Count of Cruise Missiles that can be fired.
+vlsClusterRounds = 2;			// Count of Cluster Missiles that can be fired.
 vlsDelay = 10;					// Delay of rocketlaunch after strike is ordered in seconds.
 vlsCooldown = 10;				// Cooldown time in seconds until another vls Strike is available again.
 vlsRoles[] = {JTAC,Groupleader};	// Roles that can call a vls strike via Equipment on sight.
@@ -525,9 +525,9 @@ casStatus = 0;					// The Status manages the accessebility of the function.
 								//		IF YOU DON'T WANT ANY CAS use casFeature instead!
 								
 casClass = "B_Plane_CAS_01_dynamicLoadout_F";	// Plane that flies the CAS (musst be one of the vanilla CAS vehicle Types
-casMGruns = 100;					// How Many MG runs the CAS can do
-casMisRuns = 100;					// How many missile runs the CAS can do
-casBombRuns = 100;				// How many bomb runs the CAS can do
+casMGruns = 2;					// How Many MG runs the CAS can do
+casMisRuns = 2;					// How many missile runs the CAS can do
+casBombRuns = 2;				// How many bomb runs the CAS can do
 casDelay = 10;					// How much time goes by between call and the spawn of the CAS plane
 casCooldown = 30;				// Cooldown time until CAS is available again
 casPenalty = 30;					// How long it takes until CAS is available again after the plane was shot down. If 0 the CAS won't be available once it was lost!
