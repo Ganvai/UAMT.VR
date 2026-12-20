@@ -29,7 +29,7 @@ class insDialogCratePaper
 			w = safeZoneW * 0.30;
 			h = safeZoneH * 0.025;
 			style = 2;
-			text = "Cancel Insertion";
+			text = "Halo Cargo Crate";
 			colorBackground[] = {1,1,1,0};
 			colorText[] = {0,0,0,1};
 			font = "TahomaB";
@@ -128,7 +128,7 @@ class insDialogCratePaper
 			soundEscape[] = {"\A3\ui_f\data\sound\RscButton\soundEscape",0.09,1.0};
 			soundPush[] = {"\A3\ui_f\data\sound\RscButton\soundPush",0.09,1.0};
 			default = false;
-			text = "Store Backpack & recieve Parachute";
+			text = "Store Backpack & receive Parachute";
 			action = "[] spawn UAMTins_fnc_insDialogDCSaveBackpack";
 		};
 
@@ -151,6 +151,14 @@ class insDialogCratePaper
 			text = "Close";
 			sizeEx = "0.02 / (getResolution select 5)";
 			action = "closeDialog 0;";
+		};
+
+		class BtnHelp: BtnClose
+		{
+			idc = 9910502;
+			x = safeZoneX + safeZoneW * 0.35;
+			text = "Help";
+			action = "call UAMTins_fnc_insDialogDChelp;";
 		};
 	};
 };

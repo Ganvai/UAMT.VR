@@ -151,7 +151,7 @@ class insDialogCrate
 			soundEscape[] = {"\A3\ui_f\data\sound\RscButton\soundEscape",0.09,1.0};
 			soundPush[] = {"\A3\ui_f\data\sound\RscButton\soundPush",0.09,1.0};
 			shadow = 0;
-			action = "closeDialog 0;";
+			action = "call UAMTins_fnc_insDialogDChelp;";
 		};
 		class BtnStore
 		{
@@ -162,7 +162,7 @@ class insDialogCrate
 			w = safeZoneW * 0.1953125;
 			h = safeZoneH * 0.08148149;
 			style = 0+2;
-			text = "Store Backpack & recieve Parachute";
+			text = "Store Backpack & receive Parachute";
 			borderSize = 0;
 			colorBackground[] = {0.2,0.2,0.2,1};
 			colorBackgroundActive[] = {0.302,0.302,0.302,1};
@@ -188,13 +188,13 @@ class insDialogCrate
 		class BtnGetBackpack
 		{
 			type = 1;
-			idc = 9910503;
+			idc = 9910504;
 			x = safeZoneX + safeZoneW * 0.40208334;
 			y = safeZoneY + safeZoneH * 0.50092593;
 			w = safeZoneW * 0.1953125;
 			h = safeZoneH * 0.08148149;
 			style = 0+2;
-			text = "Get Backpack back & store Parachute";
+			text = "Get Backpack back & Store Parachute";
 			borderSize = 0;
 			colorBackground[] = {0.2,0.2,0.2,1};
 			colorBackgroundActive[] = {0.302,0.302,0.302,1};

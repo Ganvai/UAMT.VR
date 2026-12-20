@@ -163,6 +163,7 @@ class insDialogHALOPaper
 			idc = 9910305;
 			x = safeZoneX + safeZoneW * 0.18;
 			text = "Help";
+			action = "call UAMTins_fnc_insDialogHALOHelp;";
 		};
 
 		// Control Name - Control Type

@@ -24,7 +24,7 @@ class insDialog
 		
 		class insDialogDCSaveBackpack{};
 		class insDialogDCgetBackpack{};
-		class insDialogDChelp{};
+		class insDialogDCHelp{};
 		
 		class insDialogEditCancel{};
 	}; 

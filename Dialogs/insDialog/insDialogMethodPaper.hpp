@@ -190,7 +190,7 @@ class insDialogMethodPaper
 			idc = 302;
 			x = safeZoneX + safeZoneW * 0.57;
 			text = "Ground Vehicles";
-			action = execVM "scripts\UAMTScripts\insertion\carsSetUp.sqf";
+			action = "execVM 'scripts\UAMTScripts\insertion\carsSetUp.sqf'";
 			onLoad = "if (getMissionConfigValue 'insEnableGroundV' == 'false') then {(_this # 0) ctrlEnable false;};";
 		};
 
