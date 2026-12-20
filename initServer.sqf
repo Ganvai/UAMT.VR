@@ -226,7 +226,9 @@ if (getMissionConfigValue "insFeature" == "true") then {
 				else {
 					_display = createDialog ["timeDialogTablet"];
 				};
-				insTimeObj say3D "msg_time";
+				if (getMissionConfigValue "insCustomAudio" == "true") then {
+					insTimeObj say3D "msg_time";
+				};
 			}, 
 			{}, 
 			[], 
@@ -242,8 +244,8 @@ if (getMissionConfigValue "insFeature" == "true") then {
 		_vehicle = missionNameSpace getVariable [_x,objNull];
 		_vehicle lock true;
 		_vehicle setVariable ["IEDFree",true,true];
-		[_vehicle,0]remoteExec ["setFuel"];
-		
+		[_vehicle,0] remoteExec ["setFuel",_vehicle];
+
 		{
 			if (!isPlayer _x) then {
 				_x disableAI "AUTOTARGET";
@@ -261,11 +263,11 @@ if (getMissionConfigValue "insFeature" == "true") then {
 		_vehicle = missionNameSpace getVariable [_x,objNull];
 		_vehicle lock true;
 		_vehicle setVariable ["IEDFree",true,true];
-		[_vehicle,0]remoteExec ["setFuel"];
+		[_vehicle,0]remoteExec ["setFuel",_vehicle];
 	}forEach getMissionConfigValue "insCarVeh";
 	
 	// Prepare HALO vehicle
-	_haloVeh = missionNameSpace getVariable ["insHALOVeh",objNull];
+	private _haloVeh = missionNameSpace getVariable [getMissionConfigValue "insHALOVeh",objNull];
 	_haloVeh lock true;
 	_haloVeh setVariable ["IEDFree",true,true];
 	{
@@ -275,7 +277,7 @@ if (getMissionConfigValue "insFeature" == "true") then {
 	}forEach (crew _haloVeh);
 
 	_haloVeh allowDamage false;
-	[_haloVeh,0]remoteExec ["setFuel"];
+	[_haloVeh,0]remoteExec ["setFuel",_haloVeh];
 
 	//------------------------------------------------------------------
 	//------------------------------------------------------------------
