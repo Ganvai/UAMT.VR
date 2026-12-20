@@ -1,7 +1,7 @@
 disableSerialization;
 
 private _display = findDisplay 99100;
-private_currBox = uiNamespace getVariable ["sppBox",objNull];
+private _currBox = uiNamespace getVariable ["sppBox",objNull];
 
 private _cargo = [];
 private _cargoPresetArray = [];
@@ -16,7 +16,7 @@ if (_currBox isNotEqualTo objNull) then {
     private _itemString = "";
 	for "_i" from 0 to (count (_cargo select 0) - 1) do {
 		_cargoPresetArray pushback [((_cargo select 0) select _i), ((_cargo select 1) select _i)];
-		_string = format ['{"%1","%2"},',((_cargo select 0) select _i), ((_cargo select 1) select _i)];
+		_string = format ['{"%1",%2},',((_cargo select 0) select _i), ((_cargo select 1) select _i)];
 		_itemString = _itemString + _string;
 	};
 
@@ -33,7 +33,7 @@ if (_currBox isNotEqualTo objNull) then {
 
     _className = _name regexReplace ["[^A-Za-z0-9_]",""];
     _clipboardString = format ['class %1 {name = "%2"; box = "%3"; items[] = {%4};};',_className,_name,_boxType,_itemString];
-    copyToClipboard str _clipboardString;
+    copyToClipboard _clipboardString;
 
     _userPresetArray pushback _presetArray;
 

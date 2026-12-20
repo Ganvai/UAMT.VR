@@ -5,7 +5,7 @@ private _groupArr = [];
 private _allRoles = [];
 
 {
-	private _role pushBackUnique (_x getVariable ["loadout",""]);
+	private _role = _x getVariable ["loadout",""];;
 	if !(_role isEqualTo "") then {_allRoles pushBackUnique _role};
 	_groupArr pushBackUnique group _x;
 }forEach allPlayers;
