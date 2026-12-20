@@ -1,4 +1,4 @@
-// description.ext -> #include "loadouts\Nato-2035_config_sgn\CfgFactionEquipment.hpp"
+// description.ext -> #include "loadouts\Nato-2035-Rework\CfgFactionEquipment.hpp"
 
 //Path for the Faction. This must be the name of the Folder the Faction is in. In This example "Nato-2035"
 factionPath = "Nato-2035-Rework";
