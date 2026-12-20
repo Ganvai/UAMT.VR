@@ -5,7 +5,7 @@
 	apply Loadout to Unit
 	set Insignia
 	set ACE Unit Traits
-	put primary weapon on save 
+	put primary weapon on safe
 	
  	Parameters:
 		_this select 0: unit 	(OBJECT)
