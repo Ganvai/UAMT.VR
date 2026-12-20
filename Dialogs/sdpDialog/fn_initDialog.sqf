@@ -20,10 +20,10 @@ params ["_display"];
 													};
 
 													if ((_this select 1) isEqualTo 28) then {
-														spawn sdpDialog_fnc_getBox;
+														[] spawn sdpDialog_fnc_getBox;
 													};
 
 													if ((_this select 1) isEqualTo 156) then {
-														spawn sdpDialog_fnc_getBox;
+														[] spawn sdpDialog_fnc_getBox;
 													};
 												}];

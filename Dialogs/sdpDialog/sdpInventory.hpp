@@ -130,7 +130,7 @@ class sdpInventoryDialog
 			h = safeZoneH * 0.035;
 			sizeEx = "0.03 / (getResolution select 5)";
 			text = "Choose Drop Site";
-			action = "spawn sdpDialog_fnc_getBox";
+			action = "[] spawn sdpDialog_fnc_getBox";
 		};
 		
 		
