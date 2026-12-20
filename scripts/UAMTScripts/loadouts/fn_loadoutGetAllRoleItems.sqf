@@ -1,3 +1,17 @@
+/*
+	Description:
+	Returns all item class names a role can use (for the arsenal, Supply Drop and Supply Point).
+	- reads all entries of the role in CfgLoadouts (including inherited ones)
+	- replaces placeholders from CfgFactionEquipment with their contents
+	- drops class names that don't exist in the game
+	- replaces terminal and radio items depending on loaded mods
+
+	Parameters:
+		_this select 0: role (STRING) -> Loadout class (CfgLoadouts)
+
+	Return values:
+		ARRAY of class names
+*/
 params ["_role"];
 
 private _tempItemArr = [];
@@ -13,7 +27,7 @@ private _configRoleArr = configProperties [missionConfigFile >> "CfgLoadouts" >>
 
 // Variables for CfgFactionEquipment Cleanup
 private _cfgNames = [];
-private _configArr = configProperties [missionConfigFile >> "CfgfactionEquipment"];
+private _configArr = configProperties [missionConfigFile >> "CfgFactionEquipment"];
 {
 	_cfgNames pushback (configName _x);
 }forEach _configArr;
@@ -29,7 +43,7 @@ _tempItemArr = _tempItemArr arrayIntersect _tempItemArr;
 
 // Replace Placeholders from CfgFactionEquipment
 {
-	_loopItem = _x;
+	private _loopItem = _x;
     if (_loopItem in _cfgNames) then {
         private _cfgFaction = ([missionConfigFile >> "CfgFactionEquipment", _loopItem, ""] call BIS_fnc_returnConfigEntry);
         if (_cfgFaction isEqualType []) then {
@@ -38,17 +52,14 @@ _tempItemArr = _tempItemArr arrayIntersect _tempItemArr;
             _cfgFactionItemArray append _cfgFaction;
         }
         else {
-            if (_loopItem != "") then {
-                _cfgFactionItemArray pushBack _cfgFaction;
-            };
+            _cfgFactionItemArray pushBack _cfgFaction;
         };
     }
     else {
-        _isValidClass =
+        private _isValidClass =
             isClass (configFile >> "CfgVehicles" >> _loopItem) ||
             isClass (configFile >> "CfgWeapons" >> _loopItem) ||
             isClass (configFile >> "CfgMagazines" >> _loopItem) ||
-            isClass (configFile >> "CfgAmmo" >> _loopItem) ||
             isClass (configFile >> "CfgGlasses" >> _loopItem);
 
         if (_isValidClass) then {
@@ -57,6 +68,6 @@ _tempItemArr = _tempItemArr arrayIntersect _tempItemArr;
     };
 }forEach _tempItemArr;
 
-_cleanedArray = [_cfgFactionItemArray, _role] call UAMTlo_fnc_loadoutGetModSpecifics;
+private _cleanedArray = [_cfgFactionItemArray, _role] call UAMTlo_fnc_loadoutGetModSpecifics;
 
 _cleanedArray;
