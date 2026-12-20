@@ -72,9 +72,12 @@ _vlsObj doWatch _target;
 _vlsObj enableAI "FIREWEAPON";
 _vlsObj fireAtTarget [_target];
 
+// Security for having Missile Object fired and recognised
+sleep 5;
+
 _timeOut = time;
 
-waitUntil {missionNameSpace getVariable ["vlsMissile",objNull] != objNull || time - _timeout > 120};
+waitUntil {!isNull (missionNameSpace getVariable ["vlsMissile",objNull]) || time - _timeOut > 120};
 
 if (isNull (missionNameSpace getVariable ["vlsMissile",objNull])) exitWith {
 	["All units be advised: Critical Launch Platform failure. VLS Strike was aborted." ,"msg_vlsAbortedLaunch",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
