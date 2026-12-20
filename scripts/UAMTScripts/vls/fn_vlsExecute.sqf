@@ -32,9 +32,14 @@ if (_createMarker) then {
 	_vlsMrk setMarkerText _vlsMrkText;
 };
 
-private _vlsObj setVehicleAmmo 1;
+_vlsObj setVehicleAmmo 1;
 
 private _ammo  = "magazine_Missiles_Cruise_01_x18";
+
+private _ammo = "magazine_Missiles_Cruise_01_x18";
+if (_ammoID == 1) then {_ammo = "magazine_Missiles_Cruise_01_Cluster_x18"};
+
+
 if (_ammoID == 1) then {
 	_ammo = "magazine_Missiles_Cruise_01_Cluster_x18";
 	
@@ -53,10 +58,10 @@ if ( _ammo != _vlsObj currentMagazineTurret [0] ) then {
 sleep 1;
 
 _timeOut = time;
-waitUntil {sleep 1; weaponState [_vlsObj,[0]] #6 == 0 && weaponState [_vlsObj,[0]] #5 == 0 || time - _timeOut > 180 };
+waitUntil {sleep 1; weaponState [_vlsObj,[0]] #6 == 0 && weaponState [_vlsObj,[0]] #5 == 0 || time - _timeOut > 240 };
 
 if (time - _timeOut > 180) exitWith {
-	["All units be advised: Reloading failed to mechincal issues. VLS Striks was aborted" ,"msg_vlsAborted",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+	["All units be advised: Reloading failed to mechanical issues. VLS Strike was aborted" ,"msg_vlsAborted",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	_vlsCount = (missionNameSpace getVariable ["vlsCount",0]) - 1;
 	missionNameSpace setVariable ["vlsCount",_vlsCount,true];
 
@@ -65,6 +70,11 @@ if (time - _timeOut > 180) exitWith {
 	missionNameSpace setVariable ["vlsStatus",0,true];
 };
 
+if (_ammoID == 1) then {
+	missionNameSpace setVariable ["vlsClusterRounds",(missionNameSpace getVariable "vlsClusterRounds") - 1,true];
+} else {
+	missionNameSpace setVariable ["vlsHERounds",(missionNameSpace getVariable "vlsHERounds") - 1,true];
+};
 
 ["All units be advised: Missile away!" ,"msg_vlsAway",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
@@ -118,7 +128,6 @@ if ( (missionNameSpace getVariable "vlsHERounds") > 0 || (missionNameSpace getVa
 }
 else {
 	["Be advised: VLS is bingo ammo. No more missile strikes available." ,"msg_vlsEnd",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
-	missionNameSpace setVariable ["vlsStatus",4,true];
 };
 
 _vlsObj setVehicleReceiveRemoteTargets false;
