@@ -175,7 +175,7 @@ if (not canMove _supplyDropVehicle) exitWith {
 			// Do this when no supply Drop available anymore
 
 			// Make Dialog accessible
-			missionNameSpace setVariable ["supplyDropStatus",0,true];
+			missionNameSpace setVariable ["supplyDropStatus",4,true];
 			["This was the last Supply Drop available. We can't send anymore." ,"msg_supplyDropLast",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 		};
 	};
@@ -299,7 +299,7 @@ if (not canMove _supplyDropVehicle) exitWith {
 		}
 		else {
 			// If no more Supply Drops are available
-			missionNameSpace setVariable ["supplyDropStatus",0,true];
+			missionNameSpace setVariable ["supplyDropStatus",4,true];
 
 			["This was the last Supply Drop available. We can't send anymore." ,"msg_supplyDropLast",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 		};
@@ -351,7 +351,7 @@ if (_UAMT) then {
 	}
 	else {
 		// If this was the last supply drop
-		missionNameSpace setVariable ["supplyDropStatus",0,true];
+		missionNameSpace setVariable ["supplyDropStatus",4,true];
 
 		["This was the last Supply Drop available. We can't send anymore." ,"msg_supplyDropLast",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
