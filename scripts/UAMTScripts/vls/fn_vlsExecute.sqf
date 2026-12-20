@@ -9,10 +9,9 @@ isNil {
     if ((missionNameSpace getVariable ["vlsStatus",0]) < 2 && _rounds > 0) then {
         missionNameSpace setVariable ["vlsStatus",2,true];
         _ok = true;
-        ["Another VLS Strike is currently in progress. Wait until it is done and coordinate with your teammates for another strike.", "Error"] remoteExec ["BIS_fnc_guiMessage",_player];
     };
 };
-if (!_ok) exitWith {};
+if (!_ok) exitWith {["VLS Strike is not possible. Reason: Another Strike is currently in progress or no more rounds available.", "Error"] remoteExec ["BIS_fnc_guiMessage",_player];};
 
 private _vlsObj = missionNameSpace getVariable [(getMissionConfigValue "vlsName"),objNull];
 missionNameSpace setVariable ["vlsMissile",objNull,true];

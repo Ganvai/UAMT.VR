@@ -50,4 +50,4 @@ if ((getmissionConfigValue "supportMessageAudio") isEqualTo "custom") then {
 
 _supplyDropVehicle = getmissionConfigValue "supplyDropVehicle";
 
-[[_sdpTargetPos,_dir, _supplyDropVehicle,getmissionConfigValue "supplyDropPilot",getmissionConfigValue "supplyDropDist",_sdpInventory,side player,true,_supplyDropDamage,_uamtAudio,_uamtCustomAudio,getmissionConfigValue "supportControlName",true,_player],UAMT_fnc_supplyDrop] remoteExec ["spawn",2];
+[[_sdpTargetPos,_dir, _supplyDropVehicle,getmissionConfigValue "supplyDropPilot",getmissionConfigValue "supplyDropDist",_sdpInventory,side player,true,_supplyDropDamage,_uamtAudio,_uamtCustomAudio,getmissionConfigValue "supportControlName",true,player],UAMT_fnc_supplyDrop] remoteExec ["spawn",2];

@@ -52,11 +52,10 @@ if (_UAMT) then {
 		if ((missionNameSpace getVariable ["supplyDropStatus",0]) < 2 && {(missionNameSpace getVariable ["supplyDropCount",0]) < (getMissionConfigValue "supplyDropMax")}) then {
 			missionNameSpace setVariable ["supplyDropStatus",2,true];
 			_ok = true;
-			["Another Supply Drop is currently in progress. Wait until it is done and coordinate with your teammates for another drop.", "Error"] remoteExec ["BIS_fnc_guiMessage",_player];
 		};
 	};
 };
-if (!_ok) exitWith {};
+if (!_ok) exitWith {["Another Supply Drop is currently not possible. Reasons: Another call in progress or no more Supply Drops available.", "Error"] remoteExec ["BIS_fnc_guiMessage",_player];};
 
 _supplyDropCount = missionNameSpace getVariable ["supplyDropCount",0];
 missionNameSpace setVariable ["supplyDropCount",(_supplyDropCount + 1),true];
