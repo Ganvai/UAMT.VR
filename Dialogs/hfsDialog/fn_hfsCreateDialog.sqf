@@ -69,6 +69,7 @@ private _ctrlList = _display displayCtrl 9900401;
 }forEach (missionNameSpace getVariable ["hfsArray",[]]);
 
 _ctrlList lbSetCurSel 0;
+
 [_display displayCtrl 9900403,_hfsMrkLocal,_hfsDirMrkLocal] onMapSingleClick {
 	params ["_ctrl","_hfsMrkLocal","_hfsDirMrkLocal"];
 
@@ -77,4 +78,10 @@ _ctrlList lbSetCurSel 0;
 	if (_blocked) exitWith {["Target is in No Fire Zone!", "Error"] call BIS_fnc_guiMessage;};
 
 	_hfsMrkLocal setMarkerPosLocal _pos;
+	_hfsMrkLocal setMarkerAlphaLocal 1;
+	_hfsDirMrkLocal setMarkerAlphaLocal 1;
+
+	_dir = sliderPosition _ctrl;
+	_hfsDirMrkLocal setMarkerPosLocal (_pos getPos [500,_dir]);
+	_hfsDirMrkLocal setMarkerDirLocal (_dir + 180);
 };

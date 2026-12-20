@@ -25,8 +25,6 @@ if (!_result) exitWith {};
 onMapSingleClick "";
 closeDialog 0;
 
-_dir = _hfsTargetPos getDir (getMarkerPos (player getVariable ["hfsDirMrkLocal",""]));
-
 deleteMarkerLocal (player getVariable ["hfsMrkLocal",""]);
 deleteMarkerLocal (player getVariable ["hfsDirMrkLocal",""]);
 

@@ -78,7 +78,7 @@ private _lost = [];
 		
 		_penalty = true;
 		
-		_lost pushback _forEachIndex;
+		_lost pushback _x;
 	};
 } forEach _heloVehArr;
 
@@ -114,7 +114,7 @@ _lost = [];
 		
 		_penalty = true;
 		
-		_lost pushback _forEachIndex;
+		_lost pushback _x;
 	};
 } forEach _heloVehArr;
 
@@ -179,7 +179,7 @@ _lost = [];
 		
 		_penalty = true;
 		
-		_lost pushback _forEachIndex;
+		_lost pushback _x;
 	};
 } forEach _heloVehArr;
 
