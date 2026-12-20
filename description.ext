@@ -608,6 +608,7 @@ class CfgFunctions
 			
 			class noVisSafePos{};
 			
+			class protectUnit{};
 			class randomHold{};
 			
 			class supplyDrop{};

@@ -23,32 +23,22 @@ if (vehicle _target == _target) then {
 	private _teleportLocation = [];
 	private _maxDistance = 2;
 
-	while { count _teleportLocation < 1 && {_maxDistance =< 50} } do {
+	while { count _teleportLocation < 1 && {_maxDistance <= 50} } do {
 		_teleportLocation = _centre findEmptyPosition [1, _maxDistance];
 		_maxDistance = _maxDistance + 2;
 	};
 
 	// Force the teleport
-	if (_maxDistance > 50) exitWith {
+	if (_maxDistance > 50) then {
 		_teleportLocation = _centre;
 	};
 
 	if (vehicle player != player) then {moveOut player};
 
-	private _dmgAllowed = local player && isDamageAllowed player;
-	private _dmgAllowedTarget = local _target && isDamageAllowed _target
+	[_target,3] remoteExec ["UAMTtpd_fnc_protectUnit",_target];
+	[player,3] spawn UAMTtpd_fnc_protectUnit;
 
-	player allowDamage false;
-	_target allowDamage false;
 	player setPos _teleportLocation;
-
-	if (_dmgAllowed) then {
-		[] spawn {sleep 2; player allowDamage true;}
-	};
-
-	if (_dmgAllowedTarget) then {
-		[_target] spawn {params ["_target"]; sleep 2;  _target allowDamage true;}
-	};
 }
 else {
 	// Target is in a vehicle: take a cargo seat
