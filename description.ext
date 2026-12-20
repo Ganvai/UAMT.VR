@@ -361,6 +361,12 @@ class CfgSounds
 		sound[] = {"sounds\UAMTSounds\vls\msg_vlsPrepareNew.ogg", 1, 1};
 		titles[] = {0, ""};
 	};
+
+	class msg_vlsAbortedLaunch {
+		name = "msg_vlsAbortedLaunch";
+		sound[] = {"sounds\UAMTSounds\vls\msg_vlsAbortedLaunch.ogg", 1, 1};
+		titles[] = {0, ""};
+	};
 	//--------------------------------------------------------------------------
 	// Insertion Feature
 	//--------------------------------------------------------------------------

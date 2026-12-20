@@ -58,12 +58,6 @@ if (time - _timeOut > 240) exitWith {
 	missionNameSpace setVariable ["vlsStatus",0,true];
 };
 
-if (_ammoID == 1) then {
-	missionNameSpace setVariable ["vlsClusterRounds",(missionNameSpace getVariable "vlsClusterRounds") - 1,true];
-} else {
-	missionNameSpace setVariable ["vlsHERounds",(missionNameSpace getVariable "vlsHERounds") - 1,true];
-};
-
 ["All units be advised: Missile away!" ,"msg_vlsAway",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 sleep (getMissionConfigValue "vlsDelay");
@@ -81,6 +75,26 @@ _vlsObj fireAtTarget [_target];
 _timeOut = time;
 
 waitUntil {missionNameSpace getVariable ["vlsMissile",objNull] != objNull || time - _timeout > 120};
+
+if (isNull (missionNameSpace getVariable ["vlsMissile",objNull])) exitWith {
+	["All units be advised: Critical Launch Platform failure. VLS Strike was aborted." ,"msg_vlsAbortedLaunch",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+	_vlsObj disableAI "FIREWEAPON";
+	_vlsObj setVehicleReceiveRemoteTargets false;
+	deleteVehicle _target;
+	deleteMarker _vlsMrk;
+	if (_ammoID == 1) then {
+		missionNameSpace setVariable ["vlsClusterRounds",(missionNameSpace getVariable "vlsClusterRounds") + 1,true];
+	} else {
+		missionNameSpace setVariable ["vlsHERounds",(missionNameSpace getVariable "vlsHERounds") + 1,true];
+	};
+	missionNameSpace setVariable ["vlsStatus",0,true];
+};
+
+if (_ammoID == 1) then {
+	missionNameSpace setVariable ["vlsClusterRounds",(missionNameSpace getVariable "vlsClusterRounds") - 1,true];
+} else {
+	missionNameSpace setVariable ["vlsHERounds",(missionNameSpace getVariable "vlsHERounds") - 1,true];
+};
 
 _vlsObj disableAI "FIREWEAPON";
 
