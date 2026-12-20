@@ -45,7 +45,7 @@ if ( _ammo != _vlsObj currentMagazineTurret [0] ) then {
 
 sleep 1;
 
-_timeOut = time;
+private _timeOut = time;
 waitUntil {sleep 1; (weaponState [_vlsObj,[0]] #6 == 0 && weaponState [_vlsObj,[0]] #5 == 0) || (time - _timeOut > 240) };
 
 if (time - _timeOut > 240) exitWith {
@@ -78,7 +78,9 @@ _vlsObj doWatch _target;
 _vlsObj enableAI "FIREWEAPON";
 _vlsObj fireAtTarget [_target];
 
-waitUntil {missionNameSpace getVariable ["vlsMissile",objNull] != objNull };
+_timeOut = time;
+
+waitUntil {missionNameSpace getVariable ["vlsMissile",objNull] != objNull || time - _timeout > 120};
 
 _vlsObj disableAI "FIREWEAPON";
 
@@ -88,9 +90,6 @@ _error = false;
 
 if ((getPos (missionNameSpace getVariable ["vlsMissile",objNull])) select 2 > 2000) then {
 	_error = true;
-}
-else {
-	// ["Missile distance to target: 1000 meters","msg_vls1000",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 };
 
 waitUntil {sleep 0.5; !alive (missionNameSpace getVariable ["vlsMissile",objNull]) || (missionNameSpace getVariable ["vlsMissile",objNull]) distance2D _target > 2000 || _error};
