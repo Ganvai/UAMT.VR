@@ -13,26 +13,28 @@ isNil {
 };
 if (!_ok) exitWith {};
 
-_vlsObj = missionNameSpace getVariable [(getMissionConfigValue "vlsName"),objNull];
+private _vlsObj = missionNameSpace getVariable [(getMissionConfigValue "vlsName"),objNull];
+missionNameSpace setVariable ["vlsMissile",objNull,true];
 
-_vlsCount = (missionNameSpace getVariable ["vlsCount",0]) + 1;
+["Coordinates recieved. Preparing missile launch." ,"msg_vlsPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+
+private _vlsCount = (missionNameSpace getVariable ["vlsCount",0]) + 1;
 missionNameSpace setVariable ["vlsCount",_vlsCount,true];
 
+private _vlsMrk = "";
 if (_createMarker) then {
 	_vlsMrk = format ["_USER_DEFINED vlsMrk %1",_vlsCount];
-	_vlsMrkText = format ["VLS Target %1",_vlsCount];
-	
+	private _vlsMrkText = format ["VLS Target %1",_vlsCount];
+
 	createMarker [_vlsMrk,_targetPos];
 	_vlsMrk setMarkerAlpha 1;
 	_vlsMrk setMarkerType "hd_destroy_noShadow";
 	_vlsMrk setMarkerText _vlsMrkText;
 };
 
-["Coordinates recieved. Preparing missile launch." ,"msg_vlsPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+private _vlsObj setVehicleAmmo 1;
 
-_vlsObj setVehicleAmmo 1;
-
-_ammo  = "magazine_Missiles_Cruise_01_x18";
+private _ammo  = "magazine_Missiles_Cruise_01_x18";
 if (_ammoID == 1) then {
 	_ammo = "magazine_Missiles_Cruise_01_Cluster_x18";
 	
@@ -50,7 +52,19 @@ if ( _ammo != _vlsObj currentMagazineTurret [0] ) then {
 
 sleep 1;
 
-waitUntil {sleep 1; weaponState [_vlsObj,[0]] #6 == 0 && weaponState [_vlsObj,[0]] #5 == 0 };
+_timeOut = time;
+waitUntil {sleep 1; weaponState [_vlsObj,[0]] #6 == 0 && weaponState [_vlsObj,[0]] #5 == 0 || time - _timeOut > 180 };
+
+if (time - _timeOut > 180) exitWith {
+	["All units be advised: Reloading failed to mechincal issues. VLS Striks was aborted" ,"msg_vlsAborted",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+	_vlsCount = (missionNameSpace getVariable ["vlsCount",0]) - 1;
+	missionNameSpace setVariable ["vlsCount",_vlsCount,true];
+
+	deleteMarker _vlsMrk;
+
+	missionNameSpace setVariable ["vlsStatus",0,true];
+};
+
 
 ["All units be advised: Missile away!" ,"msg_vlsAway",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
@@ -104,12 +118,14 @@ if ( (missionNameSpace getVariable "vlsHERounds") > 0 || (missionNameSpace getVa
 }
 else {
 	["Be advised: VLS is bingo ammo. No more missile strikes available." ,"msg_vlsEnd",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+	missionNameSpace setVariable ["vlsStatus",4,true];
 };
 
 _vlsObj setVehicleReceiveRemoteTargets false;
 
 deleteVehicle _target;
 missionNameSpace setVariable ["vlsMissile",objNull,true];
+deleteMarker _vlsMrk;
 
 private _left = (missionNameSpace getVariable ["vlsHERounds",0]) + (missionNameSpace getVariable ["vlsClusterRounds",0]);
 missionNameSpace setVariable ["vlsStatus",[4,0] select (_left > 0),true];
