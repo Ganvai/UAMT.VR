@@ -17,14 +17,6 @@ params ["_unitLoadOut","_value","_default"];
 
 private _ret = []; // return array
 
-// Collect all Classnames from CfgFactionEquipment
-private _cfgNames = [];
-private _configArr = configProperties [missionConfigFile >> "CfgfactionEquipment"];
-
-{
-	_cfgNames pushback (configName _x);
-}forEach _configArr;
-
 // Get all Items from the CFGLoadout entry
 private _cfgEntry = ([missionConfigFile >> "CfgLoadouts" >> _unitLoadOut, _value, _default] call BIS_fnc_returnConfigEntry);
 
