@@ -1,11 +1,12 @@
 disableSerialization;
 
 // Create the Supply Drop dialog
-_groupArr = [];
-_allRoles = [];
+private _groupArr = [];
+private _allRoles = [];
 
 {
-	_allRoles pushBackUnique (_x getVariable "loadout");
+	private _role pushBackUnique (_x getVariable ["loadout",""]);
+	if !(_role isEqualTo "") then {_allRoles pushBackUnique _role};
 	_groupArr pushBackUnique group _x;
 }forEach allPlayers;
 

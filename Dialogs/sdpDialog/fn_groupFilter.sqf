@@ -15,7 +15,7 @@ _unitRolesArr = [];
 
 if (lbCurSel _ctrlGroupFil != 0) then {
 	{
-		_unitRolesArr pushBackUnique (_x getVariable "loadout");
+		_unitRolesArr pushBackUnique (_x getVariable ["loadout",""]);
 	}forEach units (_groupArr select (_ctrlGroupFil lbValue (lbCurSel _ctrlGroupFil)));
 	
 	{

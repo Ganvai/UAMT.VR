@@ -13,20 +13,16 @@ private _presetItems = [];
 
 if (_presetClass isEqualTo "NoPreset") then {
 
+    // Empty the current box. fn_createBox replaces it with a new, empty one of the selected type.
     if (_currBox isNotEqualTo objNull) then {
-        deleteVehicle _currBox;
+        clearWeaponCargoGlobal _currBox;
+        clearMagazineCargoGlobal _currBox;
+        clearItemCargoGlobal _currBox;
+        clearBackpackCargoGlobal _currBox;
     };
 
     _ctrlBox lbSetCurSel 0;
-
-    _currBox = (_ctrlBox lbData (lbCurSel _ctrlBox)) createVehicle [0,0,-100];
-
-    clearWeaponCargoGlobal _currBox;
-    clearMagazineCargoGlobal _currBox;
-    clearItemCargoGlobal _currBox;
-    clearBackpackCargoGlobal _currBox;
-
-    uiNamespace setVariable ["sppBox",_currBox];
+    call sppDialog_fnc_createBox;
 }
 else {
 
@@ -60,7 +56,6 @@ else {
 
     // Add items to Box
     {
-        diag_log text "Load Preset Adding Item to box";
         _currBox addItemCargoGlobal [_x select 0, _x select 1];
         _currBox addBackpackCargoGlobal [_x select 0, _x select 1];
     }forEach _presetItems;
@@ -79,7 +74,6 @@ else {
     if (_foundIndex == -1) then {
         _index = _ctrlBox lbAdd (getText (configFile >> "CfgVehicles" >> _presetBox >> "displayName"));
         _ctrlBox lbSetData [_index,_presetBox];
-        _ctrlBox lbSetPictureColor [_index, [1,1,1,1]];
         _ctrlBox lbSetPictureColor [_index, [1,1,1,1]];
         _ctrlBox lbSetPicture [_index, (getText (configFile >> "CfgVehicles" >> _presetBox >> "editorPreview"))];
         _ctrlBox lbSetCurSel _index;

@@ -20,10 +20,10 @@ switch (true) do {
 	case (loadAbs _currBox < ACE_maxWeightCarry) : {
 							_ctrlWeight ctrlSetTextColor [0.5843,0.8902,0.349,1];
 						};
-	case (loadAbs _currBox > ACE_maxWeightCarry && loadAbs _currBox < ACE_maxWeightDrag ) : {
+	case (loadAbs _currBox >= ACE_maxWeightCarry && loadAbs _currBox < ACE_maxWeightDrag ) : {
 							_ctrlWeight ctrlSetTextColor [1,1,0,1];
 						};
-	case (loadAbs _currBox > ACE_maxWeightDrag) : {
+	case (loadAbs _currBox >= ACE_maxWeightDrag) : {
 							_ctrlWeight ctrlSetTextColor [1,0,0,1];
 						};
 };

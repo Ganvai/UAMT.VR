@@ -1,4 +1,4 @@
-params ["_newSelected",""];
+params [["_newSelected",""]];
 _newIndex = 0;
 _display = findDisplay 99100;
 _ctrlPresets = _display displayCtrl 120;
@@ -10,7 +10,6 @@ _availablePresets = ([missionConfigFile >> "CfgSupplyPoint", "availablePresets",
 _index = _ctrlPresets lbAdd ("No Preset");
 _ctrlPresets lbSetData [_index,"NoPreset"];
 _ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
-_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
 _ctrlPresets lbSetPicture [_index, ""];
 
 {
@@ -20,7 +19,6 @@ _ctrlPresets lbSetPicture [_index, ""];
 
 	_index = _ctrlPresets lbAdd (_presetName);
 	_ctrlPresets lbSetData [_index,_x];
-	_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
 	_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
 	_ctrlPresets lbSetPicture [_index, (getText (configFile >> "CfgVehicles" >> _presetBox >> "editorPreview"))];
 
@@ -32,7 +30,6 @@ _userPresets = missionNameSpace getVariable ["UAMTSppUserPresets",[]];
 	_index = _ctrlPresets lbAdd (_x select 1);
 	_ctrlPresets lbSetData [_index,"userpreset"];
 	_ctrlPresets lbSetValue [_index,_forEachIndex];
-	_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
 	_ctrlPresets lbSetPictureColor [_index, [1,1,1,1]];
 	_ctrlPresets lbSetPicture [_index, (getText (configFile >> "CfgVehicles" >> (_x select 2) >> "editorPreview"))];
 }forEach _userPresets;

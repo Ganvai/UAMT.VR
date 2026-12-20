@@ -5,12 +5,17 @@ uiNameSpace setVariable ["SupplyPoint",_SupplyPoint];
 uiNameSpace setVariable ["sppDis",_sppDis];
 uiNameSpace setVariable ["sppDir",_sppDir];
 
+_boxArray = ([missionConfigFile >> "CfgSupplyPoint", "sppBoxes", []] call BIS_fnc_returnConfigEntry);
+
+if (_boxArray isEqualTo []) exitWith {
+	["The Supply Point has no boxes configured (CfgSupplyPoint >> sppBoxes).", "Error"] call BIS_fnc_guiMessage;
+};
+
 // Get all items with fitting roles and config elements
 _itemHM = call sppDialog_fnc_getAllItems;
 
 // Create the Supply Point dialog
 _groupArr = [];
-_allRoles = [missionConfigFile >> "CfgRoles" >> "roles"] call BIS_fnc_returnConfigEntry;
 {
 	_groupArr pushBackUnique group _x;
 }forEach  allPlayers;
@@ -42,12 +47,9 @@ _ctrlGroupFil lbSetCurSel 0;
 
 _ctrlBox = _display displayCtrl 105;
 
-_boxArray = ([missionConfigFile >> "CfgSupplyPoint", "sppBoxes", []] call BIS_fnc_returnConfigEntry);
-
 {
 	_index = _ctrlBox lbAdd (getText (configFile >> "CfgVehicles" >> _x >> "displayName"));
 	_ctrlBox lbSetData [_index,_x];
-	_ctrlBox lbSetPictureColor [_index, [1,1,1,1]];
 	_ctrlBox lbSetPictureColor [_index, [1,1,1,1]];
 	_ctrlBox lbSetPicture [_index, (getText (configFile >> "CfgVehicles" >> _x >> "editorPreview"))];
 }forEach _boxArray;
