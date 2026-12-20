@@ -163,7 +163,6 @@ class loadoutDialogTablet
 				border = "\A3\ui_f\data\gui\cfg\scrollbar\border_ca.paa";
 
 			};
-			onLoad = execVM "Dialogs\loadoutDialog\ListBox.sqf";
 		};
 
 		class BtnClose: BtnArsenal

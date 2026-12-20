@@ -77,7 +77,7 @@ if (getMissionConfigValue "loadoutObject" isNotEqualTo "") then {
 			{},
 			{},
 			{
-				_loadoutDialog = createDialog "loadoutDialog";
+				call UAMTlod_fnc_loadoutDialogCreateDialog;
 			},
 			{},
 			[],

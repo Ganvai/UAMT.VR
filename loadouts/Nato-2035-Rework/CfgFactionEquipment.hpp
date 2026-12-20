@@ -725,7 +725,6 @@ class CfgLoadouts {
 	//------------------------------------------------------------------------
     class Engineer: Rifleman {
 		itemsBackPack[] = {
-			"invStd_b",
 			"san_t1_b",
 			{"ACE_Fortify",1},
 			{"ToolKit",1}
@@ -882,8 +881,6 @@ class CfgLoadouts {
 			{"ACE_RangeCard",1}
 		};		
 		itemsVest[] 	= {
-			"throwablesStd",
-			"throwablesExt",
 			{"30Rnd_65x39_caseless_mag",4},
 			{"30Rnd_65x39_caseless_mag_Tracer",2},
 			{"9Rnd_45ACP_Mag",2}
@@ -1021,7 +1018,6 @@ class CfgLoadouts {
 		primary[] 	= {"arifle_MXC_F","","","",{"30Rnd_65x39_caseless_mag",30},{},""}; 
 		handgun[] 	= {"hgun_P07_F","","","",{"9Rnd_45ACP_Mag",16},{},""};
 		itemsUniform[] 	= {
-			"invStd_u",
 			"san_t0_u"
 		}; 			
 		itemsVest[] = {
