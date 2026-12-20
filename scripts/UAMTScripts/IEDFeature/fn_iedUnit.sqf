@@ -9,7 +9,7 @@
 // Attributes:
 // _unit : Unit Object the IED will be attached to <OBJECT>
 //
-// [this] call UAMT_fnc_iedUnit;
+// [this] call UAMTied_fnc_iedUnit;
 //
 //---------------------------------------------------------------------------------------
 //---------------------------------------------------------------------------------------
@@ -56,7 +56,7 @@ _unit addEventHandler ["Fired", {
 	_targets = _unit targets [true, 30];
 	if (count _targets > 0) then {
 		_target = _targets select 0;
-		[_unit,_target]spawn UAMT_fnc_iedRush;
+		[_unit,_target]spawn UAMTied_fnc_iedRush;
 		_unit removeEventHandler [_thisEvent,_thisEventHandler];
 	};
 }];

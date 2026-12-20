@@ -579,10 +579,10 @@ if (getMissionConfigValue "rVifFeature" == "true") then {
 			
 			// Random Value vs configured chance
 			if (_rnd < _rVifChance) then {
-				[_x,_rVifBombType] call  UAMT_fnc_vehicleIED;
+				[_x,_rVifBombType] call  UAMTied_fnc_vehicleIED;
 			}
 			else {
-				[_x,3] call  UAMT_fnc_vehicleIED;
+				[_x,3] call  UAMTied_fnc_vehicleIED;
 			};
 		}
 	}forEach entities "CAR";
@@ -610,7 +610,7 @@ if (getMissionConfigValue "rifFeature" == "true") then {
 			_rnd = random 1;
 			
 			if (_rnd < _iedChance) then {
-				[_x] call UAMT_fnc_iedUnit;
+				[_x] call UAMTied_fnc_iedUnit;
 			};
 		}		
 	}forEach entities "CAManBase";

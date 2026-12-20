@@ -693,7 +693,7 @@ class CfgFunctions
 			class vehicleIED{};
 			class vehicleIEDBlowUp{};
 			class iedDetonate{};
-		}
+		};
 	};
 	class UAMTlo
 	{
