@@ -17,14 +17,6 @@ params ["_role"];
 private _tempItemArr = [];
 private _cfgFactionItemArray = [];
 
-// Variables for Role Config collection
-private _configRoleItems = [];
-private _configRoleArr = configProperties [missionConfigFile >> "CfgLoadouts" >> _role];
-{
-	_configRoleItems pushback (configName _x);
-}forEach _configRoleArr;
-
-
 // Variables for CfgFactionEquipment Cleanup
 private _cfgNames = [];
 private _configArr = configProperties [missionConfigFile >> "CfgFactionEquipment"];
@@ -44,7 +36,7 @@ _tempItemArr = _tempItemArr arrayIntersect _tempItemArr;
 // Replace Placeholders from CfgFactionEquipment
 {
 	private _loopItem = _x;
-    if (_loopItem in _cfgNames) then {
+	if (isArray (missionConfigFile >> "CfgFactionEquipment" >> _loopItem) || {isText (missionConfigFile >> "CfgFactionEquipment" >> _loopItem)}) then {
         private _cfgFaction = ([missionConfigFile >> "CfgFactionEquipment", _loopItem, ""] call BIS_fnc_returnConfigEntry);
         if (_cfgFaction isEqualType []) then {
             _cfgFaction = flatten _cfgFaction;
