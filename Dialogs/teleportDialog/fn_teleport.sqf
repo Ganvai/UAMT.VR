@@ -1,38 +1,50 @@
-_index = lbCurSel 100;
+// The Teleport dialog is open (same idd for Tablet and Paper)
+private _display = findDisplay 98003;
+private _ctrl = _display displayCtrl 100;
 
-// Get the group Variable from String from listbox
-_group = displayCtrl 100 getVariable "groups" select _index;
+private _index = lbCurSel _ctrl;
+if (_index < 0) exitWith {hint "Select a group first."};
 
-//Get a unit from the group to teleport to
-_target = units _group select 0;
+// Get the group from the list
+private _group = (_ctrl getVariable ["groups",[]]) param [_index,grpNull];
 
-//Check if you are the target
-if (_target == player) then {
-	if (count (units _group) < 2) then {
-		hint "You are the only member of this group. Select another Group";
-	}
-	else {
-		_target = units _group select 1;
-	};
+// Living members of the group, without yourself
+private _candidates = (units _group) select {alive _x && {_x != player}};
+
+if (_candidates isEqualTo []) exitWith {
+	hint "No other member of this group is available. Select another Group.";
 };
 
+private _target = _candidates select 0;
 
 if (vehicle _target == _target) then {
-	_centre = getPos _target;
-	_teleportLocation = [];
-	_max_distance = 2;
-	while { count _teleportLocation < 1 } do
-	{
-		_teleportLocation = _centre findEmptyPosition [1, _max_distance];
-		_max_distance = _max_distance + 2;
+	// Target is on foot: find a free position next to him
+	private _centre = getPos _target;
+	private _teleportLocation = [];
+	private _maxDistance = 2;
+
+	while { count _teleportLocation < 1 || _maxDistance < 50} do {
+		_teleportLocation = _centre findEmptyPosition [1, _maxDistance];
+		_maxDistance = _maxDistance + 2;
 	};
-	
+
+	// Force the teleport
+	if (_maxDistance > 50) exitWith {
+		_teleportLocation = _centre;
+	};
+
+	if (vehicle player != player) then {moveOut player};
+	player allowDamage false;
 	player setPos _teleportLocation;
+	player allowDamage true;
 }
 else {
-	if ((vehicle _target) emptyPositions "cargo"== 0) then
-		{hint "No room in vehicle. Wait until your Group dismounted."}
+	// Target is in a vehicle: take a cargo seat
+	if ((vehicle _target) emptyPositions "cargo" == 0) then {
+		hint "No room in vehicle. Wait until your Group dismounted.";
+	}
 	else {
-		player moveincargo vehicle _target;
+		if (vehicle player != player) then {moveOut player};
+		player moveInCargo vehicle _target;
 	};
 };

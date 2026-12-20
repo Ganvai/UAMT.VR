@@ -12,8 +12,8 @@
 #include "loadoutDialog\loadoutDialogTablet.hpp"
 #include "loadoutDialog\loadoutDialogPaper.hpp"
 
-#include "teleportDialog\TeleportDialogTablet.hpp"
-#include "teleportDialog\TeleportDialogPaper.hpp"
+#include "teleportDialog\teleportDialogTablet.hpp"
+#include "teleportDialog\teleportDialogPaper.hpp"
 
 #include "timeDialog\timeDialogTablet.hpp"
 #include "timeDialog\timeDialogPaper.hpp"

@@ -163,7 +163,7 @@ class teleportDialogTablet
 				border = "\A3\ui_f\data\gui\cfg\scrollbar\border_ca.paa";
 
 			};
-			onLoad = execVM "Dialogs\teleportDialog\fn_getPlayerGroups.sqf";
+			onLoad = "[_this select 0] call UAMTtpd_fnc_getPlayerGroups;";
 		};
 
 		class BtnClose: BtnArsenal

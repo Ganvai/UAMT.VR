@@ -105,7 +105,7 @@ if (getMissionConfigValue "teleportObject" isNotEqualTo "") then {
 			{},
 			{},
 			{
-				_teleportDialog = createDialog "teleportDialog";
+				call UAMTtpd_fnc_teleportDialogCreateDialog;
 			},
 			{},
 			[],
