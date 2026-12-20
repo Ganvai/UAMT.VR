@@ -11,7 +11,7 @@ if (_currBox isNotEqualTo objNull) then {
 	
 	lbClear _ctrlInv;
 
-	for "_i" from 0 to (count (_items select 0)) do {
+	for "_i" from 0 to ((count (_items select 0)) - 1) do {
 		_item = ((_items select 0) select _i);
 		_amount = ((_items select 1) select _i);
 		

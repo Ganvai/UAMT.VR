@@ -755,7 +755,7 @@ if (getMissionConfigValue "cinematicVehicleMode" == "true") then {
 //
 //------------------------------------------------------------------
 //------------------------------------------------------------------
-if (getMissionConfigValue "supplyPointFeature" == "true") then {
+if (getMissionConfigValue "weaponProficiency" == "true") then {
 
 	player addEventHandler ["WeaponChanged", {
 		params ["_object", "_oldWeapon", "_newWeapon", "_oldMode", "_newMode", "_oldMuzzle", "_newMuzzle", "_turretIndex"];

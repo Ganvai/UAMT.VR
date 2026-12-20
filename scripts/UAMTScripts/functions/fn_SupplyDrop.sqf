@@ -213,7 +213,7 @@ clearBackpackCargoGlobal _Box;
 // Fill the Supply Crate with items from _inventory Array or attach Supply Point Function
 if (count (_inventory select 0) > 0) then {
 
-	for "_i" from 0 to (count (_inventory select 0)) do {
+	for "_i" from 0 to ((count (_inventory select 0)) - 1) do {
 		_Box addItemCargoGlobal [((_inventory select 0) select _i), ((_inventory select 1) select _i)];
 		_Box addBackpackCargoGlobal [((_inventory select 0) select _i), ((_inventory select 1) select _i)];
 	};

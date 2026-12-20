@@ -130,7 +130,7 @@ class sppDialog
 			h = safeZoneH * 0.035;
 			sizeEx = "0.03 / (getResolution select 5)";
 			text = "Get Cargo Crate";
-			action = "spawn sppDialog_fnc_getBox";
+			action = "[] spawn sppDialog_fnc_getBox";
 		};
 		
 		
@@ -294,7 +294,7 @@ class sppDialog
 			w = safeZoneW * 0.05;
 			h = safeZoneH * 0.025;
 			text = "Save As Preset";
-			action = "spawn sppDialog_fnc_savePreset";
+			action = "[] spawn sppDialog_fnc_savePreset";
 		};
 
 		class Weight

@@ -23,7 +23,7 @@ clearBackpackCargoGlobal _currBox;
 
 if (count (_items select 0) > 0) then {
 	
-	for "_i" from 0 to (count (_items select 0)) do {
+	for "_i" from 0 to ((count (_items select 0)) - 1) do {
 		_currBox addItemCargoGlobal [((_items select 0) select _i), ((_items select 1) select _i)];
 		_currBox addBackpackCargoGlobal [((_items select 0) select _i), ((_items select 1) select _i)];
 	};
