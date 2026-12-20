@@ -7,7 +7,7 @@
 	set ACE Unit Traits
 	put primary weapon on save 
 	
- 	Paramameters:	
+ 	Parameters:
 		_this select 0: unit 	(OBJECT)
 		_this select 1: loadout (ARRAY) -> unitLoadoutArray -> https://community.bistudio.com/wiki/Unit_Loadout_Array
 		
@@ -20,9 +20,6 @@ params ["_unit","_loadoutArray"];
 _unit setUnitLoadout _loadoutArray;
 
 private _unitLoadOut = _unit getVariable ["loadout", "DefaultLoadout"];
-
-private _gps = [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut, "terminal", ""] call BIS_fnc_returnConfigEntry;
-
 
 // Check for cTab NSWDG Edition because their Items get into inventory and not into the Slot.
 if ( isClass(configFile >> "cfgPatches" >> "cTab") ) then {
@@ -64,14 +61,14 @@ if (isplayer _unit) then {
 	if (isClass (configFile >> "CfgPatches" >> "ace_main")) then {			
 		[ACE_player, currentWeapon ACE_player, true] call ace_safemode_fnc_setWeaponSafety;
 	};		
-	[] spawn { sleep 0.6; _unit action ["WeaponOnBack", _unit]; };
+	[_unit] spawn { params ["_unit"]; sleep 0.6; _unit action ["WeaponOnBack", _unit]; };
 };
 
 // Check all Weapons in for Weapon Proficiency
 
-_profWeaponsArr = [];
+private _profWeaponsArr = [];
 _profWeaponsArr pushback (primaryWeapon _unit);
-_profWeaponsArr pushback ((primaryWeaponMagazine _unit) select 0);
+_profWeaponsArr pushback ((primaryWeaponMagazine _unit) param [0,""]);
 _profWeaponsArr pushback (secondaryWeapon _unit);
 _profWeaponsArr pushback (secondaryWeaponMagazine _unit);
 _profWeaponsArr pushback (handgunWeapon _unit);
