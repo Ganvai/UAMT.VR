@@ -29,14 +29,14 @@ if (vehicle _target == _target) then {
 	};
 
 	// Force the teleport
-	if (_maxDistance > 50) then {
+	if (_teleportLocation isEqualTo []) then {
 		_teleportLocation = _centre;
 	};
 
 	if (vehicle player != player) then {moveOut player};
 
-	[_target,3] remoteExec ["UAMTtpd_fnc_protectUnit",_target];
-	[player,3] spawn UAMTtpd_fnc_protectUnit;
+	[_target,3] remoteExec ["UAMT_fnc_protectUnit",_target];
+	[player,3] spawn UAMT_fnc_protectUnit;
 
 	player setPos _teleportLocation;
 }
