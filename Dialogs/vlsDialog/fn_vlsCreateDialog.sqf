@@ -11,7 +11,7 @@ if ((missionNameSpace getVariable ["vlsStatus",0]) > 1) exitWith {
 
 	if (isNull (findDisplay 99005)) exitWith {
 		hint "Error when calling Terminal"; 
-		deleteMarker (player getVariable ["vlsMrkLocal",""]);
+		deleteMarkerLocal (player getVariable ["vlsMrkLocal",""]);
 		onMapSingleClick "";
 	};
 };
