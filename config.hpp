@@ -248,23 +248,16 @@ insCarVeh[] = {"insCar_1","insCar_2","insCar_3","insCar_4"}; // Array of Cars fo
 // boxes with Ammo, Grenades and so on at a specific Object (can be
 // a container or even a Vehicle).
 //
-// Boxes are automatically filled with Equipment from 
-// "faction_equipment.sqf" in your loadout folder.
+// User gets an extensive UI with options to load different kind of crates.
 //
-// What boxes are spawnable is configured while creating a new loadout
-// in:
-//		"loadouts/Faction-Name/supplySystem/supplyPointInit.sqf"
-//
-// and should be already predefined with the Faction
-//
-// Will use Support Audio Configs for messages.
+// Additional Presets can be set in CfgFactionEquipment
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 supplyPointFeature	= true;					//Sets if a Supply Point Feature is available.
 supplyPoints[]		= {						//Defines Objects that offer Supply Crate Spawn. Is a multidimensional Array!
 						{supplypointstatic,		//Objectvariable defined in Eden Editor from the Object that has the ACE Options to spawn the crates. Has to exist, otherwise throws an Error!
 						3,						//Distance to Object in Meters
-						90},	  				//Direction relative to the Object. For example, if you want to spawn the crate at the back of a Truck, this should be 180
+						90},	  				//Direction relative to the Object. For example, if you want to spawn the crate at the back of a Truck, this should be 180 (see second Entry for supplyPointMobile)
 						{supplypointMobile,7,180}
 					};
 
