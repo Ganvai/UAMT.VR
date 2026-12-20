@@ -150,6 +150,12 @@ class sppDialog
 			colorSelect[] = {1,1,1,1};
 			colorSelectBackground[] = {0.5,0.5,0.5,1};
 			colorText[] = {0.702,0.702,0.702,1};
+			colorPicture[] = {1,1,1,1};
+			colorPictureSelected[] = {1,1,1,1};
+			colorPictureDisabled[] = {1,1,1,0.25};
+			colorPictureRight[] = {1,1,1,1};
+			colorPictureRightSelected[] = {1,1,1,1};
+			colorPictureRightDisabled[] = {1,1,1,0.25};
 			font = "PuristaMedium";
 			maxHistoryDelay = 0;
 			sizeEx = "0.023 / (getResolution select 5)";
