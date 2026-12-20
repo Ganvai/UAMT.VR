@@ -628,13 +628,6 @@ class CfgFunctions
 			//Supply Crate Functions
 			class getItemMass{};
 			
-			//Vehicle IEDs
-			class vehicleIED{};
-			class vehicleIEDBlowUp{};
-			class iedUnit{};
-			class iedBlowUp{};	
-			class iedRush{};
-			
 			//Quick Message Features
 			class quickMsg{};
 			class quickMsgPlay{};
@@ -647,7 +640,61 @@ class CfgFunctions
 			
 		};
 	};
-	
+
+	class UAMTcas
+	{
+		tag="UAMTcas";
+		class UAMTcasFunctions
+		{
+			file = "scripts\UAMTScripts\cas";
+
+			class casCall {};
+			class casExecute {};
+			class casScripted {};
+		};
+	};
+
+	class UAMTcm
+	{
+		tag="UAMTcm";
+		class UAMTcmFunctions
+		{
+			file = "scripts\UAMTScripts\cinematicVehicleMode";
+
+			class cVmInit {};
+			class spawnCinematicMode {};
+			class cinematicModeLand {};
+			class cinematicModeAir {};
+		};
+	};
+
+	class UAMThfs
+	{
+		tag="UAMThfs";
+		class UAMThfsFunctions
+		{
+			file = "scripts\UAMTScripts\heliFireSupport";
+
+			class hfsCall {};
+			class hfsExecute {};
+			class hfsDestroyed {};
+			class hfsScripted {};
+		};
+	};
+
+	class UAMTied
+	{
+		tag= "UAMTied";
+		class UAMTiedFunctions {
+			file = "scripts\UAMTScripts\IEDFeature";
+			class iedUnit{};
+			class iedBlowUp{};
+			class iedRush{};
+			class vehicleIED{};
+			class vehicleIEDBlowUp{};
+			class iedDetonate{};
+		}
+	};
 	class UAMTlo
 	{
 		tag= "UAMTlo";
@@ -663,7 +710,6 @@ class CfgFunctions
 			class loadoutGetAllRoleItems{};
 			class loadoutGetModSpecifics{};
 		}
-
 	};
 
 	class UAMTvls
@@ -677,47 +723,6 @@ class CfgFunctions
 			class vlsCall {};
 			class vlsExecute {};
 			class vlsScripted {};
-		};
-	};
-	
-	class UAMTcas
-	{
-		tag="UAMTcas";
-		class UAMTcasFunctions
-		{
-			file = "scripts\UAMTScripts\cas";
-			
-			class casCall {};
-			class casExecute {};
-			class casScripted {};
-		};
-	};
-	
-	class UAMThfs
-	{
-		tag="UAMThfs";
-		class UAMThfsFunctions
-		{
-			file = "scripts\UAMTScripts\heliFireSupport";
-			
-			class hfsCall {};
-			class hfsExecute {};
-			class hfsDestroyed {};
-			class hfsScripted {};
-		};
-	};
-
-	class UAMTcm
-	{
-		tag="UAMTcm";
-		class UAMTcmFunctions
-		{
-			file = "scripts\UAMTScripts\cinematicVehicleMode";
-
-			class cVmInit {};
-			class spawnCinematicMode {};
-			class cinematicModeLand {};
-			class cinematicModeAir {};
 		};
 	};
 };

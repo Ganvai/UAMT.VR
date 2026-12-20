@@ -3,30 +3,40 @@
 //
 //			IED Blow Up
 //
-// Blows Up an IED on a Unit. Is triggered by EventHandler.
-// Plays a beeping sound befor eit blows up.
-// Unit gets deleted after the IED exploded
+// Blows up an IED on a unit. Is triggered by an EventHandler
+// (inventory opened, see initPlayerLocal.sqf).
+// Plays a beeping sound before it blows up.
+// The unit gets deleted after the IED exploded.
 //
-// UAMT exlusive feature. Only works together with several UAMT
+// Calling it again while the countdown is running does nothing.
+//
+// UAMT exclusive feature. Only works together with several UAMT
 // specific dependencies in other files. Not to be used out of
 // UAMT context.
-//	
+//
 // Attributes:
-// _vehicle : <OBJECT> Vehicle that is getting blown up
+// _vehicle : <OBJECT> Unit (or its corpse container) that is getting blown up
 //
 // Call:
+// [_unit] remoteExec ["UAMT_fnc_iedBlowUp",2];
 //
 //----------------------------------------------------------------
 //----------------------------------------------------------------
 params ["_vehicle"];
 
-_unit = objNull;
+private _unit = objNull;
 if (_vehicle isKindOf "CAManBase") then {
-	_unit = _vehicle
+	_unit = _vehicle;
 }
 else {
 	_unit = getCorpse _vehicle;
 };
+
+if (isNull _unit) exitWith {};
+
+// Ignore further calls while the countdown is running
+if (_unit getVariable ["iedArmed",false]) exitWith {};
+_unit setVariable ["iedArmed",true];
 
 // Playing Beeping Sounds for 4 seconds until Unit explodes
 for "_i" from 1 to 4 do {
@@ -42,8 +52,4 @@ for "_i" from 1 to 10 do {
 	sleep 0.1;
 };
 
-{_x setDamage 1} forEach attachedObjects _unit;
-
-sleep 0.5;
-{deleteVehicle _x;}forEach attachedObjects _unit;
-deleteVehicle _unit;
+[_unit] call UAMT_fnc_iedDetonate;

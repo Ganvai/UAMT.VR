@@ -780,25 +780,21 @@ if (getMissionConfigValue "weaponProficiency" == "true") then {
 //
 //------------------------------------------------------------------
 //------------------------------------------------------------------
-if (getMissionConfigValue "rViFFeature" == "true") then {
-
-	{
-		_x addEventHandler ["ContainerOpened", {			
-			params ["_container", "_unit"];
-			if (_container in (missionNameSpace getVariable ["trappedVehicles",[]])) then {
-				[_container,getmissionConfigValue "rVifBombType"]remoteExec ["UAMT_fnc_vehicleIEDBlowUp",2];
-			};
-		}];
-	} forEach (missionNameSpace getVariable ["trappedVehicles",[]]);
-};
-
-if (getMissionConfigValue "riFFeature" == "true") then {
+if (getMissionConfigValue "rVifFeature" == "true" || {getMissionConfigValue "rifFeature" == "true"}) then {
 	player addEventHandler ["InventoryOpened", {
-		params ["_unit", "_container"];
+		params ["_unit", "_container1", "_container2"];
 
-		if (_container in (missionNameSpace getVariable ["rifUnits",[]])) then {
-			[_container] remoteExec ["UAMT_fnc_iedBlowUp",2];
-		};
+		{
+			// Rigged vehicle (bomb type is stored at the vehicle by UAMT_fnc_vehicleIED)
+			if (_x getVariable ["iedTrapped",false]) then {
+				[_x,_x getVariable ["iedBombType",0]] remoteExec ["UAMT_fnc_vehicleIEDBlowUp",2];
+			};
+
+			// Rigged unit
+			if (_x in (missionNameSpace getVariable ["rifUnits",[]])) then {
+				[_x] remoteExec ["UAMT_fnc_iedBlowUp",2];
+			};
+		} forEach [_container1,_container2];
 	}];
 };
 
