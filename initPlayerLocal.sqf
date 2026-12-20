@@ -787,12 +787,12 @@ if (getMissionConfigValue "rVifFeature" == "true" || {getMissionConfigValue "rif
 		{
 			// Rigged vehicle (bomb type is stored at the vehicle by UAMT_fnc_vehicleIED)
 			if (_x getVariable ["iedTrapped",false]) then {
-				[_x,_x getVariable ["iedBombType",0]] remoteExec ["UAMT_fnc_vehicleIEDBlowUp",2];
+				[_x,_x getVariable ["iedBombType",0]] remoteExec ["UAMTied_fnc_vehicleIEDBlowUp",2];
 			};
 
 			// Rigged unit
 			if (_x in (missionNameSpace getVariable ["rifUnits",[]])) then {
-				[_x] remoteExec ["UAMT_fnc_iedBlowUp",2];
+				[_x] remoteExec ["UAMTied_fnc_iedBlowUp",2];
 			};
 		} forEach [_container1,_container2];
 	}];

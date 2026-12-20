@@ -18,7 +18,7 @@
 // _vehicle : <OBJECT> Unit (or its corpse container) that is getting blown up
 //
 // Call:
-// [_unit] remoteExec ["UAMT_fnc_iedBlowUp",2];
+// [_unit] remoteExec ["UAMTied_fnc_iedBlowUp",2];
 //
 //----------------------------------------------------------------
 //----------------------------------------------------------------
@@ -52,4 +52,4 @@ for "_i" from 1 to 10 do {
 	sleep 0.1;
 };
 
-[_unit] call UAMT_fnc_iedDetonate;
+[_unit] call UAMTied_fnc_iedDetonate;
