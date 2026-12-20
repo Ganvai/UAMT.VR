@@ -49,7 +49,7 @@ _timeOut = time;
 waitUntil {sleep 1; (weaponState [_vlsObj,[0]] #6 == 0 && weaponState [_vlsObj,[0]] #5 == 0) || (time - _timeOut > 240) };
 
 if (time - _timeOut > 240) exitWith {
-	["All units be advised: Reloading failed to mechanical issues. VLS Strike was aborted" ,"msg_vlsAborted",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+	["All units be advised: Reloading failed to mechanical issues. VLS Strike was aborted." ,"msg_vlsAborted",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	_vlsCount = (missionNameSpace getVariable ["vlsCount",0]) - 1;
 	missionNameSpace setVariable ["vlsCount",_vlsCount,true];
 
@@ -96,10 +96,10 @@ else {
 waitUntil {sleep 0.5; !alive (missionNameSpace getVariable ["vlsMissile",objNull]) || (missionNameSpace getVariable ["vlsMissile",objNull]) distance2D _target > 2000 || _error};
 
 if (!alive (missionNameSpace getVariable ["vlsMissile",objNull]) && !_error) then {
-	["Missile Impact","msg_vlsimpact",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+	["All units be advised: Missile Impact.","msg_vlsMissileImpact",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 }
 else {
-	["Missile Guidance Error. Executing Selfdestruct.","msg_vlsSelfDestruct",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+	["All units be advised: Missile Guidance Error. Executing Selfdestruct.","msg_vlsSelfDestruct",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 	missionNameSpace getVariable ["vlsMissile",objNull] setDamage 1;
 };
@@ -109,6 +109,7 @@ missionNameSpace setVariable ["vlsStatus",3,true];
 sleep 5;
 
 if ( (missionNameSpace getVariable "vlsHERounds") > 0 || (missionNameSpace getVariable "vlsClusterRounds") > 0 ) then {
+	["We are preparing the Launch Platform for a new strike.","msg_vlsPrepareNew",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 	sleep (10 + getMissionConfigValue "vlsCooldown");
 

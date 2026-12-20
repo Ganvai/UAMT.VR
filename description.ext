@@ -338,6 +338,29 @@ class CfgSounds
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
 
+	class msg_vlsAborted {
+		name = "msg_vlsAborted";
+		sound[] = {"sounds\UAMTSounds\vls\msg_vlsAborted.ogg", 1, 1};
+		titles[] = {0, ""};
+	};
+
+	class msg_vlsMissileImpact {
+		name = "msg_vlsMissileImpact";
+		sound[] = {"sounds\UAMTSounds\vls\msg_vlsMissileImpact.ogg", 1, 1};
+		titles[] = {0, ""};
+	};
+
+	class msg_vlsSelfDestruct {
+		name = "msg_vlsSelfDestruct";
+		sound[] = {"sounds\UAMTSounds\vls\msg_vlsSelfDestruct.ogg", 1, 1};
+		titles[] = {0, ""};
+	};
+
+	class msg_vlsPrepareNew {
+		name = "msg_vlsPrepareNew";
+		sound[] = {"sounds\UAMTSounds\vls\msg_vlsPrepareNew.ogg", 1, 1};
+		titles[] = {0, ""};
+	};
 	//--------------------------------------------------------------------------
 	// Insertion Feature
 	//--------------------------------------------------------------------------
