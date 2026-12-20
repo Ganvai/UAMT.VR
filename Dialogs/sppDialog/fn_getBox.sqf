@@ -11,6 +11,9 @@ private _name = "";
 
 _name = ["Give a name to the crate in Ace.","Name Cargo Crate","Get Supply Crate", "Supply Box"] call UAMTTextInput_fnc_textInputDialog;
 
+// Empty name: use the default name
+if (_name isEqualTo "") then {_name = "Supply Box"};
+
 _currBox setVariable ["ace_cargo_customName", _name, true];
 
 _currBox setPos [_spPos select 0, _spPos select 1, 1];

@@ -24,6 +24,9 @@ if (_currBox isNotEqualTo objNull) then {
 
     _name = ["Supply Point","Name the Preset","Submit","User Preset"] call UAMTTextInput_fnc_textInputDialog;
 
+    // Quotation marks would break the config line in the clipboard
+    _name = _name regexReplace ["""",""];
+
     // Empty name: use the default name
     if (_name isEqualTo "") then {_name = "User Preset"};
 
