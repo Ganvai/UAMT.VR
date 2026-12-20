@@ -8,7 +8,7 @@ if (missionNameSpace getVariable ["hfsStatus",0] > 1) exitWith {
 [] spawn {
 	sleep 1;
 
-	if (findDisplay 99004 == displayNull) exitWith {
+	if (isNull (findDisplay 99004)) exitWith {
 		hint "Error when calling Terminal"; 
 		deleteMarkerLocal (player getVariable ["hfsMrkLocal",""]);
 		deleteMarkerLocal (player getVariable ["hfsDirMrkLocal",""]);
@@ -53,40 +53,28 @@ _hfsDirMrkLocal setMarkerAlphaLocal 0;
 _hfsDirMrkLocal setMarkerTypeLocal "mil_arrow_noShadow";
 _hfsDirMrkLocal setMarkerTextLocal _hfsDirMrkLocalText;
 
-diag_log text format ["HFS Call - Marker Created - %1", profileName];
-
+private _ctrlList = _display displayCtrl 9900401;
 {
-	_hfsClassName = _x select 0;
-	_hfsCount = _x select 1;
-	_hfsCalls = _x select 2;
-	
+	private _hfsClassName = _x select 0;
+	private _hfsCount = _x select 1;
+	private _hfsCalls = _x select 2;
+
 	if (_hfsCount > 0 && _hfsCalls > 0) then {
-		_hfsName = getText (configFile >> "CfgVehicles" >> _hfsClassName >> "displayName");
-		_hfsMenuName = format ["%1 %2 (%3 left)",_hfsCount,_hfsName,_hfsCalls];
-		
-		_display displayCtrl 9900401 lbAdd _hfsMenuName;
-		_display displayCtrl 9900401 lbSetValue [_forEachIndex,_forEachIndex];
+		private _hfsName = getText (configFile >> "CfgVehicles" >> _hfsClassName >> "displayName");
+		private _hfsMenuName = format ["%1 %2 (%3 left)",_hfsCount,_hfsName,_hfsCalls];
+
+		private _lbIdx = _ctrlList lbAdd _hfsMenuName;
+		_ctrlList lbSetValue [_lbIdx,_forEachIndex];
 	};
 }forEach (missionNameSpace getVariable ["hfsArray",[]]);
 
-diag_log text format ["HFS Call - Heli Box Filled - %1", profileName];
-
-_display displayCtrl 9900401 lbSetCurSel 0;
-
-diag_log text format ["HFS Call - Heli Box Select 0 - %1", profileName];
-
+_ctrlList lbSetCurSel 0;
 [_display displayCtrl 9900403,_hfsMrkLocal,_hfsDirMrkLocal] onMapSingleClick {
 	params ["_ctrl","_hfsMrkLocal","_hfsDirMrkLocal"];
-	
+
+	private _blocked = false;
+	{ if (_pos inArea _x) exitWith {_blocked = true}; } forEach (getMissionConfigValue "hfsNoFireZones");
+	if (_blocked) exitWith {["Target is in No Fire Zone!", "Error"] call BIS_fnc_guiMessage;};
+
 	_hfsMrkLocal setMarkerPosLocal _pos;
-	_hfsMrkLocal setMarkerAlphaLocal 1;
-	_hfsDirMrkLocal setMarkerAlphaLocal 1;
-	
-	_dir = sliderPosition _ctrl;
-	_hfsDirMrkLocal setMarkerPosLocal (_pos getPos [500,_dir]);
-	_hfsDirMrkLocal setMarkerDirLocal (_dir + 180);
 };
-
-diag_log text format ["HFS Call - OnMapClick created - %1", profileName];
-
-

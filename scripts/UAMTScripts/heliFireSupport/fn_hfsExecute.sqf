@@ -1,20 +1,26 @@
 if (!isServer) exitWith {};
 
-params ["_pos","_dir","_side","_hfsIndex",["_createMarker",true],_player];
+params ["_pos","_dir","_side","_hfsIndex","_player",["_createMarker",true]];
 
-missionNameSpace setVariable ["hfsStatus",2,true];
+private _ok = false;
+isNil {
+	private _el = (missionNameSpace getVariable ["hfsArray",[]]) param [_hfsIndex,[]];
+	if ((missionNameSpace getVariable ["hfsStatus",0]) < 2 && {count _el > 2} && {(_el select 1) > 0} && {(_el select 2) > 0}) then {
+		missionNameSpace setVariable ["hfsStatus",2,true];
+		_ok = true;
+	};
+};
+if (!_ok) exitWith {};
 
 _hfsArray = missionNameSpace getVariable ["hfsArray",0];
 
 _heloClass = (_hfsArray select _hfsIndex) select 0;
 _heloCount = (_hfsArray select _hfsIndex) select 1;
 _duration = getMissionConfigValue "hfsDuration";
-_audioMessages = getMissionConfigValue "supportMessages";
-_customAudio = getMissionConfigValue "supportCustomAudio";
-_supportControlName = getMissionConfigValue "supportControlName";
 _penalty = false;
 
 (_hfsArray select _hfsIndex) set [2,(((_hfsArray select _hfsIndex) select 2) - 1 )];
+missionNameSpace setVariable ["hfsArray",_hfsArray,true];
 
 _heloCfg = configfile >> "cfgvehicles" >> _heloClass;
 _heloPos = _pos getPos [getMissionConfigValue "hfsDistance",_dir];
@@ -25,8 +31,7 @@ _heloGrpArr = [];
 _hfsCount = (missionnamespace getVariable  ["hfsCount",0]) + 1;
 missionNameSpace setVariable ["hfsCount",_hfsCount,true];
 
-
-
+private _hfsMrk = "";
 if (_createMarker) then {
 	_hfsMrk = format ["_USER_DEFINED hfsMrk%1",_hfsCount];
 	_hfsMrkText = format ["Heli Firesupport %1",_hfsCount];
@@ -36,7 +41,7 @@ if (_createMarker) then {
 	_hfsMrk setMarkerText _hfsMrkText;
 };
 
-["Be advised: Helicopters are en route to your position.",_supportControlName,"msg_hfsEnRoute",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+["Be advised: Helicopters are en route to your position.","msg_hfsEnRoute",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 sleep (2 + getMissionConfigValue "hfsDelay");
 
@@ -57,7 +62,7 @@ for "_i" from 1 to _heloCount do {
 
 waitUntil {sleep 0.5; {_x distance2D _pos < 1000} count _heloVehArr > 0  || {canMove _x} count _heloVehArr == 0};
 
-_deleteArray = [];
+private _lost = [];
 {
 	if (not canMove _x) then {
 		deleteVehicleCrew _x;
@@ -73,25 +78,26 @@ _deleteArray = [];
 		
 		_penalty = true;
 		
-		_deleteArray pushback _forEachIndex;
+		_lost pushback _forEachIndex;
 	};
 } forEach _heloVehArr;
 
-_heloVehArr deleteAt _deleteArray;
+_heloVehArr = _heloVehArr - _lost;
 
 missionNameSpace setVariable ["hfsArray",_hfsArray,true];
 
 if ({alive _x} count _heloVehArr == 0) exitWith {
+	deleteMarker _hfsMrk;
 	[_hfsIndex,_side,_player] spawn UAMThfs_fnc_hfsDestroyed;
 };
 
-["All units: Helicopters arriving at target area.",_supportControlName,"msg_hfsArrive",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+["All units: Helicopters arriving at target area.","msg_hfsArrive",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 _timer = time;
 
 waitUntil {sleep 1; time - _timer > _duration || {canMove _x} count _heloVehArr == 0};
 
-_deleteArray = [];
+_lost = [];
 
 {
 	if (not canMove _x) then {
@@ -108,21 +114,22 @@ _deleteArray = [];
 		
 		_penalty = true;
 		
-		_deleteArray pushback _forEachIndex;
+		_lost pushback _forEachIndex;
 	};
 } forEach _heloVehArr;
 
-_heloVehArr deleteAt _deleteArray;
+_heloVehArr = _heloVehArr - _lost;
 
 missionNameSpace setVariable ["hfsArray",_hfsArray,true];
 
 if ({alive _x} count _heloVehArr == 0) exitWith {
-	[_hfsIndex,_side] spawn UAMThfs_fnc_hfsDestroyed;
+	deleteMarker _hfsMrk;
+	[_hfsIndex,_side,_player] spawn UAMThfs_fnc_hfsDestroyed;
 };
 
 missionNameSpace setVariable ["hfsStatus",3,true];
 
-["Be advised: Helicopter-Element is Bingo fuel and RTB.",_supportControlName,"msg_hfsBingo",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+["Be advised: Helicopter-Element is Bingo fuel and RTB.","msg_hfsBingo",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 {
 	if (alive (_x select 0)) then {
@@ -155,7 +162,7 @@ missionNameSpace setVariable ["hfsStatus",3,true];
 
 waituntil {sleep 1; {_x distance2D _heloPos < 100} count _heloVehArr > 0 || {canMove _x} count _heloVehArr == 0};
 
-_deleteArray = [];
+_lost = [];
 
 {
 	if (not canMove _x) then {
@@ -172,16 +179,17 @@ _deleteArray = [];
 		
 		_penalty = true;
 		
-		_deleteArray pushback _forEachIndex;
+		_lost pushback _forEachIndex;
 	};
 } forEach _heloVehArr;
 
-_heloVehArr deleteAt _deleteArray;
+_heloVehArr = _heloVehArr - _lost;
 
 missionNameSpace setVariable ["hfsArray",_hfsArray,true];
 
 if ({alive _x} count _heloVehArr == 0) exitWith {
-	[_hfsIndex,_side] spawn UAMThfs_fnc_hfsDestroyed;
+	deleteMarker _hfsMrk;
+	[_hfsIndex,_side,_player] spawn UAMThfs_fnc_hfsDestroyed;
 };
 
 {
@@ -190,6 +198,8 @@ if ({alive _x} count _heloVehArr == 0) exitWith {
 	deleteGroup (_x select 2);
 } forEach _heloArr;
 
+deleteMarker _hfsMrk;
+
 _cooldown = getMissionConfigValue "hfsCooldown";
 if (_penalty) then {
 	_cooldown = _cooldown + getMissionConfigValue "hfsPenalty";
@@ -197,6 +207,11 @@ if (_penalty) then {
 
 sleep _cooldown;
 
-missionNameSpace setVariable ["hfsStatus",0,true];
+private _any = (missionNameSpace getVariable ["hfsArray",[]]) findIf {(_x select 1) > 0 && (_x select 2) > 0} > -1;
+missionNameSpace setVariable ["hfsStatus",[4,0] select _any,true];
 
-["All Units be advised: Helicopters are standing by for fire support.",_supportControlName,"msg_hfsAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+if (_any) then {
+	["All Units be advised: Helicopters are standing by for fire support.","msg_hfsAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+} else {
+	["No rotary wing elements remaining. Helicopter firesupport not available.","msg_hfsEnd",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+};
