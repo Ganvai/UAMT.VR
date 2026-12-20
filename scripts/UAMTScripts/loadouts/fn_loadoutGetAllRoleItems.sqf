@@ -17,12 +17,12 @@ params ["_role"];
 private _tempItemArr = [];
 private _cfgFactionItemArray = [];
 
-// Variables for CfgFactionEquipment Cleanup
-private _cfgNames = [];
-private _configArr = configProperties [missionConfigFile >> "CfgFactionEquipment"];
+// Variables for Role Config collection
+private _configRoleItems = [];
+private _configRoleArr = configProperties [missionConfigFile >> "CfgLoadouts" >> _role];
 {
-	_cfgNames pushback (configName _x);
-}forEach _configArr;
+	_configRoleItems pushback (configName _x);
+}forEach _configRoleArr;
 
 // Get All Role Items
 {
