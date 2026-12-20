@@ -1,7 +1,7 @@
-_currBox = uiNamespace getVariable ["sppBox",objNull];
+_currBox = uiNamespace getVariable ["sdpBox",objNull];
 
 deleteVehicle _currBox;
 
-uiNamespace setVariable ["sppBox",objNull];
+uiNamespace setVariable ["sdpBox",objNull];
 
 closeDialog 0;

@@ -43,12 +43,20 @@
 //-----------------------------------------------------------------------------------------------------------------------------------------------------
 if (!isServer) exitWith {};
 
-params ["_deliveryPos","_dir","_heliClass","_pilotClass","_spawnDistance","_inventory",["_side",west],["_createMarker",true],["_damage",false],["_audio",false],["_customAudio",false],["_radioName","TOC"],["_UAMT",false]];
+params ["_deliveryPos","_dir","_heliClass","_pilotClass","_spawnDistance","_inventory",["_side",west],["_createMarker",true],["_damage",false],["_audio",false],["_customAudio",false],["_radioName","TOC"],["_UAMT",false],["_player",objNull]];
 
 // Set Status of sdp Function for Dialog
+private _ok = !_UAMT;
 if (_UAMT) then {
-	missionNameSpace setVariable ["supplyDropStatus",2,true];
+	isNil {
+		if ((missionNameSpace getVariable ["supplyDropStatus",0]) < 2 && {(missionNameSpace getVariable ["supplyDropCount",0]) < (getMissionConfigValue "supplyDropMax")}) then {
+			missionNameSpace setVariable ["supplyDropStatus",2,true];
+			_ok = true;
+			["Another Supply Drop is currently in progress. Wait until it is done and coordinate with your teammates for another drop.", "Error"] remoteExec ["BIS_fnc_guiMessage",_player];
+		};
+	};
 };
+if (!_ok) exitWith {};
 
 _supplyDropCount = missionNameSpace getVariable ["supplyDropCount",0];
 missionNameSpace setVariable ["supplyDropCount",(_supplyDropCount + 1),true];

@@ -7,7 +7,7 @@ _ctrlGroupFil = _display displayCtrl 101;
 
 lbClear _ctrlRoleFil;
 
-_groupArr = uiNamespace getVariable ["sppGroups",[]];
+_groupArr = uiNamespace getVariable ["sdpGroups",[]];
 _rolesArr = [];
 _allRoles = [missionConfigFile >> "CfgRoles" >> "roles"] call BIS_fnc_returnConfigEntry;
 _roleNameTag = "All Roles";

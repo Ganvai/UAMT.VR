@@ -176,7 +176,7 @@ class sdpInventoryDialog
 				
 			};
 			tooltip = "Filter Equipment by Groups in the field";
-			onLBSelChanged = "call sppDialog_fnc_groupFilter";
+			onLBSelChanged = "call sdpDialog_fnc_groupFilter";
 		};
 		class RoleFilt: GroupFilt
 		{
