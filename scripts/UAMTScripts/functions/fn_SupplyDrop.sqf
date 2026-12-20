@@ -160,12 +160,7 @@ if (not canMove _supplyDropVehicle) exitWith {
 			_coolDownMike = ceil (_cooldown / 60);
 
 			_msg = format ["We are preparing a new Supply Drop. Available in: %1 Mike.",_coolDownMike];
-
-			sleep 3;
-
-			if (_UAMT) then {
-				[_msg ,"msg_supplyDropPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
-			};
+			[_msg ,"msg_supplyDropPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 			// wait for respawn
 			sleep _cooldown;
@@ -174,18 +169,14 @@ if (not canMove _supplyDropVehicle) exitWith {
 			missionNameSpace setVariable ["supplyDropStatus",0,true];
 			
 			// Send Audio Message
-			if (_UAMT) then {
-				["All Elements, be advised: New Supply Drop is available." ,"msg_supplyDropAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
-			};
+			["All Elements, be advised: New Supply Drop is available." ,"msg_supplyDropAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 		}
 		else {
 			// Do this when no supply Drop available anymore
 
 			// Make Dialog accessible
 			missionNameSpace setVariable ["supplyDropStatus",0,true];
-			if (_UAMT) then {
-				["This was the last Supply Drop available. We can't send anymore." ,"msg_supplyDropLast",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
-			}:
+			["This was the last Supply Drop available. We can't send anymore." ,"msg_supplyDropLast",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 		};
 	};
 };
@@ -293,16 +284,10 @@ if (not canMove _supplyDropVehicle) exitWith {
 			// Calculate respawn time
 			_cooldown = (getMissionConfigValue "supplyDropDelay") + (getMissionConfigValue "supplyDropDelayPenalty");
 			
-			if (_audio) then {
+			_coolDownMike = ceil (_cooldown / 60);
 
-				_coolDownMike = ceil (_cooldown / 60);
-
-				_msg = format ["We are preparing a new Supply Drop. Available in: %1 Mike.",_coolDownMike];
-
-				if (_UAMT) then {
-					[_msg ,"msg_supplyDropPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
-				};
-			};
+			_msg = format ["We are preparing a new Supply Drop. Available in: %1 Mike.",_coolDownMike];
+			[_msg ,"msg_supplyDropPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 			
 			// Wait for respawn
 			sleep _cooldown;
@@ -310,18 +295,13 @@ if (not canMove _supplyDropVehicle) exitWith {
 			// Respawn done. Make Dialog available again
 			missionNameSpace setVariable ["supplyDropStatus",0,true];
 
-			if (_UAMT) then {
-				["All Elements, be advised: New Supply Drop is available." ,"msg_supplyDropAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
-			};
+			["All Elements, be advised: New Supply Drop is available." ,"msg_supplyDropAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 		}
 		else {
 			// If no more Supply Drops are available
-			
 			missionNameSpace setVariable ["supplyDropStatus",0,true];
 
-			if (_UAMT) then {
-				["This was the last Supply Drop available. We can't send anymore." ,"msg_supplyDropLast",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
-			};
+			["This was the last Supply Drop available. We can't send anymore." ,"msg_supplyDropLast",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 		};
 	};
 };
@@ -355,16 +335,11 @@ if (_UAMT) then {
 		// Set cooldown
 		_cooldown = getMissionConfigValue "supplyDropDelay";
 		
-		if (_audio) then {
+		_coolDownMike = ceil (_cooldown / 60);
 
-			_coolDownMike = ceil (_cooldown / 60);
+		_msg = format ["We are preparing a new Supply Drop. Available in: %1 Mike.",_coolDownMike];
 
-			_msg = format ["We are preparing a new Supply Drop. Available in: %1 Mike.",_coolDownMike];
-
-			if (_UAMT) then {
-				[_msg ,"msg_supplyDropPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
-			};
-		};
+		[_msg ,"msg_supplyDropPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 
 		// Wait for respawn
 		sleep _cooldown;
@@ -372,16 +347,12 @@ if (_UAMT) then {
 		// Make dialog available again
 		missionNameSpace setVariable ["supplyDropStatus",0,true];
 		
-		if (_UAMT) then {
-			["All Elements, be advised: New Supply Drop is available." ,"msg_supplyDropAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
-		};
+		["All Elements, be advised: New Supply Drop is available." ,"msg_supplyDropAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	}
 	else {
 		// If this was the last supply drop
 		missionNameSpace setVariable ["supplyDropStatus",0,true];
 
-		if (_UAMT) then {
-			["This was the last Supply Drop available. We can't send anymore." ,"msg_supplyDropLast",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
-		};
+		["This was the last Supply Drop available. We can't send anymore." ,"msg_supplyDropLast",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
 };
