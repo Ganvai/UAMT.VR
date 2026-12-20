@@ -71,7 +71,7 @@ titleText ["<t color='#ffffff' size='2'>This is an ACE Arsenal. Don't forget to 
 
 UAMT_ARSENAL_DISPLAY_ID = ["ace_arsenal_displayClosed", { 
 	[player, true, false] call ace_arsenal_fnc_removeVirtualItems;
-	_profWeaponsArr = [];
+	private _profWeaponsArr = [];
 	_profWeaponsArr pushback (primaryWeapon player);
 	_profWeaponsArr pushback ((primaryWeaponMagazine player) param [0,""]);
 	_profWeaponsArr pushback (secondaryWeapon player);
