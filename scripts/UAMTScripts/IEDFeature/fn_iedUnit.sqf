@@ -11,9 +11,7 @@
 //
 // Can be called from an init field. It only works on the server and only once per unit.
 //
-// This will work eve with the random IED Features disabled in config, with one exception:
-// Opening an inventory will not detonate the IEDs. Suicide Rush and body hits will still
-// trigger the explosion
+// This will work even with the random IED Features disabled in config.
 //
 // Attributes:
 // _unit : Unit Object the IED will be attached to <OBJECT>

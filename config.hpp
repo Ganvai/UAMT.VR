@@ -633,7 +633,7 @@ cFMessageReciever = "ALL";
 // We have a function you can use in the vehicles init if you want only 
 // specific cars or other objects rigged. See more in:
 // "scripts\UAMTScripts\IEDFeature\fn_vehicleIED.sqf"
-// This will work even with the rVif Feature disabled
+// This will work even with the rVif Feature disabled.
 //
 // If you have cars that need to be NOT with IED put this into the cars init:
 // this setVariable ["IEDFree",true,true];
@@ -655,8 +655,7 @@ rVifBombType = 0;				// Bomb Type: 0 means normal Vehicle detonation. 1 is a med
 // We have a function you can use in the units init if you want to have
 // specific units with IEDs. See more in:
 // "scripts\UAMTScripts\IEDFeature\fn_iedUnit.sqf"
-// This function will work no matter if random IED Feature is activated,
-// but IEDs won't explode when opening a units inventory
+// This will work even with the rVif Feature disabled.
 //
 // If you have units that need to be NOT with IED put this into the units init:
 // this setVariable ["IEDFree",true,true];
