@@ -8,9 +8,9 @@ if (_vlsTargetPos isEqualTo [0,0,0]) exitWith{
 
 _firezoneCheck = false;
 
-{	
-	_fireZoneCheck = _vlsTargetPos inArea _x;
-}forEach getMissionConfigValue "vlsNoFireZones";
+{
+	if (_pos inArea _x) exitWith {_fireZoneCheck = true};
+} forEach (getMissionConfigValue "vlsNoFireZones");
 
 if (_fireZoneCheck) exitWith {
 	["Target is in No Fire Zone!", "Error"] call BIS_fnc_guiMessage;
@@ -25,4 +25,4 @@ if (!_result) exitWith {};
 
 onMapSingleClick "";
 closeDialog 0;
-deleteMarker (player getVariable ["vlsMrkLocal",""]);
+deleteMarkerLocal (player getVariable ["vlsMrkLocal",""]);

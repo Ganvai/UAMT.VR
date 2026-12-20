@@ -4,14 +4,21 @@ missionNameSpace setVariable ["vlsStatus",2,true];
 
 params ["_targetPos","_side","_ammoID","_player",["_createMarker",true]];
 
+private _ok = false;
+
+isNil {
+    private _rounds = missionNameSpace getVariable [["vlsHERounds","vlsClusterRounds"] select (_ammoID == 1),0];
+    if ((missionNameSpace getVariable ["vlsStatus",0]) < 2 && _rounds > 0) then {
+        missionNameSpace setVariable ["vlsStatus",2,true];
+        _ok = true;
+    };
+};
+if (!_ok) exitWith {};
+
 _vlsObj = missionNameSpace getVariable [(getMissionConfigValue "vlsName"),objNull];
 
 _vlsCount = (missionNameSpace getVariable ["vlsCount",0]) + 1;
 missionNameSpace setVariable ["vlsCount",_vlsCount,true];
-
-_audioMessages = getMissionConfigValue "supportMessages";
-_customAudio = getMissionConfigValue "supportCustomAudio";
-_supportControlName = getMissionConfigValue "supportControlName";
 
 if (_createMarker) then {
 	_vlsMrk = format ["_USER_DEFINED vlsMrk %1",_vlsCount];
@@ -69,11 +76,11 @@ waitUntil { sleep 0.5; (missionNameSpace getVariable ["vlsMissile",objNull] dist
 
 _error = false;
 
-if ((getPos (missionNameSpace getVariable ["vlsMissile",objNull])) select 2 > 1000) then {
+if ((getPos (missionNameSpace getVariable ["vlsMissile",objNull])) select 2 > 2000) then {
 	_error = true;
 }
 else {
-	["Missile distance to target: 1000 meters","msg_vls1000",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+	// ["Missile distance to target: 1000 meters","msg_vls1000",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 };
 
 waitUntil {sleep 0.5; !alive (missionNameSpace getVariable ["vlsMissile",objNull]) || (missionNameSpace getVariable ["vlsMissile",objNull]) distance2D _target > 2000 || _error};
@@ -106,7 +113,8 @@ _vlsObj setVehicleReceiveRemoteTargets false;
 deleteVehicle _target;
 missionNameSpace setVariable ["vlsMissile",objNull,true];
 
-missionNameSpace setVariable ["vlsStatus",0,true];
+private _left = (missionNameSpace getVariable ["vlsHERounds",0]) + (missionNameSpace getVariable ["vlsClusterRounds",0]);
+missionNameSpace setVariable ["vlsStatus",[4,0] select (_left > 0),true];
 
 /*
 ammo_Missile_Cruise_01_Cluster

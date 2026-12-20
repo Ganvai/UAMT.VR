@@ -9,7 +9,7 @@ if ((missionNameSpace getVariable ["vlsStatus",0]) > 1) exitWith {
 
 	sleep 1;
 
-	if (findDisplay 99005 == displayNull) exitWith {
+	if (isNull (findDisplay 99005)) exitWith {
 		hint "Error when calling Terminal"; 
 		deleteMarker (player getVariable ["vlsMrkLocal",""]);
 		onMapSingleClick "";
@@ -53,14 +53,15 @@ lbSetCurSel [9900501,0];
 
 	_firezoneCheck = false;
 
-	{	
-		_fireZoneCheck = _pos inArea _x;
-	}forEach getMissionConfigValue "vlsNoFireZones";
+	{
+		if (_pos inArea _x) exitWith {_fireZoneCheck = true};
+	} forEach (getMissionConfigValue "vlsNoFireZones");
+
 
 	if (_fireZoneCheck) exitWith {
 		["Target is in No Fire Zone!", "Error"] call BIS_fnc_guiMessage;
 	};
 	
-	_vlsMrkLocal setMarkerPos _pos;
-	_vlsMrkLocal setMarkerAlpha 1;
+	_vlsMrkLocal setMarkerPosLocal _pos;
+	_vlsMrkLocal setMarkerAlphaLocal 1;
 };

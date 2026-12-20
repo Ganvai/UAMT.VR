@@ -50,9 +50,9 @@ _vlsTargetPos set [2,0];
 
 _firezoneCheck = false;
 
-{	
-	_fireZoneCheck = _vlsTargetPos inArea _x;
-}forEach getMissionConfigValue "vlsNoFireZones";
+{
+	if (_pos inArea _x) exitWith {_fireZoneCheck = true};
+} forEach (getMissionConfigValue "vlsNoFireZones");
 
 if (_fireZoneCheck) exitWith {
 	cutText ["<t color='#ff0000' size='2' shadow = '2'>Coordinates for Cruise Missile Strike are in No Fire Zone!</t>", "PLAIN", 2, true, true];
