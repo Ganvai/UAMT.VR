@@ -4,14 +4,14 @@
  	Description:	
 	get values from CfgFactionEquipment + CfgLoadouts, create Loadout-Array and return it
 	
- 	Paramameters:	
+ 	Parameters:
 		_this select 0: unitLoadout	(STRING) -> Name of Loadout; -> "loadout" variable in player init = Loadout Class in CfgLoadouts		
 		
 	Return values:
 		loadout (ARRAY) -> Format is unitLoadoutArray -> https://community.bistudio.com/wiki/Unit_Loadout_Array	
 	
 	example:
-	_loadoutArray = ["rifleman"] call UAMT_fnc_loadoutCreate;
+	_loadoutArray = ["rifleman"] call UAMTlo_fnc_loadoutCreate;
 	
 */
 params ["_unitLoadOut"]; // DefaultLoadout
@@ -75,7 +75,7 @@ if (_vest isEqualType "") then {
 // Handle Backpacks and Longrange Items
 // TFAR -> replace existing backpack with radio-backpack
 if (isClass(configFile >> "cfgPatches" >> "task_force_radio")) then {
-	_tfarBackpack = ([missionConfigFile >> "CfgLoadouts"  >> _unitLoadOut, "longRangeTFAR", ""] call BIS_fnc_returnConfigEntry);
+	private _tfarBackpack = ([missionConfigFile >> "CfgLoadouts"  >> _unitLoadOut, "longRangeTFAR", ""] call BIS_fnc_returnConfigEntry);
 
 	if (_tfarBackpack != "") then {
 		_pack = _tfarBackpack;
@@ -90,7 +90,10 @@ if (_pack != "") then {
 
 	// If ACRE is loaded the ACRE longrange is added to the backpack items array
 	if (isClass(configFile >> "cfgPatches" >> "acre_main")) then {
-		_itemsPack pushback ([_unitLoadOut,"longRangeACRE",[]] call UAMTlo_fnc_loadoutGetValue);
+		private _acreLongRange = [missionConfigFile >> "CfgLoadouts" >> _unitLoadOut, "longRangeACRE", ""] call BIS_fnc_returnConfigEntry;
+		if (_acreLongRange != "") then {
+			_itemsPack pushBack [_acreLongRange, 1];
+		};
 	};
 
 	_packArr = [_pack, _itemsPack];
@@ -110,7 +113,6 @@ if (isClass(configFile >> "cfgPatches" >> "acre_main")) then {
 	_radio = ([missionConfigFile >> "CfgLoadouts" >> _unitLoadOut, "radioACRE", ""] call BIS_fnc_returnConfigEntry);
 };
 
-// check inventory-container space at this point ??
 
 // https://community.bistudio.com/wiki/Unit_Loadout_Array
 private _newLoadout = [[
@@ -127,7 +129,7 @@ private _newLoadout = [[
 
 
 //------------------------------------------------------------------
-// debug stuff below this line -> delete
+// debug stuff below this line -> Left for when needed in Testing
 //------------------------------------------------------------------
 
 //copytoclipboard str _personal;
