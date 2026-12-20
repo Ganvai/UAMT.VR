@@ -46,7 +46,7 @@ if (getMissionConfigValue "cFcivil" == "true") then {
 				};
 			}];
 		};
-	}] call CBA_fnc_addClassEventHandler;
+	}, true, [], true] call CBA_fnc_addClassEventHandler;
 };
 
 if (getMissionConfigValue "cFfriendlies" == "true") then {
@@ -86,5 +86,5 @@ if (getMissionConfigValue "cFfriendlies" == "true") then {
 				};
 			}];
 		};
-	}] call CBA_fnc_addClassEventHandler;
+	}, true, [], true] call CBA_fnc_addClassEventHandler;
 };
