@@ -51,7 +51,7 @@ _vlsTargetPos set [2,0];
 _firezoneCheck = false;
 
 {
-	if (_pos inArea _x) exitWith {_fireZoneCheck = true};
+	if (_vlsTargetPos inArea _x) exitWith {_fireZoneCheck = true};
 } forEach (getMissionConfigValue "vlsNoFireZones");
 
 if (_fireZoneCheck) exitWith {

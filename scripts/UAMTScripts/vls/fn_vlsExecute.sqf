@@ -1,7 +1,5 @@
 if (!isServer) exitWith {};
 
-missionNameSpace setVariable ["vlsStatus",2,true];
-
 params ["_targetPos","_side","_ammoID","_player",["_createMarker",true]];
 
 private _ok = false;

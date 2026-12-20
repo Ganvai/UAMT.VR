@@ -9,7 +9,7 @@ if (_vlsTargetPos isEqualTo [0,0,0]) exitWith{
 _firezoneCheck = false;
 
 {
-	if (_pos inArea _x) exitWith {_fireZoneCheck = true};
+	if (_vlsTargetPos inArea _x) exitWith {_fireZoneCheck = true};
 } forEach (getMissionConfigValue "vlsNoFireZones");
 
 if (_fireZoneCheck) exitWith {
