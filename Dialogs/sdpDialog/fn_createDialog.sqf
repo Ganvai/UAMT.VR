@@ -1,6 +1,6 @@
 disableSerialization;
 
-// Create the Supply Point dialog
+// Create the Supply Drop dialog
 _groupArr = [];
 _allRoles = [];
 
