@@ -82,11 +82,6 @@ if (isNull (missionNameSpace getVariable ["vlsMissile",objNull])) exitWith {
 	_vlsObj setVehicleReceiveRemoteTargets false;
 	deleteVehicle _target;
 	deleteMarker _vlsMrk;
-	if (_ammoID == 1) then {
-		missionNameSpace setVariable ["vlsClusterRounds",(missionNameSpace getVariable "vlsClusterRounds") + 1,true];
-	} else {
-		missionNameSpace setVariable ["vlsHERounds",(missionNameSpace getVariable "vlsHERounds") + 1,true];
-	};
 	missionNameSpace setVariable ["vlsStatus",0,true];
 };
 
