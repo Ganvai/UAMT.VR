@@ -278,7 +278,7 @@ if (canMove _plane) then {
 	}
 	else {
 	
-		missionNameSpace setVariable ["casStatus",0,true];
+		missionNameSpace setVariable ["casStatus",4,true];
 
 		["Be advised: Aircraft is bingo ammo and RTB. No more CAS Strikes available.","msg_CASLastCAS",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	};
@@ -297,9 +297,9 @@ else {
 
 		sleep _cooldown;
 
-		["Be advised: New CAS is available.","msg_CASAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
-
 		missionNameSpace setVariable ["casStatus",0,true];
+
+		["Be advised: New CAS is available.","msg_CASAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	}
 	else {
 
