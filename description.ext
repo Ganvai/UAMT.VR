@@ -251,7 +251,12 @@ class CfgSounds
 		sound[] = {"sounds\UAMTSounds\cas\msg_CASReroute.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
-	
+
+	class msg_CASRerouteNewCas {
+		name = "msg_CASRerouteNewCas";										// how the sound is referred to in the editor
+		sound[] = {"sounds\UAMTSounds\cas\msg_CASRerouteNewCas.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
+	};
 	//--------------------------------------------------------------------------
 	// HFS Messages
 	//--------------------------------------------------------------------------

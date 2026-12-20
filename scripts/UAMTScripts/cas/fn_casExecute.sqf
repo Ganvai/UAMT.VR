@@ -217,7 +217,11 @@ if (!canMove _plane) exitWith {
 		_cooldown = getMissionConfigValue "casCooldown" + getMissionConfigValue "casPenalty";
 
 		missionNameSpace setVariable ["casStatus",3,true];
-		
+
+		// Tell the players that a replacement aircraft is being prepared
+		_cooldownMike = ceil (_cooldown / 60);
+		[format ["We will reroute a new CAS Element into your airspace. ETA: %1 mike.",_cooldownMike],"msg_CASRerouteNewCas",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+
 		sleep _cooldown;
 		
 		missionNameSpace setVariable ["casStatus",0,true];
@@ -286,7 +290,11 @@ else {
 		_cooldown = getMissionConfigValue "casCooldown" + getMissionConfigValue "casPenalty";
 
 		missionNameSpace setVariable ["casStatus",3,true];
-		
+
+		// Tell the players that a replacement aircraft is being prepared
+		_cooldownMike = ceil (_cooldown / 60);
+		[format ["We will reroute a new CAS Element into your airspace. ETA: %1 mike.",_cooldownMike],"msg_CASRerouteNewCas",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+
 		sleep _cooldown;
 
 		["Be advised: New CAS is available.","msg_CASAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
