@@ -39,6 +39,7 @@
 // 
 // _UAMT Bool (Optional, default false) - Needed for call via sdpDialog. Should always be false when you use it in a script
 //
+// _player PLAYER OBJ (OPtional, default objNull) - Used for Error Message if this is a UAMT call
 //-----------------------------------------------------------------------------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------------------------------------------------------------------------
 if (!isServer) exitWith {};
@@ -57,8 +58,8 @@ if (_UAMT) then {
 };
 if (!_ok) exitWith {["Another Supply Drop is currently not possible. Reasons: Another call in progress or no more Supply Drops available.", "Error"] remoteExec ["BIS_fnc_guiMessage",_player];};
 
-_supplyDropCount = missionNameSpace getVariable ["supplyDropCount",0];
-missionNameSpace setVariable ["supplyDropCount",(_supplyDropCount + 1),true];
+_supplyDropCount = (missionNameSpace getVariable ["supplyDropCount",0]) + 1;
+missionNameSpace setVariable ["supplyDropCount",_supplyDropCount,true];
 
 // Create Markers
 if (_createMarker) then {
@@ -104,12 +105,18 @@ _Pilot MoveTo _deliveryPos;
 _supplyDropVehicle flyInHeight 150;
 
 //Send Audio Messages
-if (_audio) then {
-	if (_customAudio) then {
-		["Coordinates recieved. Supply Drop is on the way.",_radioName,"msg_supplyDropConfirm",_side] remoteExec ["UAMT_fnc_quickMsg",2];	
-	}
-	else {
-		["Coordinates recieved. Supply Drop is on the way.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];	
+
+if (_UAMT) then {
+	["Coordinates recieved. Supply Drop is on the way." ,"msg_supplyDropConfirm",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+}
+else {
+	if (_audio) then {
+		if (_customAudio) then {
+			["Coordinates recieved. Supply Drop is on the way.",_radioName,"msg_supplyDropConfirm",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+		}
+		else {
+			["Coordinates recieved. Supply Drop is on the way.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+		};
 	};
 };
 
@@ -124,13 +131,18 @@ if (not canMove _supplyDropVehicle) exitWith {
 	_supplyDropVehicle setDamage 1;
 	
 	// Send Audio Message
-	if (_audio) then {
-		if (_customAudio) then {
-			["Supply Helicopter was destroyed before it could reach the dropzone.",_radioName,"msg_SupplyDropDestroyedBefore",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		}
-		else {
-			["Supply Helicopter was destroyed before it could reach the dropzone.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		};		
+	if (_UAMT) then {
+		["Supply Helicopter was destroyed before it could reach the dropzone." ,"msg_SupplyDropDestroyedBefore",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+	}
+	else {
+		if (_audio) then {
+			if (_customAudio) then {
+				["Supply Helicopter was destroyed before it could reach the dropzone.",_radioName,"msg_SupplyDropDestroyedBefore",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+			}
+			else {
+				["Supply Helicopter was destroyed before it could reach the dropzone.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+			};
+		};
 	};
 	
 	//If sdpDialog function handle respawn
@@ -145,20 +157,14 @@ if (not canMove _supplyDropVehicle) exitWith {
 			_cooldown = (getMissionConfigValue "supplyDropDelay") + (getMissionConfigValue "supplyDropDelayPenalty");
 			
 			// Audio Message for respawn time
-			if (_audio) then {
+			_coolDownMike = ceil (_cooldown / 60);
 
-				_coolDownMike = ceil (_cooldown / 60);
+			_msg = format ["We are preparing a new Supply Drop. Available in: %1 Mike.",_coolDownMike];
 
-				_msg = format ["We are preparing a new Supply Drop. Available in: %1 Mike.",_coolDownMike];
+			sleep 3;
 
-				sleep 3;
-
-				if (_customAudio) then {
-					[_msg,_radioName,"msg_supplyDropPrepare",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-				}
-				else {
-					[_msg,_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-				};
+			if (_UAMT) then {
+				[_msg ,"msg_supplyDropPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 			};
 
 			// wait for respawn
@@ -168,13 +174,8 @@ if (not canMove _supplyDropVehicle) exitWith {
 			missionNameSpace setVariable ["supplyDropStatus",0,true];
 			
 			// Send Audio Message
-			if (_audio) then {
-				if (_customAudio) then {
-					["All Elements, be advised: New Supply Drop is available.",_radioName,"msg_supplyDropAvailable",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-				}
-				else {
-					["All Elements, be advised: New Supply Drop is available.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-				};
+			if (_UAMT) then {
+				["All Elements, be advised: New Supply Drop is available." ,"msg_supplyDropAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 			};
 		}
 		else {
@@ -182,15 +183,9 @@ if (not canMove _supplyDropVehicle) exitWith {
 
 			// Make Dialog accessible
 			missionNameSpace setVariable ["supplyDropStatus",0,true];
-
-			if (_audio) then {
-				if (_customAudio) then {
-					["This was the last Supply Drop available. We can't send anymore.",_radioName,"msg_supplyDropLast",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-				}
-				else {
-					["This was the last Supply Drop available. We can't send anymore.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-				};
-			};
+			if (_UAMT) then {
+				["This was the last Supply Drop available. We can't send anymore." ,"msg_supplyDropLast",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+			}:
 		};
 	};
 };
@@ -201,13 +196,17 @@ _Pilot MoveTo _supplyDropDeSpawn;
 // Create box and Chute and make it fall
 _Box = CreateVehicle ["B_CargoNet_01_ammo_F", [0,0,0], [], 0, "NONE"];
 _Box disableCollisionWith _supplyDropVehicle;
-
-if (_audio) then {
-	if (_customAudio) then {
-		["All Units: Supply Drop is out. Helicopter is RTB.",_radioName,"msg_supplyDropOut",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["All Units: Supply Drop is out. Helicopter is RTB.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+if (_UAMT) then {
+	["All Units: Supply Drop is out. Helicopter is RTB." ,"msg_supplyDropOut",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+}
+else {
+	if (_audio) then {
+		if (_customAudio) then {
+			["All Units: Supply Drop is out. Helicopter is RTB.",_radioName,"msg_supplyDropOut",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+		}
+		else {
+			["All Units: Supply Drop is out. Helicopter is RTB.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+		};
 	};
 };
 
@@ -270,13 +269,18 @@ if (not canMove _supplyDropVehicle) exitWith {
 	deleteVehicleCrew _supplyDropVehicle;
 	_supplyDropVehicle setDamage 1;
 
-	if (_audio) then {
-		if (_customAudio) then {
-			["All Elements, be advised: Supply Drop was destroyed on its way back to base.",_radioName,"msg_supplyDropDestroyedBase",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		}
-		else {
-			["All Elements, be advised: Supply Drop was destroyed on its way back to base.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-		};	
+	if (_UAMT) then {
+		["All Elements, be advised: Supply Drop was destroyed on its way back to base." ,"msg_supplyDropDestroyedBase",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+	}
+	else {
+		if (_audio) then {
+			if (_customAudio) then {
+				["All Elements, be advised: Supply Drop was destroyed on its way back to base.",_radioName,"msg_supplyDropDestroyedBase",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+			}
+			else {
+				["All Elements, be advised: Supply Drop was destroyed on its way back to base.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+			};
+		};
 	};
 	
 	if (_UAMT) then {
@@ -295,13 +299,8 @@ if (not canMove _supplyDropVehicle) exitWith {
 
 				_msg = format ["We are preparing a new Supply Drop. Available in: %1 Mike.",_coolDownMike];
 
-				sleep 3;
-
-				if (_customAudio) then {
-					[_msg,_radioName,"msg_supplyDropPrepare",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-				}
-				else {
-					[_msg,_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+				if (_UAMT) then {
+					[_msg ,"msg_supplyDropPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 				};
 			};
 			
@@ -310,14 +309,9 @@ if (not canMove _supplyDropVehicle) exitWith {
 			
 			// Respawn done. Make Dialog available again
 			missionNameSpace setVariable ["supplyDropStatus",0,true];
-			
-			if (_audio) then {
-				if (_customAudio) then {
-					["All Elements, be advised: New Supply Drop is available.",_radioName,"msg_supplyDropAvailable",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-				}
-				else {
-					["All Elements, be advised: New Supply Drop is available.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-				};
+
+			if (_UAMT) then {
+				["All Elements, be advised: New Supply Drop is available." ,"msg_supplyDropAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 			};
 		}
 		else {
@@ -325,13 +319,8 @@ if (not canMove _supplyDropVehicle) exitWith {
 			
 			missionNameSpace setVariable ["supplyDropStatus",0,true];
 
-			if (_audio) then {
-				if (_customAudio) then {
-					["This was the last Supply Drop available. We can't send anymore.",_radioName,"msg_supplyDropLast",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-				}
-				else {
-					["This was the last Supply Drop available. We can't send anymore.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-				};
+			if (_UAMT) then {
+				["This was the last Supply Drop available. We can't send anymore." ,"msg_supplyDropLast",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 			};
 		};
 	};
@@ -341,12 +330,17 @@ if (not canMove _supplyDropVehicle) exitWith {
 DeleteVehicleCrew _supplyDropVehicle;
 DeleteVehicle _supplyDropVehicle;
 
-if (_audio) then {
-	if (_customAudio) then {
-		["All Units: Supply Helicopter is back at Base.",_radioName,"msg_supplyDropBack",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["All Units: Supply Helicopter is back at Base.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+if (_UAMT) then {
+	["All Units: Supply Helicopter is back at Base." ,"msg_supplyDropBack",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
+}
+else {
+	if (_audio) then {
+		if (_customAudio) then {
+			["All Units: Supply Helicopter is back at Base.",_radioName,"msg_supplyDropBack",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+		}
+		else {
+			["All Units: Supply Helicopter is back at Base.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+		};
 	};
 };
 
@@ -367,13 +361,8 @@ if (_UAMT) then {
 
 			_msg = format ["We are preparing a new Supply Drop. Available in: %1 Mike.",_coolDownMike];
 
-			sleep 3;
-
-			if (_customAudio) then {
-				[_msg,_radioName,"msg_supplyDropPrepare",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			}
-			else {
-				[_msg,_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+			if (_UAMT) then {
+				[_msg ,"msg_supplyDropPrepare",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 			};
 		};
 
@@ -383,26 +372,16 @@ if (_UAMT) then {
 		// Make dialog available again
 		missionNameSpace setVariable ["supplyDropStatus",0,true];
 		
-		if (_audio) then {
-			if (_customAudio) then {
-				["All Elements, be advised: New Supply Drop is available.",_radioName,"msg_supplyDropAvailable",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			}
-			else {
-				["All Elements, be advised: New Supply Drop is available.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			};
+		if (_UAMT) then {
+			["All Elements, be advised: New Supply Drop is available." ,"msg_supplyDropAvailable",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 		};
 	}
 	else {
 		// If this was the last supply drop
 		missionNameSpace setVariable ["supplyDropStatus",0,true];
 
-		if (_audio) then {
-			if (_customAudio) then {
-				["This was the last Supply Drop available. We can't send anymore.",_radioName,"msg_supplyDropLast",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			}
-			else {
-				["This was the last Supply Drop available. We can't send anymore.",_radioName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-			};
+		if (_UAMT) then {
+			["This was the last Supply Drop available. We can't send anymore." ,"msg_supplyDropLast",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 		};
 	};
 };
