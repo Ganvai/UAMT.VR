@@ -126,9 +126,12 @@ waitUntil{!isNull(player)};
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 private _playerLoadout = player getVariable ["loadout","DefaultLoadout"];
+player setVariable ["loadout",_playerLoadout,true];
 
 private _loadoutArr = [_playerLoadout] call UAMTlo_fnc_loadoutCreate;
 [player,_loadoutArr] spawn UAMTlo_fnc_loadoutApply;
+
+
 
 //------------------------------------------------------------------
 //------------------------------------------------------------------
