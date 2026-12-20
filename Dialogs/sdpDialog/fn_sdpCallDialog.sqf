@@ -22,7 +22,6 @@ if (_sdpTargetPos isEqualTo [0,0,0]) exitWith{
 	["No Target position set!", "Error"] call BIS_fnc_guiMessage;
 };
 
-_result = false;
 private _result = ["You are calling a Supply Drop to the designated Coordinates. Do you confirm?", "Confirm Supply Drop?", true, true] call BIS_fnc_guiMessage;
 
 if (!_result) exitWith {};

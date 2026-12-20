@@ -26,49 +26,49 @@ class CfgSounds
 	
 	class msg_supplyDropConfirm {
 		name = "msg_supplyDropConfirm";										// how the sound is referred to in the editor
-		sound[] = {"sounds\UAMTSounds\msg_supplyDropConfirm.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		sound[] = {"sounds\UAMTSounds\sdp\msg_supplyDropConfirm.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};	
 
 	class msg_supplyDropOut {
 		name = "msg_supplyDropOut";										// how the sound is referred to in the editor
-		sound[] = {"sounds\UAMTSounds\msg_supplyDropOut.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		sound[] = {"sounds\UAMTSounds\sdp\msg_supplyDropOut.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
 
 	class msg_supplyDropAvailable {
 		name = "msg_supplyDropAvailable";										// how the sound is referred to in the editor
-		sound[] = {"sounds\UAMTSounds\msg_supplyDropAvailable.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		sound[] = {"sounds\UAMTSounds\sdp\msg_supplyDropAvailable.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
 
 	class msg_supplyDropLast {
 		name = "msg_supplyDropLast";										// how the sound is referred to in the editor
-		sound[] = {"sounds\UAMTSounds\msg_supplyDropLast.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		sound[] = {"sounds\UAMTSounds\sdp\msg_supplyDropLast.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
 
 	class msg_supplyDropPrepare {
 		name = "msg_supplyDropPrepare";										// how the sound is referred to in the editor
-		sound[] = {"sounds\UAMTSounds\msg_supplyDropPrepare.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		sound[] = {"sounds\UAMTSounds\sdp\msg_supplyDropPrepare.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
 
 	class msg_SupplyDropDestroyedBefore {
 		name = "msg_SupplyDropDestroyedBefore";										// how the sound is referred to in the editor
-		sound[] = {"sounds\UAMTSounds\msg_SupplyDropDestroyedBefore.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		sound[] = {"sounds\UAMTSounds\sdp\msg_SupplyDropDestroyedBefore.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
 	
 	class msg_supplyDropDestroyedBase {
 		name = "msg_supplyDropDestroyedBase";										// how the sound is referred to in the editor
-		sound[] = {"sounds\UAMTSounds\msg_supplyDropDestroyedBase.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		sound[] = {"sounds\UAMTSounds\sdp\msg_supplyDropDestroyedBase.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
 
 	class msg_supplyDropBack {
 		name = "msg_supplyDropBack";										// how the sound is referred to in the editor
-		sound[] = {"sounds\UAMTSounds\msg_supplyDropBack.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		sound[] = {"sounds\UAMTSounds\sdp\msg_supplyDropBack.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
 	

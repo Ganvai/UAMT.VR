@@ -3,12 +3,15 @@
 //
 //							Supply Drop
 //
-// Spawns a helicopter in the configured distance, lets them fly over the position
-// and drop a crate with Supplies. The Supplies can have the UAMT Supply Point
-// function OR can be an Array of Items
+// Spawns a helicopter in the configured distance, lets it fly over the position
+// and drop a crate with supplies. The supplies are given as an array of items.
+// The function only runs on the server.
 //
 // CALL:
-// [_deliveryPos,_dir, _heliClass, _pilotClass, _spawnDistance,_side,_createMarker,_customLoad,_damage,_audio,_UAMT]call UAMT_fnc_supplyDrop;
+// [_deliveryPos,_dir,_heliClass,_pilotClass,_spawnDistance,_inventory,_side,_createMarker,_damage,_audio,_customAudio,_radioName,_UAMT,_player] call UAMT_fnc_supplyDrop;
+//
+// EXAMPLE (from a script on the server):
+// [getPos myTrigger,90,"B_Heli_Transport_03_unarmed_F","B_Helipilot_F",1500,[["FirstAidKit","SmokeShellGreen"],[5,2]]] spawn UAMT_fnc_supplyDrop;
 //
 // PARAMETERS:
 // _deliveryPos ARRAY - Position ARRAY in AGL or ASL - Supply Drop will be dropped here
@@ -23,7 +26,8 @@
 //
 // _spawnDistance NUMBER - Distance to _deliveryPos where the heli will spawn
 //
-// _inventory ARRAY - Multidimensional Array [[itemClass,Amount],[itemClass,Amount]];
+// _inventory ARRAY - Two arrays: [[itemClass1,itemClass2],[amount1,amount2]]
+//							Example: [["FirstAidKit","SmokeShellGreen"],[5,2]]
 //
 // _side (Optional, default WEST) - Side of spawned helicopter -> Also used for Audio Messages Coloring
 //
@@ -31,15 +35,16 @@
 //
 // _damage BOOL (Optional, default false) - If Helicopter can be damaged
 //
-// _audio BOOL (Optional, default false) - Sends Audiomessages about status of Helicopter -> Only works in full UAMT context
+// _audio BOOL (Optional, default false) - Sends Audiomessages about status of Helicopter
 //
-// _customAudio BOOL (Optional, default false) - Plays the custom Audio messages from UAMT -> Only works in full UAMT contexts
+// _customAudio BOOL (Optional, default false) - Plays the custom Audio messages from UAMT instead of the standard radio sound
 //
 // _radioName STRING (Optional, default "TOC") - Name of the sender of the messages. Only needed if _audio is true.
-// 
-// _UAMT Bool (Optional, default false) - Needed for call via sdpDialog. Should always be false when you use it in a script
 //
-// _player PLAYER OBJ (OPtional, default objNull) - Used for Error Message if this is a UAMT call
+// _UAMT BOOL (Optional, default false) - Needed for call via sdpDialog (status, counter, cooldown and messages via supportMessage).
+//							Should always be false when you use it in a script
+//
+// _player OBJECT (Optional, default objNull) - Player who gets the error message if the Supply Drop is not possible. Only used with _UAMT = true.
 //-----------------------------------------------------------------------------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------------------------------------------------------------------------
 if (!isServer) exitWith {};
@@ -58,7 +63,7 @@ if (_UAMT) then {
 };
 if (!_ok) exitWith {["Another Supply Drop is currently not possible. Reasons: Another call in progress or no more Supply Drops available.", "Error"] remoteExec ["BIS_fnc_guiMessage",_player];};
 
-_supplyDropCount = (missionNameSpace getVariable ["supplyDropCount",0]) + 1;
+private _supplyDropCount = (missionNameSpace getVariable ["supplyDropCount",0]) + 1;
 missionNameSpace setVariable ["supplyDropCount",_supplyDropCount,true];
 
 // Create Markers
@@ -73,25 +78,21 @@ if (_createMarker) then {
 };
 
 //Private Variables needed in the Script
-_pos = [0,0,0];
-_SignalClass = "SmokeShellGreen";
-_ChuteClass = "B_Parachute_02_F";
+private _SignalClass = "SmokeShellGreen";
+private _ChuteClass = "B_Parachute_02_F";
 
 //Calculate Coordinates for Spawn and Despawn with Approach Vektor Position
-_supplyDropSpawn =  _deliveryPos getPos [_spawnDistance, _dir];
-_supplyDropDeSpawn =  _deliveryPos getPos [_spawnDistance, _dir + 180];
-
-// Whether it'll have a smoke grenade or a chemlight for signal
-if ((dayTime > 04.30) and (dayTime < 19.30)) then {_SignalClass = "SmokeShellGreen"};
+private _supplyDropSpawn =  _deliveryPos getPos [_spawnDistance, _dir];
+private _supplyDropDeSpawn =  _deliveryPos getPos [_spawnDistance, _dir + 180];
 
 // Spawning the Vehicle
-_supplyDropVehicle = createVehicle [_heliClass, _supplyDropSpawn, [], 0, "FLY"];
+private _supplyDropVehicle = createVehicle [_heliClass, _supplyDropSpawn, [], 0, "FLY"];
 _supplyDropVehicle setPos [(getpos _supplyDropVehicle # 0),(getpos _supplyDropVehicle # 1), 150];
 _supplyDropVehicle setDir (_dir + 180);
 _supplyDropVehicle AllowDamage _damage;
 
 // Spawning the Pilot
-_Pilot = CreateAgent [_pilotClass, [0,0,0], [], 0, "NONE"];
+private _Pilot = CreateAgent [_pilotClass, [0,0,0], [], 0, "NONE"];
 _Pilot MoveInDriver _supplyDropVehicle;
 _Pilot setRank "SERGEANT";
 _Pilot SetBehaviour "CARELESS";
@@ -324,7 +325,7 @@ else {
 	};
 };
 
-// If function was called from spdDialog
+// If function was called from sdpDialog
 if (_UAMT) then {
 	if ((missionNameSpace getVariable ["supplyDropCount",0]) < (getMissionConfigValue "supplyDropMax")) then {
 		// If there are still Supply Drops available
