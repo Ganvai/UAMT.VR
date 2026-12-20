@@ -213,7 +213,10 @@ if (!canMove _plane) exitWith {
 
 	if (_createMarker) then {deleteMarker _mrkName;deleteMarker _mrkDirName;};
 
-	if (getMissionConfigValue "casPenalty" > 0 ) then {
+	// Replacement is only sent if the aircraft was lost AND strikes are left (runs were deducted when this strike started)
+	_runsLeft = (missionNameSpace getVariable ["casMGruns",0]) > 0 || (missionNameSpace getVariable ["casMisRuns",0]) > 0 || (missionNameSpace getVariable ["casBombRuns",0]) > 0;
+
+	if (getMissionConfigValue "casPenalty" > 0 && _runsLeft) then {
 		_cooldown = getMissionConfigValue "casCooldown" + getMissionConfigValue "casPenalty";
 
 		missionNameSpace setVariable ["casStatus",3,true];
@@ -286,7 +289,10 @@ if (canMove _plane) then {
 else {
 	["All Units be advised: CAS Element was lost on extraction.","msg_CASLostExtract",_side,_player] remoteExec ["UAMT_fnc_supportMessage",2];
 	
-	if (getMissionConfigValue "casPenalty" > 0 ) then {
+	// Replacement is only sent if the aircraft was lost AND strikes are left (runs were deducted when this strike started)
+	_runsLeft = (missionNameSpace getVariable ["casMGruns",0]) > 0 || (missionNameSpace getVariable ["casMisRuns",0]) > 0 || (missionNameSpace getVariable ["casBombRuns",0]) > 0;
+
+	if (getMissionConfigValue "casPenalty" > 0 && _runsLeft) then {
 		_cooldown = getMissionConfigValue "casCooldown" + getMissionConfigValue "casPenalty";
 
 		missionNameSpace setVariable ["casStatus",3,true];

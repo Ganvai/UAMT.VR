@@ -2,7 +2,7 @@ if (missionNameSpace getVariable ["casStatus",0] > 1) exitWith {
 	switch (missionNameSpace getVariable ["casStatus",0]) do {
 		case 2 : {["CAS not available. CAS strike in progress", "Error"] spawn BIS_fnc_guiMessage;};
 		case 3 : {["CAS not available. Rerouting plane for new strike.", "Error"] spawn BIS_fnc_guiMessage;};
-		case 4 : {["CAS not available. All ressources depleted.", "Error"] spawn BIS_fnc_guiMessage;};
+		case 4 : {["CAS not available. All resources depleted.", "Error"] spawn BIS_fnc_guiMessage;};
 	};
 };
 
