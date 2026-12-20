@@ -36,10 +36,20 @@ if !(_cfgEntry isEqualType []) exitWith { _ret };
 	// Check if entry is a string and its not empty
 	if (_x isEqualType "") then {
 
-		if (_x in _cfgNames) then {
-			// Get the Entry from CfgFactionEquipment
+		private _cfgPath = missionConfigFile >> "CfgFactionEquipment" >> _x;
+
+		if (isArray _cfgPath || {isText _cfgPath}) then {
+			// Placeholder from CfgFactionEquipment: a list of items or a single class name
 			private _cfgFaction = ([missionConfigFile >> "CfgFactionEquipment", _x, _default] call BIS_fnc_returnConfigEntry);
-			_ret append _cfgFaction;
+
+			if (_cfgFaction isEqualType []) then {
+				_ret append _cfgFaction;
+			}
+			else {
+				if (_cfgFaction != "") then {
+					_ret pushBack _cfgFaction;
+				};
+			};
 		}
 		else {
 			// _x is a String that is not "" and not in CfgFactionEquipment so it must be a regular Item-Class
@@ -49,7 +59,7 @@ if !(_cfgEntry isEqualType []) exitWith { _ret };
 			};
 		};
 	};
-	
+
 	// entry is array -> add it
 	if (_x isEqualType []) then {
 		_ret pushBack _x;
