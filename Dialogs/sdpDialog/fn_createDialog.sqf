@@ -1,8 +1,5 @@
 disableSerialization;
 
-// Get all items with fitting roles and config elements
-_itemHM = call sdpDialog_fnc_getAllItems;
-
 // Create the Supply Point dialog
 _groupArr = [];
 _allRoles = [];
@@ -15,6 +12,7 @@ _allRoles = [];
 uiNamespace setVariable ["sdpGroups",_groupArr];
 uiNamespace setVariable ["sdpRoles",_allRoles];
 
+// Get all items with fitting roles and config elements
 _itemHM = [_allRoles] call sdpDialog_fnc_getAllItems;
 
 _display = createDialog ["sdpInventoryDialog"];

@@ -55,8 +55,8 @@ class CfgSounds
 	};
 
 	class msg_SupplyDropDestroyedBefore {
-		name = "msg_SupplyDropDestroyedBefore";										// how the sound is referred to in the editor
-		sound[] = {"sounds\UAMTSounds\sdp\msg_SupplyDropDestroyedBefore.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		name = "msg_supplyDropDestroyedBefore";										// how the sound is referred to in the editor
+		sound[] = {"sounds\UAMTSounds\sdp\msg_supplyDropDestroyedBefore.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
 	
