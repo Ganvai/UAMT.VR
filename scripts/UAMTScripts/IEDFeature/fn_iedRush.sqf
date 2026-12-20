@@ -14,7 +14,7 @@
 // IED triggers (hit in the body, inventory opened).
 //
 // Attributes:
-// _unit   : <OBJECT> Unit rigged with UAMT_fnc_iedUnit
+// _unit   : <OBJECT> Unit rigged with UAMTied_fnc_iedUnit
 // _target : <OBJECT> Enemy that triggered the rush
 //
 // [_unit,_target] spawn UAMTied_fnc_iedRush;

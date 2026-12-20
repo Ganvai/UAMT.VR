@@ -21,7 +21,8 @@
 //
 // [this,0] call UAMTied_fnc_vehicleIED;
 //
-// Is compatible with the random IED Feature
+// Is compatible with the random IED Feature but it will also work with the random IED Features
+// disabled
 //---------------------------------------------------------------------------------------
 //---------------------------------------------------------------------------------------
 params ["_vehicle",["_bombType",0]];

@@ -785,7 +785,7 @@ if (getMissionConfigValue "rVifFeature" == "true" || {getMissionConfigValue "rif
 		params ["_unit", "_container1", "_container2"];
 
 		{
-			// Rigged vehicle (bomb type is stored at the vehicle by UAMT_fnc_vehicleIED)
+			// Rigged vehicle (bomb type is stored at the vehicle by UAMTied_fnc_vehicleIED)
 			if (_x getVariable ["iedTrapped",false]) then {
 				[_x,_x getVariable ["iedBombType",0]] remoteExec ["UAMTied_fnc_vehicleIEDBlowUp",2];
 			};
