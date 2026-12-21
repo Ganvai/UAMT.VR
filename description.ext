@@ -725,4 +725,13 @@ class CfgFunctions
 			class vlsScripted {};
 		};
 	};
+
+	class UAMTafb
+	{
+		tag = "UAMTafb";
+		class UAMTafbFunctions {
+			file = "scripts\UAMTScripts\AmbienceScripts";
+			class ambientFlyByExecute{};
+		};
+	};
 };

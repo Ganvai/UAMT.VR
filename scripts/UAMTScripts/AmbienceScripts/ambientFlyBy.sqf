@@ -34,7 +34,7 @@ while {true} do {
 	// Only living players (no Headless Clients). If nobody is there, wait for the next round.
 	private _players = (allPlayers - entities "HeadlessClient_F") select {alive _x};
 
-	if (_players isEqualTo []) then {
+	if (count _players > 0) then {
 		private _targetPos = position (selectRandom _players);
 
 		private _vehicle = selectRandom _vehicles;
