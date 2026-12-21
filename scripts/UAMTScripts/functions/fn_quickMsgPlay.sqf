@@ -6,8 +6,10 @@
 // Showing a text message on the screen and optional playing sound.
 // Meant to be used with remoteExec to send formated Messages to all Players quickly. This is so the HTML formatted text is not filtered in Multiplayer!
 //
-// IMPORTANT: If you want to avoid overlapping audio messages use UAMT_fnc_quickMessage with QMqueue parameter 'true'. This will add all 
+// IMPORTANT: If you want to avoid overlapping audio messages use UAMT_fnc_quickMsg with QMqueue parameter 'true'. This will add all
 // quick messages to a queue and play them one after another with a short break to avoid audio clusterfucks
+//
+// Plays only on the machine it is called on. To show a message to all players use: [...] remoteExec ["UAMT_fnc_quickMsgPlay"];
 //
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 //

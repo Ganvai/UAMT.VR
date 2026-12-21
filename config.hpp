@@ -248,7 +248,7 @@ insCarVeh[] = {"insCar_1","insCar_2","insCar_3","insCar_4"}; // Array of Cars fo
 // boxes with Ammo, Grenades and so on at a specific Object (can be
 // a container or even a Vehicle).
 //
-// User gets an extensive UI with options to load different kind of crates.
+// User gets an extensive UI with options to load different kinds of crates.
 //
 // Additional Presets can be set in CfgFactionEquipment
 //------------------------------------------------------------------
@@ -444,11 +444,12 @@ artiNoFireZones[] = {noFireZone_1,noFire_2}; 	// No Fire Zones. Artillery can no
 // vlsAiDisabled should be true, if you want the VLS Turret only react
 // on strikes ordered via this function.
 // This will deactivate any AI capabilities for the VLS to automatically
-// fire. 
-// This will also disable the Turret in all UAV Terminals in the 
-// Mission, see the players cannot take control of it. 
+// fire.
+// This will also disable the Turret in all UAV Terminals in the
+// Mission, see the players cannot take control of it.
 // This is the recommended setting, as the Turrets AI has sometimes
 // unforseen behaviour.
+//
 //
 // vlsDelay is meant to be used if you want to simulate the vls platform to
 // not be 'on the map'. If you have a specified compound/ship for the vls
@@ -513,8 +514,8 @@ casStatus = 0;					// The Status manages the accessebility of the function.
 								// 3 : Cooldown -> The Support was executed and is now in Cooldown before it is avialable again
 								// 4 : Not available -> The support is not available until the Missionmaker sets the Status manually to 0
 								//						-> The function will not be shown in the players ace selfinteract menu until its under 4
-								//					vlsStatus = 0;
-								//					publicVariable "vlsStatus";
+								//					casStatus = 0;
+								//					publicVariable "casStatus";
 								//		IF YOU DON'T WANT ANY CAS use casFeature instead!
 								
 casClass = "B_Plane_CAS_01_dynamicLoadout_F";	// Plane that flies the CAS (musst be one of the vanilla CAS vehicle Types
@@ -555,8 +556,8 @@ hfsStatus = 0;					// The Status manages the accessebility of the function.
 								// 3 : Cooldown -> The Support was executed and is now in Cooldown before it is avialable again
 								// 4 : Not available -> The support is not available until the Missionmaker sets the Status manually to 0
 								//						-> The function will not be shown in the players ace selfinteract menu until its under 4
-								//					vlsStatus = 0;
-								//					publicVariable "vlsStatus";
+								//					hfsStatus = 0;
+								//					publicVariable "hfsStatus";
 								//		IF YOU DON'T WANT ANY HFS use hfsFeature instead!
 								
 hfsArray[] = {{"B_Heli_Light_01_dynamicLoadout_F",2,3},{"B_Heli_Attack_01_dynamicLoadout_F",1,5}};	// Array of Helicopters. Multidimensional Array {{"Heli Class",Number spawned Helis,Number Support can be called},{more Elements}}

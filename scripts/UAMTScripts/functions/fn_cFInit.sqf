@@ -30,10 +30,10 @@ if (getMissionConfigValue "cFcivil" == "true") then {
 
 					if (isPlayer _shooter) then {
 					
-					_id = format ["civscriptid%1",_unit];
-					_text = format ["Civilian casualty. Suspected Shooter: %1.", name  _shooter];
-					
-					_mrkr = createMarker [_id,getPosASL _unit];
+					private _id = format ["civscriptid%1",_unit];
+					private _text = format ["Civilian casualty. Suspected Shooter: %1.", name  _shooter];
+
+					private _mrkr = createMarker [_id,getPosASL _unit];
 					_mrkr setMarkerShape "ICON";
 					_mrkr setMarkerType "hd_warning";
 					_mrkr setMarkerText _text;
@@ -70,10 +70,10 @@ if (getMissionConfigValue "cFfriendlies" == "true") then {
 
 				if (isPlayer _shooter) then {
 
-					_id = format ["cFscriptid%1",_unit];
-					_text = format ["Friendly casualty. Suspected Shooter: %1.", name  _shooter];
+					private _id = format ["cFscriptid%1",_unit];
+					private _text = format ["Friendly casualty. Suspected Shooter: %1.", name  _shooter];
 
-					_mrkr = createMarker [_id,getPosASL _unit];
+					private _mrkr = createMarker [_id,getPosASL _unit];
 					_mrkr setMarkerShape "ICON";
 					_mrkr setMarkerType "hd_warning";
 					_mrkr setMarkerText _text;

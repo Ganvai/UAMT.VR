@@ -136,7 +136,7 @@ class insDialogCratePaper
 		{
 			idc = 9910504;
 			y = safeZoneY + safeZoneH * 0.47;
-			text = "Get Backpack back & store Parachute";
+			text = "Get Backpack back & Store Parachute";
 			action = "[] spawn UAMTins_fnc_insDialogDCgetBackpack";
 		};
 		

@@ -4,7 +4,7 @@
 //		Quick Message Function
 //
 // Sending formated Text to the caller and play an optional sound with it.
-// This is the Manager that handles the message queue. To play messages promptly without waiting for a queue set _QMqueue to false or use: UAMT_fnc_quickMessagePlay
+// This is the Manager that handles the message queue. To play messages promptly without waiting for a queue set _QMqueue to false or use: UAMT_fnc_quickMsgPlay
 //
 //--------------------------------------------------------------------------------------------------------------------------
 // PARAMETERS:
