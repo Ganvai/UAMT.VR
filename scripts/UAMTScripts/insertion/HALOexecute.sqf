@@ -1,3 +1,8 @@
+//--------------------------------------------------------------------------------------------------------------------------
+// HALO insertion execution (server only)
+// Started by UAMTins_fnc_insDialogHALOControl. Waits until all players are aboard, flies the aircraft to the approach position
+// and over the drop zone and removes it afterwards. Cancelling is done via insertionCancel (see UAMTins_fnc_insDialogEditCancel).
+//--------------------------------------------------------------------------------------------------------------------------
 if (!isServer) exitWith {};
 
 params ["_haloVeh","_haloVehDoors","_dropPos","_dir","_timeToTransit","_haloCrate",["_side",west],["_intro","none"],["_pilotTalking","true"],["_uamtAudio",false]];
@@ -40,31 +45,34 @@ if (isClass(configFile >> "cfgPatches" >> "BackpackOnChest")) then {
 	_haloCrate addBackpackCargoGlobal [(getMissionConfigValue "insHALOParachutes"), getMissionConfigValue ("insHALOParachutesCount")];
 }
 else {
-	// Add the Function to save the current Backpack and get a parachute
-	[  
-		_haloCrate,  
-		"open HALO Drop Crate",
-		"\a3\missions_f_oldman\data\img\holdactions\holdAction_box_ca.paa",  
-		"\a3\missions_f_oldman\data\img\holdactions\holdAction_box_ca.paa",  
-		"_this distance _target < 4",  
-		"_caller distance _target < 4",  
-		{},  
-		{},  
-		{
-			if (getMissionConfigValue "paperInterface" == "true") then {
-				_display = createDialog ["insDialogCratePaper"];
-			}
-			else {
-				_display = createDialog ["insDialogCrate"];
-			};
-		},
-		{},  
-		[],  
-		1,  
-		1000,  
-		false,  
-		false  
-	] remoteExec ["BIS_fnc_holdActionAdd", 0, _haloCrate]; 
+	// Add the Function to save the current Backpack and get a parachute (only once per crate)
+	if !(_haloCrate getVariable ["insActionAdded",false]) then {
+		_haloCrate setVariable ["insActionAdded",true,true];
+		[
+			_haloCrate,
+			"open HALO Drop Crate",
+			"\a3\missions_f_oldman\data\img\holdactions\holdAction_box_ca.paa",
+			"\a3\missions_f_oldman\data\img\holdactions\holdAction_box_ca.paa",
+			"_this distance _target < 4",
+			"_caller distance _target < 4",
+			{},
+			{},
+			{
+				if (getMissionConfigValue "paperInterface" == "true") then {
+					_display = createDialog ["insDialogCratePaper"];
+				}
+				else {
+					_display = createDialog ["insDialogCrate"];
+				};
+			},
+			{},
+			[],
+			1,
+			1000,
+			false,
+			false
+		] remoteExec ["BIS_fnc_holdActionAdd", 0, _haloCrate];
+	};
 };
 
 waitUntil {sleep 1; ({(_x in _haloVeh)} count (call BIS_fnc_listPlayers) == count(call BIS_fnc_listPlayers)) || missionNameSpace getVariable ["insertionCancel",false] };
@@ -77,15 +85,11 @@ waitUntil {sleep 1; ({(_x in _haloVeh)} count (call BIS_fnc_listPlayers) == coun
 if (missionNameSpace getVariable ["insertionCancel",false]) exitWith {missionNameSpace setVariable ["insExecuteCancelled",true,true]};
 
 if (_pilotTalking == "true") then {
-	if (_uamtAudio) then {
-		["All personal aboard. Starting Engines. Prepare for lift off.","Pilot","msg_HALOStart",side _grpHalo] remoteExec ["UAMT_fnc_quickMsgPlay"];
-	}
-	else {
-		["All personal aboard. Starting Engines. Prepare for lift off","Pilot","Radio",side _grpHalo] remoteExec ["UAMT_fnc_quickMsgPlay"];
-	};
+	private _sound = ["Radio","msg_HALOStart"] select _uamtAudio;
+	["All personal aboard. Starting Engines. Prepare for lift off.","Pilot",_sound,side _grpHalo] call UAMT_fnc_quickMsgPlay;
 };
 
-[_haloVeh,1] remoteExec ["setFuel"];
+[_haloVeh,1] remoteExec ["setFuel",_haloVeh];
 
 _haloVeh engineOn true;
 
@@ -102,12 +106,8 @@ if (_intro != "none" && _intro != "") then {
 sleep _timeToTransit;
 
 if (_pilotTalking == "true") then {
-	if (_uamtAudio) then {
-		["Okay, listen up. We will now start our climb to the jump height of 3000 meters. This will be a rapid pressure change, so be ready to pop your ears.","Pilot","msg_HALOClimbStart",_side] remoteExec ["UAMT_fnc_quickMsgPlay",2];
-	}
-	else {
-		["Okay, listen up. We will now start our climb to the jump height of 3000 meters. This will be a rapid pressure change, so be ready to pop your ears.","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsgPlay",2];
-	};
+	private _sound = ["Radio","msg_HALOClimbStart"] select _uamtAudio;
+	["Okay, listen up. We will now start our climb to the jump height of 3000 meters. This will be a rapid pressure change, so be ready to pop your ears.","Pilot",_sound,_side] call UAMT_fnc_quickMsgPlay;
 };
 
 // Sleep to wait until Pilot is done talking
@@ -192,23 +192,15 @@ if (!_BoC) then {
 sleep 10;
 
 if (_pilotTalking == "true") then {
-	if (_uamtAudio) then {
-		["Setting course to Drop Zone. We will open the ramp one klick away. You coordinate your jump.","Pilot","msg_HALODropZone",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
-	}
-	else {
-		["Setting course to Drop Zone. We will open the ramp one klick away. You coordinate your jump.","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
-	};
+	private _sound = ["Radio","msg_HALODropZone"] select _uamtAudio;
+	["Setting course to Drop Zone. We will open the ramp one klick away. You coordinate your jump.","Pilot",_sound,_side] call UAMT_fnc_quickMsgPlay;
 };
 
 WaitUntil {sleep 0.1; (_dropPos distance2D _haloVeh < 1300)};
 
 if (_pilotTalking == "true") then {
-	if (_uamtAudio) then {
-		["One Klick to the Drop Zone. Opening the Ramp... get ready to jump! (Double-Tab V).","Pilot","msg_HALOOpening",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
-	}
-	else {
-		["One Klick to the Drop Zone. Opening the Ramp... get ready to jump! (Double-Tab V).","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
-	};
+	private _sound = ["Radio","msg_HALOOpening"] select _uamtAudio;
+	["One Klick to the Drop Zone. Opening the Ramp... get ready to jump! (Double-Tab V).","Pilot",_sound,_side] call UAMT_fnc_quickMsgPlay;
 };
 
 {
@@ -219,12 +211,8 @@ if (_pilotTalking == "true") then {
 WaitUntil {sleep 0.1; (_dropPos distance2D _haloVeh < 800)};
 
 if (_pilotTalking == "true") then {
-	if (_uamtAudio) then {
-		["Let's go, gentlemen!","Pilot","letsGo",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
-	}
-	else {
-		["Let's go, gentlemen!","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
-	};
+	private _sound = ["Radio","letsGo"] select _uamtAudio;
+	["Let's go, gentlemen!","Pilot",_sound,_side] call UAMT_fnc_quickMsgPlay;
 };
 
 if (!_BoC) then {

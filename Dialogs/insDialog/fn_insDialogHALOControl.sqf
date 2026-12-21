@@ -70,8 +70,13 @@ else {
 
 [true, "taskinsParachute", [_description, _title, _waypoint], _haloCrate, true] call BIS_fnc_taskCreate;
 
+private _introSequence = "none";
+if (getMissionConfigValue "insIntro" == "true") then {
+	_introSequence = "scripts\UAMTScripts\insertion\insIntroHalo.sqf";
+};
+
 // Start the execution script (runs on the server)
-[_haloVeh,getMissionConfigValue "insHALODoors",_haloPos,_dir,52,_haloCrate,_side,"scripts\UAMTScripts\insertion\insIntroHalo.sqf",getMissionConfigValue "supportMessages",_customAudio] execVM "scripts\UAMTScripts\insertion\HALOexecute.sqf";
+[_haloVeh,getMissionConfigValue "insHALODoors",_haloPos,_dir,52,_haloCrate,_side,_introSequence,getMissionConfigValue "supportMessages",_customAudio] execVM "scripts\UAMTScripts\insertion\HALOexecute.sqf";
 
 waitUntil {sleep 1; {_x in _haloVeh} count (call BIS_fnc_listPlayers) == count (call BIS_fnc_listPlayers) || missionNameSpace getVariable ["insertionCancel",false]};
 

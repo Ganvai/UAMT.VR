@@ -1,4 +1,4 @@
-private _noBoCMsg = "3. After ordering a HALO, there will be a crate available where all soldiers can store their backpacks and recieve a parachute.<br/>";
+private _noBoCMsg = "3. After ordering a HALO, there will be a crate available where all soldiers can store their backpacks and receive a parachute.<br/>";
 
 if (isClass(configFile >> "cfgPatches" >> "BackpackOnChest")) then {
 	_noBoCMsg = "3. Soldiers have to put their backpack on their chest and have to get their parachute from the arsenal.<br/>";
