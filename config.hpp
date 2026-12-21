@@ -938,10 +938,10 @@ tyContinueM = "Prepare bivouac and get your MREs out"; //Third message, that wil
 // They are also teleported to blacklistcage.
 // 
 // You can change the whitelist and also get some deeper information
-// about the modcheck by looking into the file "scripts\UAMT-Scripts\modcheck.sqf"
+// about the modcheck by looking into the file "scripts\UAMTScripts\modcheck.sqf"
 //------------------------------------------------------------------
 //------------------------------------------------------------------
-modcheck			= true;	// Enables the Modcheck. Mod Whitelist is configured under "scripts\modcheck.sqf". Needs Blacklistcage in Mission available
+modcheck			= true;	// Enables the Modcheck. Mod Whitelist is configured under "scripts\UAMTScripts\modcheck.sqf". Needs Blacklistcage in Mission available
 
 modCheckOnlyLogging = true;	// Makes it that the modcheck is running only in the background, logging Players and their mods that are not on the Whitelist, 
 							// without teleporting the Players away and forcing them to reload.

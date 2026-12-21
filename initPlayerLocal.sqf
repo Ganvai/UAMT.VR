@@ -161,7 +161,7 @@ _playerVar = vehicleVarName player;
 //------------------------------------------------------------------
 
 // Creating a Sub Menu Category GR Base with Logo
-_mission_control = ["Mission Control","Mission Control","images\Logo.paa",{}, {true}] call ace_interact_menu_fnc_createAction;
+_mission_control = ["Mission Control","Mission Control","images\logo.paa",{}, {true}] call ace_interact_menu_fnc_createAction;
 [["ACE_ZeusActions"], _mission_control] call ace_interact_menu_fnc_addActionToZeus;
 
 _start_mission = ["Missionstart","Missionstart","",{ execVM "scripts\UAMTScripts\MissionControlCenter\MCC_chapter_missionstart.sqf"; },{true}] call ace_interact_menu_fnc_createAction;
@@ -176,7 +176,7 @@ _to_be_continued = ["End: TO BE CONTINUED","End: TO BE CONTINUED","",{ [false] e
 //------------------------------------------------------------------
 //						Zeus Debug Menu
 //------------------------------------------------------------------
-_uamtDebugMenu = ["Debug Menu","Debug Menu","images\Logo.paa",{}, {true}] call ace_interact_menu_fnc_createAction;
+_uamtDebugMenu = ["Debug Menu","Debug Menu","images\logo.paa",{}, {true}] call ace_interact_menu_fnc_createAction;
 [["ACE_ZeusActions"], _uamtDebugMenu] call ace_interact_menu_fnc_addActionToZeus;
 
 _uDMsupplyDrop = ["Reset Supply Drop","Reset Supply Drop","a3\missions_f_oldman\data\img\holdactions\holdaction_box_ca.paa",{supplyDropStatus = 0;publicVariable "supplyDropStatus";}, {true}] call ace_interact_menu_fnc_createAction;
@@ -197,7 +197,7 @@ _uDMcas = ["Reset CAS","Reset CAS","\a3\ui_f\data\igui\cfg\simpletasks\types\des
 if (getMissionConfigValue "mCC" == "true") then {
 	if ((getMissionConfigValue "mccAccess" findIf {_x == _playerVar} > -1) || (getMissionConfigValue "mccAccess" findIf {_x == _playerGroupID} > -1)) then {
 		// Creating the Admin Control Menu Category GR Base with Logo
-		_adminmenu = ["Mission Control Center","Mission Control Center","images\Logo.paa",{}, {true}] call ace_interact_menu_fnc_createAction;
+		_adminmenu = ["Mission Control Center","Mission Control Center","images\logo.paa",{}, {true}] call ace_interact_menu_fnc_createAction;
 		[(typeOf player), 1, ["ACE_SelfActions"], _adminmenu] call ace_interact_menu_fnc_addActionToClass;
 		
 		if (getMissionConfigValue "mccHeal" == "true") then {
@@ -233,7 +233,7 @@ if (getMissionConfigValue "mCC" == "true") then {
 _conBaseMenu = { player distance2D base < 100 || {!(missionNameSpace getVariable ["missionstarted",true])} };
 
 // Creating a Sub Menu Category Base with Logo
-_base_menu = ["Base Menu","Base Menu","images\Clan-Logo.paa",{call UAMTbmd_fnc_baseMenuCreateDialog},_conBaseMenu] call ace_interact_menu_fnc_createAction;
+_base_menu = ["Base Menu","Base Menu","images\clanLogo.paa",{call UAMTbmd_fnc_baseMenuCreateDialog},_conBaseMenu] call ace_interact_menu_fnc_createAction;
 [(typeOf player), 1, ["ACE_SelfActions"], _base_menu] call ace_interact_menu_fnc_addActionToClass;
 
 
