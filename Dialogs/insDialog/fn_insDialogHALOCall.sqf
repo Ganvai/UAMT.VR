@@ -6,7 +6,7 @@ if (missionNameSpace getVariable ["insertionActual",""] != "") exitWith {
 _haloPos = getMarkerPos (player getVariable "insHaloMrkLocal");
 
 if (_haloPos isEqualTo [0,0,0]) exitWith {
-	["No Helo Drop position set!", "Error"] call BIS_fnc_guiMessage;
+	["No HALO Drop position set!", "Error"] call BIS_fnc_guiMessage;
 };
 
 _result = false;

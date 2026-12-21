@@ -1,4 +1,4 @@
-if (getMissionConfigValue "supportCustomAudio" == "true") then {
+if (getMissionConfigValue "insCustomAudio" == "true") then {
 	(missionNameSpace getVariable ["insMethodObj",objNull]) say3D "msg_insertion";
 };
 
