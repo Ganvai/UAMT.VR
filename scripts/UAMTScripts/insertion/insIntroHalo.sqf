@@ -7,7 +7,7 @@ if (isDedicated) exitWith {};
 private _ttline1 = format ["<t color='#ffffff' size='2'>%1</t>",getMissionConfigValue "introM"];
 private _ttline2 = format ["<t color='#ffffff' size='2'>%1</t>",getMissionConfigValue "backgroundM"];
 private _ttline3 = format ["<t color='#ffffff' size='2'>%1</t>",getMissionConfigValue "missionM"];
-private _ttline4 = format ["<t color='#ffffff' size='1'>%1<br/>____________________</t><br/><t color='#ffffff' size='5'>%2</t><br/><br/><img image='images\Clan-Logo.paa' shadow='0' size='8'/>",getMissionConfigValue "titleHeader",getMissionConfigValue "title"];
+private _ttline4 = format ["<t color='#ffffff' size='1'>%1<br/>____________________</t><br/><t color='#ffffff' size='5'>%2</t><br/><br/><img image='images\clanLogo.paa' shadow='0' size='8'/>",getMissionConfigValue "titleHeader",getMissionConfigValue "title"];
 
 sleep 4;
 

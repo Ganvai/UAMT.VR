@@ -530,7 +530,7 @@ class CfgDebriefing
 		title = "To be Continued";
 		subtitle = "";
 		description = "Set up a camp and get a fire started for some MRE.";
-		pictureBackground = "images\Clan-Logo.paa";
+		pictureBackground = "images\clanLogo.paa";
 		picture = "b_inf";
 		pictureColor[] = {0.0,0.3,0.6,1};
 	};

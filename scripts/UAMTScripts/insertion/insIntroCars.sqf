@@ -14,7 +14,7 @@ params ["_line1","_line2","_line3","_titleHeader","_title","_tickerCountry","_ti
 private _ttline1 = format ["<t color='#ffffff' size='2'>%1</t>",_line1];
 private _ttline2 = format ["<t color='#ffffff' size='2'>%1</t>",_line2];
 private _ttline3 = format ["<t color='#ffffff' size='2'>%1</t>",_line3];
-private _ttline4 = format ["<t color='#ffffff' size='1'>%1<br/>____________________</t><br/><t color='#ffffff' size='5'>%2</t><br/><br/><img image='images\Clan-Logo.paa' shadow='0' size='8'/>",_titleHeader,_title];
+private _ttline4 = format ["<t color='#ffffff' size='1'>%1<br/>____________________</t><br/><t color='#ffffff' size='5'>%2</t><br/><br/><img image='images\clanLogo.paa' shadow='0' size='8'/>",_titleHeader,_title];
 
 //Needed for fadeMusic to work
 ace_hearing_disableVolumeUpdate = true;
