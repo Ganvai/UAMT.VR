@@ -1,6 +1,7 @@
 params ["_mode","_vehicle"];
 
 private _handle = "";
+player setVariable ["cinematicModeStop",false];
 
 if (_mode isEqualTo "land") then {
     _handle = [] spawn UAMTcm_fnc_cinematicModeLand;

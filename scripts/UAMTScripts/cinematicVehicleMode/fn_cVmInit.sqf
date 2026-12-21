@@ -2,9 +2,6 @@ if (isDedicated) exitWith {};
 
 private _vehicle = vehicle player;
 private _cVmMode = "";
-private _handle = player getVariable ["cinematicModeHandle",scriptNull];
-
-if !(isNull  _handle) exitWith {};
 
 private _crew = fullCrew _vehicle;
 private _role = "";

@@ -5,7 +5,8 @@ camUseNVG false;
 showCinemaBorder true;
 
 // Variables
-private _target = vehicle player;
+private _unit = player
+private _target = vehicle _unit;
 private _dynLightBrightness = 50;
 private _ambLight = 12;
 private _vehCamDist = 0;
