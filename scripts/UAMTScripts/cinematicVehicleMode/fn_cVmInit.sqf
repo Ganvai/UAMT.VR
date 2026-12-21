@@ -1,14 +1,14 @@
 if (isDedicated) exitWith {};
 
-_vehicle = vehicle player;
-_cVmMode = "";
-_handle = player getVariable ["cinematicModeHandle",scriptNull];
+private _vehicle = vehicle player;
+private _cVmMode = "";
+private _handle = player getVariable ["cinematicModeHandle",scriptNull];
 
 if !(isNull  _handle) exitWith {};
 
-_crew = fullCrew _vehicle;
-_role = "";
-_personTurret = false;
+private _crew = fullCrew _vehicle;
+private _role = "";
+private _personTurret = false;
 
 {
     if (_x select 0 == player) exitWith { _role = _x select 1; _personTurret = _x select 4};
@@ -20,7 +20,7 @@ if ( (_role isNotEqualTo "cargo") && !(_role isEqualTo "turret" && _personTurret
     if (_role isEqualTo "gunner") then  { _msg = "Mh, maybe you should keep your eyes open and focus on the very expensive and deadly vehicle we are in?";};
     if (_role isEqualTo "commander") then  { _msg = "Oh right, you are commanding this vehicle. Ha, damn, maybe we focus on that, huh?";};
     if (_role isEqualTo "turret") then  { _msg = "Oh right, you can control very deadly guns from your seat. Huh, maybe we focus on that, okay?";};
-    titleText [_msg, "PLAIN DOWN", 3, true, true];
+    titleText [_msg, "PLAIN DOWN", 0.5, true, true];
 };
 
 if (_vehicle isKindOf "LandVehicle") then {

@@ -1,15 +1,10 @@
-player action ["nvGogglesOff", player];
-
 //Camera creating
-_camera = "camera" camCreate [0,0,0];
+private _camera = "camera" camCreate [0,0,0];
 _camera cameraEffect ["internal","back"];
 camUseNVG false;
 showCinemaBorder true;
 
-// Set variable for Eventhandler Exit
-player setVariable ["cinematicModeCamera",_camera];
-
-// variables
+// Variables
 private _target = vehicle player;
 private _dynLightBrightness = 50;
 private _ambLight = 12;
@@ -24,7 +19,6 @@ private _distance = 20;
 private _minTime = 2;
 private _maxTime = 10;
 private _originalDistance = 10;
-_case = 1;
 
 private _code = {true};
 // Deactivate NVG Overlay
@@ -34,9 +28,9 @@ player action ["nvGogglesOff", player];
 _camera camSetTarget _target;
 
 // Show Keybind for Exit
-titleText ["Cinematic Mode - Exit with SPACE", "PLAIN DOWN", 3, true, true];
+titleText ["Cinematic Mode - Exit with SPACE", "PLAIN DOWN", 2, true, true];
 
-while {true} do {
+while {alive _unit && {vehicle _unit isEqualTo _target} && {!(_unit getVariable ["cinematicModeStop",false])}} do {
 
     _rnd = floor random 7;
 
@@ -62,14 +56,26 @@ while {true} do {
 
     _camera camSetPos [_relCamPos select 0,_relCamPos select 1,(_relCamPos select 2) + _height];
     _camera camCommit 0;
-    _msg = format ["Cinematic Mode: %1",_case];
-    titleText [_msg, "PLAIN DOWN", 3, true, true];
 
     _time = time;
     _originalDistance = _target distance2D _camera;
 
-    waitUntil {sleep 1; (((_target distance2D _camera) > _originalDistance)  && ((time - _time) > _minTime) ) || ((time - _time) > _maxTime)};
+    // Next perspective when the vehicle moved away from the camera (after the min time) or after the max time.
+    // Also ends the wait on exit conditions, so the mode stops quickly.
+    waitUntil {
+        sleep 0.25;
+        (((_target distance2D _camera) > _originalDistance) && ((time - _time) > _minTime))
+        || ((time - _time) > _maxTime)
+        || !alive _unit
+        || {vehicle _unit isNotEqualTo _target}
+        || {_unit getVariable ["cinematicModeStop",false]}
+    };
 };
 
-_camera CameraEffect ["Terminate","back"];
-CamDestroy _camera;
+// Cleanup
+_camera cameraEffect ["Terminate","back"];
+camDestroy _camera;
+titleText ["", "PLAIN"];
+
+(findDisplay 46) displayRemoveEventHandler ["keyDown", _unit getVariable ["cinematicModeKeyEH",-1]];
+_unit setVariable ["cinematicModeStop",false];
