@@ -1,95 +1,107 @@
+//--------------------------------------------------------------------------------------------------------------------------
+// Helicopter insertion control (server only)
+// Called by UAMTins_fnc_insDialogHeloCall. Creates markers and tasks, starts the execution script and waits until all players
+// are aboard one of the helicopters or the insertion is cancelled.
+//
+// PARAMETERS:
+// _insHeloArray = ARRAY - One entry per helicopter: [vehicle, name, [waypoint markers]]
+// _side = SIDE - Optional - Default: west - Side of the player who ordered the insertion (used for message colors)
+//--------------------------------------------------------------------------------------------------------------------------
+
 if (!isServer) exitWith {};
 
 params ["_insHeloArray",["_side",west]];
 
-_supportCustomAudio = true;
-
-if !(getMissionConfigValue "supportCustomAudio" == "custom") then {
-	_supportCustomAudio = false;
-};
-_insHeloVeh = [];
-
-{
-	_insHeloVeh pushback (_x select 0);
-}forEach _insHeloArray;
-
-if (getMissionConfigValue "supportMessages" == "true") then {
-	if (_supportCustomAudio) then {
-		["Helicopters are standing by and waiting for you.","Pilot","msg_heloReady",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["Helicopters are standing by and waiting for you.","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
+// Atomic check so two players confirming at the same time can not start the insertion twice
+private _free = false;
+isNil {
+	if !(missionNameSpace getVariable ["insServerActive",false]) then {
+		missionNameSpace setVariable ["insServerActive",true];
+		_free = true;
 	};
 };
+if (!_free) exitWith {};
 
-// Create Task for Players
+private _customAudio = (getMissionConfigValue "insCustomAudio" == "true");
+
+private _insHeloVeh = [];
+{
+	_insHeloVeh pushBack (_x select 0);
+} forEach _insHeloArray;
+
+// Pilot message
+if (getMissionConfigValue "supportMessages" == "true") then {
+	private _sound = ["Radio","msg_heloReady"] select _customAudio;
+	["Helicopters are standing by and waiting for you.","Pilot",_sound,_side] call UAMT_fnc_quickMsg;
+};
+
+// Create task for the players
 private _title = "Board Helicopter";
 private _description = "Board Insertion Helicopter to start the Mission. ALL Soldiers have to be on one of the helicopters.";
 private _waypoint = "";
 
 [true, "task00boardVehicle", [_description, _title, _waypoint], ((_insHeloArray select 0) select 0), true] call BIS_fnc_taskCreate;
 
-_heloMarkers = [];
+private _heloMarkers = [];
 
 {
-	_markerName = format ["Insertion Helo %1",(_forEachIndex + 1)];
+	private _markerName = format ["Insertion Helo %1",(_forEachIndex + 1)];
 	createMarker [_markerName, _x select 0];
 	_markerName setMarkerType "hd_dot";
 	_markerName setMarkerText _markerName;
-	
-	_heloMarkers pushback _markerName;
-}forEach _insHeloArray;
 
-_introSequence = "none";
+	_heloMarkers pushBack _markerName;
+} forEach _insHeloArray;
+
+private _introSequence = "none";
 if (getMissionConfigValue "insIntro" == "true") then {
-	_introSequence = "scripts\UAMTScripts\insertion\insIntroHelis.sqf"
+	_introSequence = "scripts\UAMTScripts\insertion\insIntroHelis.sqf";
 };
 
-[[_insHeloArray,getMissionConfigValue "insHeloDoors",side player,_introSequence,getMissionConfigValue "supportMessages",getMissionConfigValue "supportControlName",_supportCustomAudio],"scripts\UAMTScripts\insertion\heloExecute.sqf"] remoteExec ["execVM",2];
+// Start the execution script (runs on the server)
+[_insHeloArray,getMissionConfigValue "insHeloDoors",_side,_introSequence,getMissionConfigValue "supportMessages",getMissionConfigValue "supportControlName",_customAudio] execVM "scripts\UAMTScripts\insertion\heloExecute.sqf";
 
-waitUntil {sleep 1; {vehicle _x in _insHeloVeh} count (call BIS_fnc_listPlayers) == count(call BIS_fnc_listPlayers) || missionNameSpace getVariable ["insertionCancel",false]};
+waitUntil {sleep 1; {vehicle _x in _insHeloVeh} count (call BIS_fnc_listPlayers) == count (call BIS_fnc_listPlayers) || missionNameSpace getVariable ["insertionCancel",false]};
 
 {
 	deleteMarker _x;
-}forEach _heloMarkers;
+} forEach _heloMarkers;
 
 if (missionNameSpace getVariable ["insertionCancel",false]) exitWith {
 	["task00boardVehicle",true,true] call BIS_fnc_deleteTask;
-	
+
+	// Delete the waypoint markers of all helicopters
 	{
-		_waypoints = _x select 2;
-		
 		{
 			deleteMarker _x;
-		}forEach _waypoints;
-	}forEach _insHeloArray;
+		} forEach (_x select 2);
+	} forEach _insHeloArray;
 
 	{
-		// save current heli
-		_veh = _x;
-		
-		// move all players out of the vehicle
+		private _veh = _x;
+
+		// Move all players out of the vehicle
 		{
 			if (isPlayer _x) then {
 				_x moveOut _veh;
 			};
-		} forEach (crew _x);
-		
-		// close all doors of the heli
+		} forEach (crew _veh);
+
+		// Close all doors of the helicopter
 		{
 			_veh animateDoor [_x,0];
 			_veh animate [_x,0];
 		} forEach (getMissionConfigValue "insHeloDoors");
 
-		// lock the heli
 		_veh lock true;
-	}forEach _insHeloVeh;
-	
+	} forEach _insHeloVeh;
+
+	// EditCancel waits for this flag (and the one from the execution script) and resets all flags itself
 	missionNameSpace setVariable ["insControlCancelled",true,true];
 };
 
-missionstarted = true;
-publicVariable "missionstarted";
+missionNameSpace setVariable ["insBoarded",true,true];
+missionNameSpace setVariable ["missionStarted",true,true];
 
 ["task00boardVehicle", "SUCCEEDED"] call BIS_fnc_taskSetState;
 ["taskInsPrep", "SUCCEEDED"] call BIS_fnc_taskSetState;
