@@ -2,15 +2,15 @@ if !(isServer) exitWith {};
 
 params ["_vehicle","_startPos","_endPos","_AFBHeight","_speed"];
 
-_dir = ([_startPos,_endPos] call BIS_fnc_DirTo);
+private _dir = ([_startPos,_endPos] call BIS_fnc_DirTo);
 // Spawning the Vehicle
-_AFBVehicle = createVehicle [_Vehicle, _startPos, [], 0, "FLY"];
+private _AFBVehicle = createVehicle [_Vehicle, _startPos, [], 0, "FLY"];
 _AFBVehicle setPos [(getpos _AFBVehicle # 0),(getpos _AFBVehicle # 1), _AFBHeight];
 _AFBVehicle setDir _dir;
 _AFBVehicle AllowDamage false;
 
 // Spawning the Pilot
-_Pilot = CreateAgent ["B_Fighter_Pilot_F", [0,0,0], [], 0, "NONE"];
+private _Pilot = CreateAgent ["B_Fighter_Pilot_F", [0,0,0], [], 0, "NONE"];
 _Pilot MoveInDriver _AFBVehicle;
 _Pilot setRank "SERGEANT";
 _Pilot SetBehaviour "CARELESS";
@@ -34,8 +34,11 @@ _AFBVehicle setVelocity [
 //Setting the Waypoint for the FlyBy
 _Pilot MoveTo _endPos;
 
+private _distance = (_startPos distance2D _endPos) * 2.5;
+
+private _timeOut = _time;
 //Suspending until the Vehicle reached the Despawn Position
-WaitUntil {sleep 2; (_endPos distance2D _AFBVehicle < 200)};
+WaitUntil {sleep 2; (_startPos distance2D _AFBVehicle < _distance) || time - _timeOut > 240};
 
 //Deleting Crew and Vehicle
 DeleteVehicleCrew _AFBVehicle;

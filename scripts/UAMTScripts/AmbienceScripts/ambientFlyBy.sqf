@@ -32,28 +32,30 @@ while {true} do {
 	
 	_players = allPlayers - entities "HeadlessClient_F";
 	
-	_targetPos = position (selectRandom _players);
-	
-	_vehicle = selectRandom _vehicles;
+	if (count _players > 0) then {
+		_targetPos = position (selectRandom _players);
 
-	_AFBHeight = 50;
-	_speed = 50;
-	
-	if (_Vehicle isKindOf "plane") then {
-		_AFBHeight = _AFBHeightPlane;
-		_speed = 300;
-	};
-	
-	_dir = random 360;
-	_startPos = _targetPos getPos [_distance,_dir];
-	_endPos = _startPos getPos [(_distance * 2),(_dir + 180)];
+		_vehicle = selectRandom _vehicles;
 
-	_amount = round random [1,(_rndMax / 2),_rndMax];
-	
-	for "_i" from 1 to _amount do {
-	
-		[_vehicle,_startPos,_endPos,_AFBHeight,_speed] spawn UAMTafb_fnc_ambientFlyByExecute;
-		
-		sleep 2;
+		_AFBHeight = 50;
+		_speed = 50;
+
+		if (_Vehicle isKindOf "plane") then {
+			_AFBHeight = _AFBHeightPlane;
+			_speed = 300;
+		};
+
+		_dir = random 360;
+		_startPos = _targetPos getPos [_distance,_dir];
+		_endPos = _startPos getPos [(_distance * 2),(_dir + 180)];
+
+		_amount = round random [1,(_rndMax / 2),_rndMax];
+
+		for "_i" from 1 to _amount do {
+
+			[_vehicle,_startPos,_endPos,_AFBHeight,_speed] spawn UAMTafb_fnc_ambientFlyByExecute;
+
+			sleep 2;
+		};
 	};
 };
