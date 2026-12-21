@@ -1,17 +1,26 @@
-_display  = findDisplay 99104;
+//--------------------------------------------------------------------------------------------------------------------------
+// Removes the last waypoint of the helicopter currently selected in the insertion dialog.
+//--------------------------------------------------------------------------------------------------------------------------
 
-_heloIndex = lbCurSel (_display displayCtrl 9910401);
+private _display = findDisplay 99104;
 
-_heloArray = player getVariable ["insHeloArray",[]];
+private _heloIndex = lbCurSel (_display displayCtrl 9910401);
 
-_waypoints = ((_heloArray select _heloIndex) select 2);
+private _heloArray = player getVariable ["insHeloArray",[]];
 
-_wpLast = (count _waypoints) - 1;
+if (_heloIndex < 0 || {_heloIndex >= count _heloArray}) exitWith {};
 
-deleteMarkerLocal  (_waypoints select _wpLast);
+private _waypoints = ((_heloArray select _heloIndex) select 2);
+
+private _wpLast = (count _waypoints) - 1;
+
+// No waypoint left to remove
+if (_wpLast < 0) exitWith {};
+
+deleteMarkerLocal (_waypoints select _wpLast);
 
 _waypoints deleteAt _wpLast;
 
 (_heloArray select _heloIndex) set [2,_waypoints];
 
-player setVariable ["insHeloArray",_heloArray,true];
+player setVariable ["insHeloArray",_heloArray];
