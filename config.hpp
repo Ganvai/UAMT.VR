@@ -663,7 +663,7 @@ rifChance = 0.5;				// Chance a vehicle has an IED in %. 1 means every vehicle, 
 // 1 - Hitzone One destroyed
 // 2 - Hitzone Two destroyed
 // 12 - Both Sides destroyed
-// 0 - Building destroyed
+// 0 - Building destroyed (also used for an empty text and for every other number)
 //
 // If you only want to destroy the windows (because AI won't shoot
 // through windows) name the Marker "mrkGBreak_1" (number doesn't
@@ -698,7 +698,10 @@ welcomeMessage = true;
 //------------------------------------------------------------------
 UAMTrCFeature	= true;			// Enables an ACE Self Interact Option for Players to send Radio Codes (meant for Groupleaders communicating with TOC)
 
-UAMTrCRecipients[]	= {Groupleader,Squadleader,TOC,Fox,Hotel,Sierra};	// Sets who recieves sended radio codes. You can enter Loadout roles and GroupIDs in here.
+UAMTrCRecipients = "ALL" 	// Who will Radio codes be send to. "ALL" gives an extra option to send to all Groups or to select a specific one when sending.
+							// Or you can give one Group name (for example "TOC"). Then all messages will only go to this specific Group.
+
+UAMTrCSendRoles[]	= {Groupleader,Squadleader,TOC,Fox,Hotel,Sierra};	// Sets who recieves sended radio codes. You can enter Loadout roles and GroupIDs in here.
 																		// Seperater must be a comma: ","
 																		// If you create new Groups that are not Having a Groupleader or are Special Tactics Groups where everybody 
 																		// should be able to use Radio Codes, they must be added here manually.

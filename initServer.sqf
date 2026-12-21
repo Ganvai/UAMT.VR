@@ -627,43 +627,43 @@ if (getMissionConfigValue "rifFeature" == "true") then {
 //------------------------------------------------------------------
 
 if (getMissionConfigValue "destroyBuildingsFeature" == "true") then {
-	_allMapMarkers = allMapMarkers;
 
 	{
-		if ( (_x find "mrkGBreak") != -1 ) then {
-			private _building = nearestBuilding (getMarkerPos _x);
+		private _marker = _x;
+		private _isWindowMarker = (_marker find "mrkGBreak") != -1;
+		private _isBuildingMarker = (_marker find "mrkBBreak") != -1;
 
-			private _allHitPoints = getAllHitPointsDamage _building;
-			private _windowHits = _allHitPoints select 0 select {
-				"glass" in toLower _x || "window" in toLower _x
+		if (_isWindowMarker || _isBuildingMarker) then {
+			private _building = nearestBuilding (getMarkerPos _marker);
+
+			if (isNull _building) then {
+				diag_log format ["UAMT DestroyBuildings: No building found near marker %1.",_marker];
+			}
+			else {
+				if (_isWindowMarker) then {
+					// Destroy all windows (hit points with "glass" or "window" in the name)
+					private _windowHits = ((getAllHitPointsDamage _building) param [0,[]]) select {
+						private _name = toLower _x;
+						"glass" in _name || "window" in _name
+					};
+					{
+						_building setHitPointDamage [_x, 1];
+					} forEach _windowHits;
+				}
+				else {
+					// Stage of destruction from the marker text. Empty text gives 0 (whole building).
+					switch (parseNumber (markerText _marker)) do {
+						case 1 : {_building setHitpointDamage ["Hitzone_1_hitpoint",1,false];};
+						case 2 : {_building setHitpointDamage ["Hitzone_2_hitpoint",1,false];};
+						case 12 : {_building setHitpointDamage ["Hitzone_1_hitpoint",1,false];_building setHitpointDamage ["Hitzone_2_hitpoint",1,false];};
+						default {_building setDamage [1,false]};
+					};
+				};
 			};
-			{
-				_building setHitPointDamage [_x, 1];
-			} forEach _windowHits;
-			deleteMarker _x;
+
+			deleteMarker _marker;
 		};
-
-		if ( (_x find "mrkBBreak") != -1 ) then {
-
-			_txt = markerText _x;
-			_nmb = 0;
-
-			if !(_txt isEqualTo "") then {
-				_nmb = parseNumber _txt;
-			};
-
-			private _building = nearestBuilding (getMarkerPos _x);
-
-			switch (_nmb) do {
-				case 1 : {_building setHitpointDamage ["Hitzone_1_hitpoint",1,false];};
-				case 2 : {_building setHitpointDamage ["Hitzone_2_hitpoint",1,false];};
-				case 12 : {_building setHitpointDamage ["Hitzone_1_hitpoint",1,false];_building setHitpointDamage ["Hitzone_2_hitpoint",1,false];};
-				default {_building setDamage [1,false]};
-			};
-
-			deleteMarker _x;
-		};
-	}forEach allMapMarkers;
+	} forEach allMapMarkers;
 };
 
 
