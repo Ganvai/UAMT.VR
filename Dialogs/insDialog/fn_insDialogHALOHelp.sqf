@@ -1,11 +1,11 @@
-_noBoCMsg = "3. After ordering a HALO, there will be a crate available where all soldiers can store their backpacks and recieve a parachute.<br/>";
+private _noBoCMsg = "3. After ordering a HALO, there will be a crate available where all soldiers can store their backpacks and recieve a parachute.<br/>";
 
 if (isClass(configFile >> "cfgPatches" >> "BackpackOnChest")) then {
-	private _noBoCMsg = "3. Soldiers have to put their backpack on their chest and have to get their parachute from the arsenal.<br/>";
+	_noBoCMsg = "3. Soldiers have to put their backpack on their chest and have to get their parachute from the arsenal.<br/>";
 };
 
 private _helpText = format [ "<t size='1.3'>Insertion HALO Setup</t><br/><br/>
-<t size='0.9'>On this screen you can choose a drop zone and a approach vector for the HALO jump.</t><br/><br/>
+<t size='0.9'>On this screen you can choose a drop zone and an approach vector for the HALO jump.</t><br/><br/>
 <t size='0.9' underline='1'>How To:</t><br/>
 <t size='0.9'>1. Click on the map to select the position for the drop zone.<br/>
 2. Use the slider to choose an approach vector.<br/>

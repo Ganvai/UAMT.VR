@@ -1,25 +1,30 @@
+//--------------------------------------------------------------------------------------------------------------------------
+// Ground vehicle insertion: unlocks the vehicles, waits until all players are aboard and starts the mission.
+// Runs on the server only. Cancelling is done via insertionCancel (see UAMTins_fnc_insDialogEditCancel).
+//--------------------------------------------------------------------------------------------------------------------------
+
 if (!isServer) exitWith {};
 
-params ["_side"];
+params [["_side",west]];
 
-_supportMessages = getMissionConfigValue "supportMessages";
-_supportControlName = getMissionConfigValue "supportControlName";
-_supportCustomAudio = true;
-
-if !(getMissionConfigValue "supportCustomAudio" isEqualto "custom") then {
-	_supportCustomAudio = false;
+// Atomic check so two players confirming at the same time can not start the insertion twice
+private _free = false;
+isNil {
+	if (missionNameSpace getVariable ["insertionActual",""] == "") then {
+		missionNameSpace setVariable ["insertionActual","GroundVehicles",true];
+		_free = true;
+	};
 };
+if (!_free) exitWith {};
 
-missionNameSpace setVariable ["insertionActual","GroundVehicles",true];
+private _customAudio = (getMissionConfigValue "insCustomAudio" == "true");
 
-_insCarVehStrings = getMissionConfigValue "insCarVeh";
-_insCarVeh = [];
-
+private _insCarVeh = [];
 {
-	_insCarVeh pushback (missionNameSpace getVariable [_x,objnull]);
-}forEach _insCarVehStrings;
+	_insCarVeh pushBack (missionNameSpace getVariable [_x,objNull]);
+} forEach (getMissionConfigValue "insCarVeh");
 
-_carMarkers = [];
+private _carMarkers = [];
 
 private _title = "Get into Vehicles";
 private _description = "Get into the vehicles to start the mission. Once all Players are in the vehicles, the vehicles will be fuelled up and the mission will start.";
@@ -27,31 +32,24 @@ private _waypoint = "";
 
 [true, "task00boardVehicle", [_description, _title, _waypoint], _insCarVeh select 0, true] call BIS_fnc_taskCreate;
 
-if (_supportMessages == "true") then {
-	if (_supportCustomAudio) then {
-		["Vehicles are fueled up and ready to go.",_supportControlName,"msg_carsReady",_side] remoteExec ["UAMT_fnc_quickMsgPlayPlay",2];
-	}
-	else {
-		["Vehicles are fueled up and ready to go.",_supportControlName,"Radio",_side] remoteExec ["UAMT_fnc_quickMsgPlay",2];
-	};
-};
+private _sound = ["Radio","msg_carsReady"] select _customAudio;
+["Vehicles are fueled up and ready to go.",getMissionConfigValue "supportControlName",_sound,_side] call UAMT_fnc_quickMsg;
 
-for "_i" from 0 to ((count _insCarVeh) - 1) do{
-
-	_markerName = format ["Insertion Car %1",(_i + 1)];
-	_tempMarker = createMarker [_markerName, _insCarVeh select _i];
+for "_i" from 0 to ((count _insCarVeh) - 1) do {
+	private _markerName = format ["Insertion Car %1",(_i + 1)];
+	private _tempMarker = createMarker [_markerName, _insCarVeh select _i];
 	_tempMarker setMarkerType "hd_dot";
 	_tempMarker setMarkerText _markerName;
-	
-	_carMarkers pushback _markerName;
+
+	_carMarkers pushBack _markerName;
 };
 
 {
 	_x lock false;
-	[_x,1]remoteExec ["setFuel"];
-}forEach _insCarVeh;
+	[_x,1] remoteExec ["setFuel",_x];
+} forEach _insCarVeh;
 
-waitUntil {sleep 1; {vehicle _x in _insCarVeh} count (call BIS_fnc_listPlayers) == count(call BIS_fnc_listPlayers) || missionNameSpace getVariable ["insertionCancel",false]};
+waitUntil {sleep 1; {vehicle _x in _insCarVeh} count (call BIS_fnc_listPlayers) == count (call BIS_fnc_listPlayers) || missionNameSpace getVariable ["insertionCancel",false]};
 
 {
 	deleteMarker _x;
@@ -60,19 +58,27 @@ waitUntil {sleep 1; {vehicle _x in _insCarVeh} count (call BIS_fnc_listPlayers) 
 if (missionNameSpace getVariable ["insertionCancel",false]) exitWith {
 	["task00boardVehicle",true,true] call BIS_fnc_deleteTask;
 
-	missionNameSpace setVariable ["insertionCancel",false,true];
-	
-	missionNameSpace setVariable ["insertionActual","",true];
-
 	{
-		_x lock true;
-		[_x,0]remoteExec ["setFuel"];
-	}forEach _insCarVeh;
-	
-	["<t color='#ff0000' size='2' font='RobotoCondensed' shadow = '2' >Ground Vehicle Insertion was cancelled!</t>", "PLAIN", 0.6, true, true]remoteExec ["titletext"];
+		private _veh = _x;
+		{
+			if (isPlayer _x) then {
+				_x moveOut _veh;
+			};
+		} forEach (crew _veh);
+
+		_veh lock true;
+		[_veh,0] remoteExec ["setFuel",_veh];
+	} forEach _insCarVeh;
+
+	[["<t color='#ff0000' size='2' font='RobotoCondensed' shadow = '2' >Ground Vehicle Insertion was cancelled!</t>", "PLAIN", 0.6, true, true]] remoteExec ["titleText"];
+
+	// EditCancel waits for both flags and resets insertionCancel/insertionActual and the flags itself
+	missionNameSpace setVariable ["insExecuteCancelled",true,true];
+	missionNameSpace setVariable ["insControlCancelled",true,true];
 };
 
-missionNameSpace setVariable ["missionstarted",true,true];
+missionNameSpace setVariable ["insBoarded",true,true];
+missionNameSpace setVariable ["missionStarted",true,true];
 
 ["task00boardVehicle", "SUCCEEDED"] call BIS_fnc_taskSetState;
 ["taskInsPrep", "SUCCEEDED"] call BIS_fnc_taskSetState;
@@ -81,14 +87,15 @@ missionNameSpace setVariable ["missionstarted",true,true];
 ["taskInsPrepTime", "SUCCEEDED"] call BIS_fnc_taskSetState;
 
 if (getMissionConfigValue "insIntro" == "true") then {
-	
-	_line1 = getMissionConfigValue "introM";
-	_line2 = getMissionConfigValue "backgroundM";
-	_line3 = getMissionConfigValue "missionM";
-	_titleHeader = getMissionConfigValue "titleHeader";
-	_title = getMissionConfigValue "title";
-	_tickerCountry = getMissionConfigValue "tickerCountry";
-	_tickerLocation = getMissionConfigValue "tickerLocation";
+	private _intro = [
+		getMissionConfigValue "introM",
+		getMissionConfigValue "backgroundM",
+		getMissionConfigValue "missionM",
+		getMissionConfigValue "titleHeader",
+		getMissionConfigValue "title",
+		getMissionConfigValue "tickerCountry",
+		getMissionConfigValue "tickerLocation"
+	];
 
-	[[_line1, _line2, _line3, _titleHeader, _title, _tickerCountry, _tickerLocation],"scripts\UAMTScripts\insertion\insIntroCars.sqf"] remoteExec ["execVM",[0, -2] select isDedicated];	
+	[_intro,"scripts\UAMTScripts\insertion\insIntroCars.sqf"] remoteExec ["execVM",[0, -2] select isDedicated];
 };
