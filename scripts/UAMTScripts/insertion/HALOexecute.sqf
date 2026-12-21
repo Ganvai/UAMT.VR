@@ -86,7 +86,7 @@ if (missionNameSpace getVariable ["insertionCancel",false]) exitWith {missionNam
 
 if (_pilotTalking == "true") then {
 	private _sound = ["Radio","msg_HALOStart"] select _uamtAudio;
-	["All personal aboard. Starting Engines. Prepare for lift off.","Pilot",_sound,side _grpHalo] call UAMT_fnc_quickMsgPlay;
+	["All personal aboard. Starting Engines. Prepare for lift off.","Pilot",_sound,side _grpHalo] remoteExec ["UAMT_fnc_quickMsgPlay"];
 };
 
 [_haloVeh,1] remoteExec ["setFuel",_haloVeh];
@@ -107,7 +107,7 @@ sleep _timeToTransit;
 
 if (_pilotTalking == "true") then {
 	private _sound = ["Radio","msg_HALOClimbStart"] select _uamtAudio;
-	["Okay, listen up. We will now start our climb to the jump height of 3000 meters. This will be a rapid pressure change, so be ready to pop your ears.","Pilot",_sound,_side] call UAMT_fnc_quickMsgPlay;
+	["Okay, listen up. We will now start our climb to the jump height of 3000 meters. This will be a rapid pressure change, so be ready to pop your ears.","Pilot",_sound,_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
 };
 
 // Sleep to wait until Pilot is done talking
@@ -193,14 +193,14 @@ sleep 10;
 
 if (_pilotTalking == "true") then {
 	private _sound = ["Radio","msg_HALODropZone"] select _uamtAudio;
-	["Setting course to Drop Zone. We will open the ramp one klick away. You coordinate your jump.","Pilot",_sound,_side] call UAMT_fnc_quickMsgPlay;
+	["Setting course to Drop Zone. We will open the ramp one klick away. You coordinate your jump.","Pilot",_sound,_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
 };
 
 WaitUntil {sleep 0.1; (_dropPos distance2D _haloVeh < 1300)};
 
 if (_pilotTalking == "true") then {
 	private _sound = ["Radio","msg_HALOOpening"] select _uamtAudio;
-	["One Klick to the Drop Zone. Opening the Ramp... get ready to jump! (Double-Tab V).","Pilot",_sound,_side] call UAMT_fnc_quickMsgPlay;
+	["One Klick to the Drop Zone. Opening the Ramp... get ready to jump! (Double-Tab V).","Pilot",_sound,_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
 };
 
 {
@@ -212,7 +212,7 @@ WaitUntil {sleep 0.1; (_dropPos distance2D _haloVeh < 800)};
 
 if (_pilotTalking == "true") then {
 	private _sound = ["Radio","letsGo"] select _uamtAudio;
-	["Let's go, gentlemen!","Pilot",_sound,_side] call UAMT_fnc_quickMsgPlay;
+	["Let's go, gentlemen!","Pilot",_sound,_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
 };
 
 if (!_BoC) then {
