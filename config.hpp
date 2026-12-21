@@ -815,7 +815,7 @@ intro 				= 4;			// Choose the Intro Music that is played. All Tracks are availa
 									
 									
 // Text shown in the Intro. Is used also for the Insertion Intro sequence!
-// To change the logo on the last screen, replace the clan-logo.paa in the folder "images"
+// To change the logo on the last screen, replace the clanLogo.paa in the folder "images"
 introM = "Introducing sentence in starting sequence";
 backgroundM = "Background about the Operation";
 missionM = "Mission: <br/>1. Target<br/>2. Target<br/>3. Target";
