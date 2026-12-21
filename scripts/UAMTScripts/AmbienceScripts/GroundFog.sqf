@@ -11,7 +11,7 @@
 //						AI, so be careful with that.
 //
 // example:
-// handle = [0.005] execVM "UAMTscripts\AmbienceScripts\GroundFog.sqf";
+// handle = [0.005] execVM "scripts\UAMTscripts\AmbienceScripts\GroundFog.sqf";
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 if (!hasInterface) exitWith {};
