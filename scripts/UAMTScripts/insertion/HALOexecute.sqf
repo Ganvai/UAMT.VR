@@ -112,8 +112,7 @@ if (_pilotTalking == "true") then {
 	} else {
 		private _sound = ["Radio","msg_HALOClimb4000"] select _uamtAudio;
 		["Okay, listen up. We will now start our climb to the jump height of 4000 meters. This will be a rapid pressure change, so be ready to pop your ears.","Pilot",_sound,_side] remoteExec ["UAMT_fnc_quickMsgPlay"];
-	}
-
+	};
 
 	// Wait until the pilot is done talking (voice line is about 10.7 s long), otherwise the fade cuts the audio
 	sleep 12;

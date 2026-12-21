@@ -441,16 +441,6 @@ artiNoFireZones[] = {noFireZone_1,noFire_2}; 	// No Fire Zones. Artillery can no
 // choose a position on a map to strike. Very powerful with unlimited
 // range. 
 // 
-// vlsAiDisabled should be true, if you want the VLS Turret only react
-// on strikes ordered via this function.
-// This will deactivate any AI capabilities for the VLS to automatically
-// fire.
-// This will also disable the Turret in all UAV Terminals in the
-// Mission, see the players cannot take control of it.
-// This is the recommended setting, as the Turrets AI has sometimes
-// unforseen behaviour.
-//
-//
 // vlsDelay is meant to be used if you want to simulate the vls platform to
 // not be 'on the map'. If you have a specified compound/ship for the vls
 // launchplatform on the map, this can be 0.
