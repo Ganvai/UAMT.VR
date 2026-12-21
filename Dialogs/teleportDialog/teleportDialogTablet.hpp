@@ -99,6 +99,39 @@ class teleportDialogTablet
 
 	class Controls
 	{
+		class BtnDudd
+		{
+			type = 1;
+			idc = 999666;
+			x = safeZoneX + safeZoneW * 0.000001;
+			y = safeZoneY + safeZoneH * 0.000001;
+			w = safeZoneW * 0.00000001;
+			h = safeZoneH * 0.00000001;
+			style = 0+2;
+			text = "";
+			borderSize = 0;
+			colorBackground[] = {0,0,0,0};
+			colorBackgroundActive[] = {0,0,0,0};
+			colorBackgroundDisabled[] = {0,0,0,0};
+			colorBorder[] = {0,0,0,0};
+			colorDisabled[] = {0,0,0,0};
+			colorFocused[] = {0,0,0,0};
+			colorShadow[] = {0,0,0,0};
+			colorText[] = {0,0,0,0};
+			font = "PuristaMedium";
+			offsetPressedX = 0.001;
+			offsetPressedY = 0.001;
+			offsetX = 0;
+			offsetY = 0;
+			sizeEx = (((((safezoneW / safezoneH) min 0.001) / 0.001) / 25) * 1);
+			soundClick[] = {"\A3\ui_f\data\sound\RscButton\soundClick",0.09,1.0};
+			soundEnter[] = {"\A3\ui_f\data\sound\RscButton\soundEnter",0.09,1.0};
+			soundEscape[] = {"\A3\ui_f\data\sound\RscButton\soundEscape",0.09,1.0};
+			soundPush[] = {"\A3\ui_f\data\sound\RscButton\soundPush",0.09,1.0};
+			shadow = 0;
+			default = true;
+		};
+
 		class BtnArsenal
 		{
 			type = 1;
