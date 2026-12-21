@@ -1,19 +1,20 @@
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 //
-//				Ambient Fly By for Planes
+//						Ambient Fly By
 //
 // Spawns a vehicle randomly chosen from a List and lets them
 // fly over a randomly chosen Players position.
 // Planes are set to captive, won't engage anything and won't be
 // engaged.
 //
+// Runs for the whole mission. Configured in config.cpp.
+//
 // Script is en enhancement / combination of AmbientFlyBy Scripts
 // by Spiderman, SmartGun from TOB and R3vo from the BI Forums
 // 
 //------------------------------------------------------------------
 //------------------------------------------------------------------
-
 if (!isServer) exitWith {};
 
 private _AFBHeightPlane = getMissionConfigValue "AFBPHeight";

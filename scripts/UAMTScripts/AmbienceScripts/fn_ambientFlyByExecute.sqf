@@ -1,3 +1,26 @@
+//------------------------------------------------------------------
+//------------------------------------------------------------------
+//
+//						Ambient Fly By Execute
+//
+// Function to let a predefined Air Vehicle fly over the map from
+// one position to another.
+//
+// Used by ambientFlyBy Feature in UAMT. Can be called by Missionmaker
+// for specific Showcases.
+//
+// _vehicle CLASS - vehicle Class of the Air Vehicle you want to Spawn
+// _startPos POS-Array - Starting Position of the Fly By
+// _endPos POS-Array - End Position of the Fly By
+// _AFBHeight NUMBER - Height the Vehicle will fly in.
+// _speed NUMBER - Speed the vehicle will have. Attention: Larger Airplanes need higher speed
+//					and also a higher starting height.
+//
+// example:
+// [_vehicle,_startPos,_endPos,_AFBHeight,_speed] spawn UAMTafb_fnc_ambientFlyByExecute;
+//
+//------------------------------------------------------------------
+//------------------------------------------------------------------
 if !(isServer) exitWith {};
 
 params ["_vehicle","_startPos","_endPos","_AFBHeight","_speed"];
