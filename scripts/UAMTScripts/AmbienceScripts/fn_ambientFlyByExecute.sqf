@@ -34,11 +34,11 @@ _AFBVehicle setVelocity [
 //Setting the Waypoint for the FlyBy
 _Pilot MoveTo _endPos;
 
-private _distance = (_startPos distance2D _endPos) * 2.5;
+private _distance = _startPos distance2D _endPos;
 
-private _timeOut = _time;
+private _timeOut = time;
 //Suspending until the Vehicle reached the Despawn Position
-WaitUntil {sleep 2; (_startPos distance2D _AFBVehicle < _distance) || time - _timeOut > 240};
+WaitUntil {sleep 2; (_startPos distance2D _AFBVehicle > _distance) || time - _timeOut > 360};
 
 //Deleting Crew and Vehicle
 DeleteVehicleCrew _AFBVehicle;

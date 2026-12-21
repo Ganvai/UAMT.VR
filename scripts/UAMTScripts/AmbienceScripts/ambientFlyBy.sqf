@@ -16,40 +16,41 @@
 
 if (!isServer) exitWith {};
 
-_AFBHeightPlane = getMissionConfigValue "AFBPHeight";
-_AFBmaxTime = getMissionConfigValue "AFBmaxTime";
-_AFBmidTime = getMissionConfigValue "AFBmidTime";
-_AFBminTime = getMissionConfigValue "AFBminTime";
-_distance = getMissionConfigValue "AFBdistance";
-_vehicles = getMissionConfigValue "AFBVehicles";
-_rndMax = getMissionConfigValue "AFBAmount";
+private _AFBHeightPlane = getMissionConfigValue "AFBPHeight";
+private _AFBmaxTime = getMissionConfigValue "AFBmaxTime";
+private _AFBmidTime = getMissionConfigValue "AFBmidTime";
+private _AFBminTime = getMissionConfigValue "AFBminTime";
+private _distance = getMissionConfigValue "AFBdistance";
+private _vehicles = getMissionConfigValue "AFBVehicles";
+private _rndMax = getMissionConfigValue "AFBAmount";
 
 
 while {true} do {
-	_wait = random [_AFBminTime, _AFBmidTime, _AFBmaxTime];
+	private _wait = random [_AFBminTime, _AFBmidTime, _AFBmaxTime];
 	
 	sleep _wait;
 	
-	_players = allPlayers - entities "HeadlessClient_F";
-	
-	if (count _players > 0) then {
-		_targetPos = position (selectRandom _players);
+	// Only living players (no Headless Clients). If nobody is there, wait for the next round.
+	private _players = (allPlayers - entities "HeadlessClient_F") select {alive _x};
 
-		_vehicle = selectRandom _vehicles;
+	if (_players isEqualTo []) then {
+		private _targetPos = position (selectRandom _players);
 
-		_AFBHeight = 50;
-		_speed = 50;
+		private _vehicle = selectRandom _vehicles;
+
+		private _AFBHeight = 50;
+		private _speed = 50;
 
 		if (_Vehicle isKindOf "plane") then {
 			_AFBHeight = _AFBHeightPlane;
 			_speed = 300;
 		};
 
-		_dir = random 360;
-		_startPos = _targetPos getPos [_distance,_dir];
-		_endPos = _startPos getPos [(_distance * 2),(_dir + 180)];
+		private _dir = random 360;
+		private _startPos = _targetPos getPos [_distance,_dir];
+		private _endPos = _startPos getPos [(_distance * 2),(_dir + 180)];
 
-		_amount = round random [1,(_rndMax / 2),_rndMax];
+		private _amount = round random [1,(_rndMax / 2),_rndMax];
 
 		for "_i" from 1 to _amount do {
 
