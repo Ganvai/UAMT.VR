@@ -6,8 +6,8 @@
 // UAMT exclusive function. Only works with additional dependencies
 // in UAMT config and initServer with customised Event Handler
 //
-// Triggered by Eventhandler on civilian unit und chooses a
-// random message to be played wenn a Civilian is killed by a 
+// Triggered by Eventhandler on civilian unit and chooses a
+// random message to be played when a Civilian is killed by a
 // player
 //
 // Attributes:
