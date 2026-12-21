@@ -925,7 +925,7 @@ switch (getMissionConfigValue "colorgrading") do
 //------------------------------------------------------------------
 
 if (getMissionConfigValue "foggybreath" == "true") then {
-	_units = if (!isMultiplayer) then {switchableUnits} else {playableUnits};
+	private _units = if (!isMultiplayer) then {switchableUnits} else {playableUnits};
 	{[_x, 0.03] execVM "scripts\UAMTScripts\AmbienceScripts\foggy_breath.sqf"} forEach _units;
 };
 

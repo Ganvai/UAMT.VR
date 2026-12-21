@@ -5,7 +5,7 @@ modified by Xeno
 //initPlayerLocal.sqf at the end of file
 //FoggyBreath____________________________________________________________
 	_units = if (!isMultiplayer) then {switchableUnits} else {playableUnits};
-	{[_x, 0.03] execVM "scripts\foggy_breath.sqf"} forEach _units;
+	{[_x, 0.03] execVM "UAMTscripts\AmbienceScripts\foggy_breath.sqf"} forEach _units;
 
 */
 if (!hasInterface) exitWith {};

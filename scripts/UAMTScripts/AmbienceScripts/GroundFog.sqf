@@ -11,7 +11,7 @@
 //						AI, so be careful with that.
 //
 // example:
-// handle = [0.005] execVM "scripts\GroundFog.sqf";
+// handle = [0.005] execVM "UAMTscripts\AmbienceScripts\GroundFog.sqf";
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 if (!hasInterface) exitWith {};
@@ -27,7 +27,7 @@ _ps setParticleCircle [0.1, [0, 0, 0]];
 _ps setDropInterval 0.01;
 
 while {true} do {
-	waitUntil {vehicle player == player};
+	waitUntil {sleep 1; vehicle player == player};
 	sleep 2;
 	_ps setPos position vehicle player;
 };
