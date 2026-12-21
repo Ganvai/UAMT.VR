@@ -564,7 +564,7 @@ class CfgFunctions
 	#include "Dialogs\supportMenuDialog\supportMenuDialogConfig.hpp"
 	#include "Dialogs\loadoutDialog\loadoutDialogConfig.hpp"
 	#include "MissionSpecifics\missionCFGFunctions.hpp"
-	#include "Dialogs\doorkeypad\doorkeypad_config.hpp"
+	#include "Dialogs\doorKeypad\doorKeypad_config.hpp"
 
 	#include "Dialogs\casDialog\casDialogConfig.hpp"
 	#include "Dialogs\hfsDialog\hfsDialogConfig.hpp"

@@ -976,7 +976,7 @@ if (getMissionConfigValue "sandstorm" == "true") then {
 //
 //------------------------------------------------------------------
 //------------------------------------------------------------------
-execVM "MissionSpecifics\MSInitPlayerLocal.sqf";
+execVM "MissionSpecifics\MSinitPlayerLocal.sqf";
 
 
 //------------------------------------------------------------------
@@ -994,7 +994,7 @@ if (!_devMode) then {
 	"dynamicBlur" ppEffectCommit 3;
 
 	//You can of course take this out but we would appreciate if you give us a little credit for all the work
-	["images\Logo.paa",[0.16,0.1,0.6,0.8],10,5,2] spawn BIS_fnc_textTiles;
+	["images\logo.paa",[0.16,0.1,0.6,0.8],10,5,2] spawn BIS_fnc_textTiles;
 
 	sleep 10;
 

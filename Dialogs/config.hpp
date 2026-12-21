@@ -15,10 +15,10 @@
 #include "teleportDialog\teleportDialogTablet.hpp"
 #include "teleportDialog\teleportDialogPaper.hpp"
 
-#include "timeDialog\timeDialogTablet.hpp"
+#include "timeDialog\TimeDialogTablet.hpp"
 #include "timeDialog\timeDialogPaper.hpp"
 
-#include "doorkeypad\doorkeypad.hpp"
+#include "doorKeypad\doorKeypad.hpp"
 
 //Support Feature Dialogs
 #include "artDialog\artDialogTablet.hpp"

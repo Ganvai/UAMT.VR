@@ -74,4 +74,4 @@ if (!isServer && !hasInterface) then {[] call UAMT_fnc_cFInit;};
 //
 //------------------------------------------------------------------
 //------------------------------------------------------------------
-execVM "MissionSpecifics\MSInit.sqf";
+execVM "MissionSpecifics\MSinit.sqf";

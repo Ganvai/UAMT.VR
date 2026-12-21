@@ -204,7 +204,7 @@ class timeDialogTablet
 				border = "\A3\ui_f\data\gui\cfg\scrollbar\border_ca.paa";
 				
 			};
-			onLoad = execVM "Dialogs\timeDialog\timelist.sqf";
+			onLoad = execVM "Dialogs\timeDialog\timeList.sqf";
 			default = false;
 		};
 		

@@ -485,7 +485,7 @@ if ( getMissionConfigValue "hfsFeature" == "true" ) then {
 //------------------------------------------------------------------
 
 if (getMissionConfigValue "AFBActivated" == "true") then {
-	execVM "scripts\UAMTScripts\AmbienceScripts\AmbientFlyBy.sqf";
+	execVM "scripts\UAMTScripts\AmbienceScripts\ambientFlyBy.sqf";
 };
 
 //------------------------------------------------------------------
@@ -797,4 +797,4 @@ if isClass (configFile >> "CfgPatches" >> "ace_main") then
 //
 //------------------------------------------------------------------
 //------------------------------------------------------------------
-execVM "MissionSpecifics\MSInitServer.sqf";
+execVM "MissionSpecifics\MSinitServer.sqf";
