@@ -104,7 +104,7 @@ _pad setObjectTextureGlobal [0,"Dialogs\keypad_locked_CO.paa"];
 	{ 
 		params ["_target", "_caller", "_actionId", "_arguments"];
 		_arguments params ["_pad","_house","_code","_doors"];
-		[_pad,_house,_code,_doors,_target,_actionID] call doorKeypad_fnc_keypadInput;
+		[_pad,_house,_code,_doors] call doorKeypad_fnc_keypadInput;
 	}, 
 	{}, 
 	[_pad,_house,_code,_doors], 

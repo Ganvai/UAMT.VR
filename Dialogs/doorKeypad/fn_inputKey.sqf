@@ -1,9 +1,18 @@
+//-------------------------------------------------------------------------------
+// Adds a number to the input field of the keypad dialog. Called by the number buttons.
+//
+// Attributes:
+// _number: String - The number that was pressed
+//-------------------------------------------------------------------------------
 params ["_number"];
 
-_pad = (nearestObjects [player,["Land_Tablet_01_F", "Land_Tablet_02_F", "Land_Tablet_02_black_F", "Land_Tablet_02_sand_F"],3,false]) select 0;
-_code = _pad getVariable "_code";
+private _data = uiNamespace getVariable ["doorKeypad_data",[]];
+if (_data isEqualTo []) exitWith {};
 
-_text = ctrlText 9900200;
+private _pad = _data select 0;
+private _code = _data select 2;
+
+private _text = ctrlText 9900200;
 
 //check if Keypad is already full
 if (count _text >= count _code) exitWith {

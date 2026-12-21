@@ -1,14 +1,18 @@
-params ["_pad","_house","_code","_doors","_target","_actionID"];
+//-------------------------------------------------------------------------------
+// Opens the keypad dialog. Started by the hold action of UAMT_fnc_createKeypad and runs on the player.
+// The data is stored local in uiNamespace, so UAMT_fnc_inputKey and keypadConfirm can read it while the dialog is open.
+//
+// Attributes:
+// _pad: Object - The keypad (tablet)
+// _house: Object - The building with the locked doors
+// _code: String - The code that unlocks the doors
+// _doors: Array of Numbers - The door numbers that get unlocked
+//-------------------------------------------------------------------------------
+params ["_pad","_house","_code","_doors"];
 
-_display = createDialog ["doorKeypad",true];
+// Has to be set before the dialog opens
+uiNamespace setVariable ["doorKeypad_data",[_pad,_house,_code,_doors]];
+
+createDialog ["doorKeypad",true];
 
 playSound3D ["A3\Sounds_F_Orange\MissionSFX\orange_PeriodSwitch_Notification.wss",_pad];
-
-_pad setVariable ["_pad",_pad,true];
-_pad setVariable ["_house",_house,true];
-_pad setVariable ["_code",_code,true];
-_pad setVariable ["_doors",_doors,true];
-_pad setVariable ["_target",_target,true];
-_pad setVariable ["_actionID",_actionID,true];
-
-
