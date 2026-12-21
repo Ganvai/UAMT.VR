@@ -115,7 +115,7 @@ if (_pilotTalking == "true") then {
 	};
 
 	// Wait until the pilot is done talking (voice line is about 10.7 s long), otherwise the fade cuts the audio
-	sleep 12;
+	sleep 10;
 };
 
 // Black Fade transition to mask timejump and move to approach position
