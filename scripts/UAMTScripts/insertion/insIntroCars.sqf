@@ -26,8 +26,8 @@ private _ambLight = 12;
 //set Music to zero for FadeIn
 0 fadeMusic 0;
 
-// Debug Play, needed because sometimes Arme has problems starting a Track
-// that is not defined in the Missions CfGMusic.
+// Debug Play, needed because sometimes Arma has problems starting a track
+// that is not defined in the mission's CfgMusic.
 playMusic ["MainTheme_F_Tank",167];
 
 sleep 1;
@@ -48,8 +48,8 @@ private _target = vehicle player;
 _camera camSetTarget _target;
 _camera camCommit 0;
 
-_startPos = getMarkerPos ["insCarCam1_1",true];
-_endPos = getMarkerPos ["insCarCam1_2",true];
+private _startPos = getMarkerPos ["insCarCam1_1",true];
+private _endPos = getMarkerPos ["insCarCam1_2",true];
 
 _camera camCommit 0;
 _camera camSetPos _startPos;
