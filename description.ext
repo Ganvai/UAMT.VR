@@ -401,9 +401,15 @@ class CfgSounds
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
 
-	class msg_HALOClimbStart {
-		name = "msg_HALOClimbStart";										// how the sound is referred to in the editor
-		sound[] = {"sounds\UAMTSounds\insertion\msg_HALOClimbStart.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+	class msg_HALOClimb4000 {
+		name = "msg_HALOClimb4000";										// how the sound is referred to in the editor
+		sound[] = {"sounds\UAMTSounds\insertion\msg_HALOClimb4000.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
+		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
+	};
+
+	class msg_HALOClimb7000 {
+		name = "msg_HALOClimb7000";										// how the sound is referred to in the editor
+		sound[] = {"sounds\UAMTSounds\insertion\msg_HALOClimb7000.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
 
