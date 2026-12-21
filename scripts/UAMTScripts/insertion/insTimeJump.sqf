@@ -1,18 +1,25 @@
-//Needed for fadeMusic to work
+//--------------------------------------------------------------------------------------------------------------------------
+// Black fade transition that masks the time jump of the HALO insertion. Runs on every player (started with remoteExec by
+// HALOexecute.sqf).
+//--------------------------------------------------------------------------------------------------------------------------
+
+if (!hasInterface) exitWith {};
+
+// Needed for fadeMusic to work
 ace_hearing_disableVolumeUpdate = true;
 
-titletext ["","BLACK",2];
+titleText ["","BLACK",2];
 
 3 fadeSound 0;
 3 fadeEnvironment 0;
 
 sleep 4;
 
-titletext ["<t size='3' font='PuristaBold'>30 mike later</t>","BLACK FADED",1,true,true];
+titleText ["<t size='3' font='PuristaBold'>30 mike later</t>","BLACK FADED",1,true,true];
 
 sleep 5;
 
-titletext ["<t size='3' font='PuristaBold'>30 mike later</t>","BLACK IN",1,true,true];
+titleText ["<t size='3' font='PuristaBold'>30 mike later</t>","BLACK IN",1,true,true];
 
 5 fadeSound 1;
 5 fadeEnvironment 1;

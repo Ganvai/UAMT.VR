@@ -1,9 +1,13 @@
+//--------------------------------------------------------------------------------------------------------------------------
+// HALO insertion intro (cutscene with title and ticker). Runs on every player, started by HALOexecute.sqf.
+// Needs the camera markers insHaloCam1_1/_2 and insHaloCam2_1/_2 on the map.
+//--------------------------------------------------------------------------------------------------------------------------
 if (isDedicated) exitWith {};
 
-_ttline1 = format ["<t color='#ffffff' size='2'>%1</t>",getMissionConfigValue "introM"];
-_ttline2 = format ["<t color='#ffffff' size='2'>%1</t>",getMissionConfigValue "backgroundM"];
-_ttline3 = format ["<t color='#ffffff' size='2'>%1</t>",getMissionConfigValue "missionM"];
-_ttline4 = format ["<t color='#ffffff' size='1'>%1<br/>____________________</t><br/><t color='#ffffff' size='5'>%2</t><br/><br/><img image='images\Clan-Logo.paa' shadow='0' size='8'/>",getMissionConfigValue "titleHeader",getMissionConfigValue "title"];
+private _ttline1 = format ["<t color='#ffffff' size='2'>%1</t>",getMissionConfigValue "introM"];
+private _ttline2 = format ["<t color='#ffffff' size='2'>%1</t>",getMissionConfigValue "backgroundM"];
+private _ttline3 = format ["<t color='#ffffff' size='2'>%1</t>",getMissionConfigValue "missionM"];
+private _ttline4 = format ["<t color='#ffffff' size='1'>%1<br/>____________________</t><br/><t color='#ffffff' size='5'>%2</t><br/><br/><img image='images\Clan-Logo.paa' shadow='0' size='8'/>",getMissionConfigValue "titleHeader",getMissionConfigValue "title"];
 
 sleep 4;
 
@@ -11,14 +15,14 @@ sleep 4;
 ace_hearing_disableVolumeUpdate = true;
 
 // Set threshold for NVGs
-_dynLightBrightness = 50;
-_ambLight = 12;
+private _dynLightBrightness = 50;
+private _ambLight = 12;
 
 //set Music to zero for FadeIn
 0 fadeMusic 0;
 
-// Debug Play, needed because sometimes Arme has problems starting a Track
-// that is not defined in the Missions CfGMusic.
+// Debug Play, needed because sometimes Arma has problems starting a track
+// that is not defined in the mission's CfgMusic.
 playMusic ["MainTheme_F_Tank",167];
 
 sleep 1;
@@ -29,17 +33,17 @@ playMusic ["MainTheme_F_Tank",167];
 player action ["nvGogglesOff", player];
 
 //Camera creating
-_camera = "camera" camCreate [0,0,0];
+private _camera = "camera" camCreate [0,0,0];
 _camera cameraEffect ["internal","back"];
 
 showCinemaBorder true;
 
-_target = vehicle player;
+private _target = vehicle player;
 _camera camSetTarget _target;
 _camera camCommit 0;
 
-_startPos = getMarkerPos ["insHaloCam1_1",true];
-_endPos = getMarkerPos ["insHaloCam1_2",true];
+private _startPos = getMarkerPos ["insHaloCam1_1",true];
+private _endPos = getMarkerPos ["insHaloCam1_2",true];
 
 _camera camCommit 0;
 _camera camSetPos _startPos;
@@ -81,7 +85,7 @@ titleText [_ttline2, "PLAIN", 1, true, true];
 
 waitUntil { camCommitted _camera; };
 
-_pos = getPosATL _target;
+private _pos = getPosATL _target;
 _startPos = _target getRelPos [40, 170];
 _endPos = _target getRelPos [40, 10];
 _startPos set [2,((_pos select 2) * 2)];
