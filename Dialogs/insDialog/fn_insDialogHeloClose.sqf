@@ -1,14 +1,14 @@
+//--------------------------------------------------------------------------------------------------------------------------
+// Closes the helicopter setup dialog and removes all local waypoint markers of the player.
+//--------------------------------------------------------------------------------------------------------------------------
+
 closeDialog 0;
 onMapSingleClick "";
 
 {
-	_waypoints = _x select 2;
-	
-	for "_i" from 0 to ((count _waypoints) - 1) do {
-		_markerName = _waypoints select _i;
-		deleteMarkerLocal _markerName;
-	};
-}forEach (player getVariable ["insHeloArray",[]]);
+	{
+		deleteMarkerLocal _x;
+	} forEach (_x select 2);
+} forEach (player getVariable ["insHeloArray",[]]);
 
-player setVariable ["insHeloArray",[],true];
-
+player setVariable ["insHeloArray",[]];

@@ -4,7 +4,7 @@
 <t size='0.9'>1. Select a helicopter from the dropbox.<br/>
 2. Click on the map to set as many waypoints as you like.<br/>
 3. The last waypoint you set will be the Landing Zone for the helicopter.<br/>
-4. When you are done, select the next helicopter and repeat.</t><br/>
+4. The helicopters will return to base after all players have exited the vehicle.<br/>
 <br/>
 <t size='0.9' underline='1'>Important to know:</t><br/>
 <t size='0.9'>1. You have to set the path for each helicopter.<br/>
