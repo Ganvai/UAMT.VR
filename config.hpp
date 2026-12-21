@@ -742,7 +742,7 @@ UAMTrCRadio10M			= "Code 10 - Not Ready";
 // Consider which side they are on or if use at all when making AA Part of your Mission (for immerion reasons)
 // The AFB will always be close to at least one Player. Consider this when setting the spawn time so it doesn't happen to often
 //------------------------------------------------------------------
-AFBActivated = true;	// Activate AFB for Planes
+AFBActivated = true;	// Activate the Ambient Fly By (planes and helicopters from AFBVehicles)
 AFBPHeight = 300;			// Height for Planes. Needed for some of the larger planes like C-130, which are likely to crash at heights under 300.
 AFBmaxTime = 1800;			// Max Time between AFB, std. 30 min = 1800
 AFBmidTime = 1200;			// Mid Time between AFB, std. 20 min = 1200
