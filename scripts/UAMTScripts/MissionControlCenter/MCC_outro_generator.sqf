@@ -35,7 +35,7 @@ private _playerName = (toUpper profileName) splitString "" joinString " ";
 
 private _ttLine1 = format ["<t color='#ffffff' size='3' font='RobotoCondensed' shadow = '2' >%1</t>",_line1];
 private _ttLine2 = format ["<t color='#ffffff' size='3' font='RobotoCondensed' shadow = '2' >%1</t>",_line2];
-private _ttLine3 = format ["<br/><br/><br/><br/><img image='images\Clan-Logo.paa' shadow='0' size='10'/><br/><br/><t color='#ffffff' size='3' font='RobotoCondensed' shadow = '2' >G R E A T   W O R K,   %1</t><br/><br/><t color='#ffffff' size='1.5' font='RobotoCondensed' shadow = '2' >%2</t>", _playerName,_tyUnderline];
+private _ttLine3 = format ["<br/><br/><br/><br/><img image='images\clanLogo.paa' shadow='0' size='10'/><br/><br/><t color='#ffffff' size='3' font='RobotoCondensed' shadow = '2' >G R E A T   W O R K,   %1</t><br/><br/><t color='#ffffff' size='1.5' font='RobotoCondensed' shadow = '2' >%2</t>", _playerName,_tyUnderline];
 
 
 //Switch to choose track and set Times
