@@ -9,7 +9,6 @@ private _unit = player;
 private _target = vehicle _unit;
 private _dynLightBrightness = 50;
 private _ambLight = 12;
-private _vehCamDist = 0;
 
 private _relCamPos = [];
 private _rnd = 0;

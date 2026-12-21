@@ -4,14 +4,11 @@ _camera cameraEffect ["internal","back"];
 camUseNVG false;
 showCinemaBorder true;
 
-// Set variable for Eventhandler Exit
-
 // variables
 private _unit = player;
 private _target = vehicle _unit;
 private _dynLightBrightness = 50;
 private _ambLight = 12;
-private _vehCamDist = 0;
 
 private _relCamPos = [];
 private _rnd = 0;

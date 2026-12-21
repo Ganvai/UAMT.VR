@@ -1,4 +1,4 @@
-if (isDedicated) exitWith {};
+if (!hasInterface) exitWith {};
 
 private _vehicle = vehicle player;
 private _cVmMode = "";
@@ -17,7 +17,7 @@ private _personTurret = false;
 }forEach _crew;
 
 if ( (_role isNotEqualTo "cargo") && !(_role isEqualTo "turret" && _personTurret)) exitWith {
-    _msg = "Uh, better focus on your task at hand.";
+    private _msg = "Uh, better focus on your task at hand.";
     if (_role isEqualTo "driver") then { _msg = "Oh my god, who is driving this thing? Oh right, its you. So maybe we focus on the street?";};
     if (_role isEqualTo "gunner") then  { _msg = "Mh, maybe you should keep your eyes open and focus on the very expensive and deadly vehicle we are in?";};
     if (_role isEqualTo "commander") then  { _msg = "Oh right, you are commanding this vehicle. Ha, damn, maybe we focus on that, huh?";};
