@@ -216,12 +216,6 @@ class CfgSounds
 		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
 	};
 	
-	class msg_CASLostApproach {
-		name = "msg_CASLostApproach";										// how the sound is referred to in the editor
-		sound[] = {"sounds\UAMTSounds\cas\msg_CASLostApproach.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
-		titles[] = {0, ""}; 												// subtitle delay in seconds, subtitle text
-	};
-	
 	class msg_CASLostExtract {
 		name = "msg_CASLostExtract";										// how the sound is referred to in the editor
 		sound[] = {"sounds\UAMTSounds\cas\msg_CASLostExtract.ogg", 1, 1}; 	// filename, volume, pitch, distance (optional)
