@@ -10,10 +10,11 @@ if (_backpack == "") exitWith {
 	closeDialog 0;
 };
 
-// Only swap when the player wears the parachute or no backpack at all, so no other backpack gets deleted
+// Only swap when the player wears a parachute or no backpack at all, so no other backpack gets deleted
 private _parachute = toLower (getMissionConfigValue "insHALOParachutes");
+private _current = toLower (backpack player);
 
-if !((toLower (backpack player)) in ["",_parachute]) exitWith {
+if !(_current == "" || {_current == _parachute} || {"parachute" in _current}) exitWith {
 	["You are wearing another backpack than the parachute. Take it off or store it first.", "Error"] call BIS_fnc_guiMessage;
 	closeDialog 0;
 };
