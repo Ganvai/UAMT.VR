@@ -3,7 +3,7 @@
 //
 //					Door Keypads
 //
-// This function allows you to create keypads on doors with the help of Tablet Assetts
+// This function allows you to create keypads on doors with the help of Tablet Assets
 //
 // Place a Rugged Tablet or a "civilian" Tablet next to a door of a building and 
 // add the Function in the init Field.
@@ -17,10 +17,10 @@
 // Disable simulation and damage in the Editor or init. Does not work with 
 // Simple Object or Local Only!
 // 
-// Be carefull when placing the Tablets! Make sure the user can get close enough 
+// Be careful when placing the Tablets! Make sure the user can get close enough
 // to use the hold Action.
 // The "civilian" Tablet has the habit of not showing the Hold Action when it is 
-// to "deeply" inserted into the Building. Most of the time it needs to "hover" 
+// too "deeply" inserted into the Building. Most of the time it needs to "hover"
 // a bit in front of the Building wall. 
 //
 // Don't place it on a door. The tablet will stay at its position when the door 
@@ -29,7 +29,7 @@
 // You can lock any door of that building. Going in Eden Editor into Special States 
 // helps you finding the Door Numbers you want to lock.
 //
-// Atttributes:
+// Attributes:
 // pad: Object / The Pad the Keypad will work from
 // code: String / The Code that will unlock all defined doors
 // doors: Array of Numbers / Optional / The Door numbers you want to lock with the Keypad
@@ -59,7 +59,7 @@
 //
 // Please pay attention to the surroundings on the map. There are a lot of
 // objects that are inheriting from the Class "HouseBase" even though they are
-// definetly not houses (like Street lamps for example). If these objects are closer
+// definitely not houses (like Street lamps for example). If these objects are closer
 // to the keypad than the actual object (the distance is measured from the middle of
 // the object, so even when you have a keypad in  the wall of the house, when there
 // is a street lamp directly in front, the function will attach to the street lamp.
@@ -75,10 +75,18 @@ if (!isServer) exitWith {};
 
 params ["_pad","_code",["_doors",[1]],["_objectType","HouseBase"]];
 
-_house = nearestObject [_pad,_objectType];
+// The code has to be a String. A number is converted (leading zeros and very long numbers need a String)
+if (_code isEqualType 0) then {_code = format ["%1",_code];};
+
+private _house = nearestObject [_pad,_objectType];
+
+// Without a house nothing can be locked, so do not create the keypad at all
+if (isNull _house) exitWith {
+	diag_log format ["UAMT Keypad: No object of type '%1' found near %2. Doors are not locked, keypad was not created.",_objectType,_pad];
+};
 
 {
-	_doorName = format ["bis_disabled_Door_%1",_x];
+	private _doorName = format ["bis_disabled_Door_%1",_x];
 	_house setVariable [_doorName,1,true];
 }forEach _doors;
 
@@ -104,4 +112,4 @@ _pad setObjectTextureGlobal [0,"Dialogs\keypad_locked_CO.paa"];
 	100, 
 	false, 
 	false 
-] remoteExec ["BIS_fnc_holdActionAdd",0,_pad];
+] remoteExec ["BIS_fnc_holdActionAdd",[0,-2] select isDedicated,_pad];
