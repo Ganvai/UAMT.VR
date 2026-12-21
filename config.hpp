@@ -78,7 +78,7 @@ missionstartedfeat	= true; 		// Sets if the "Mission Started"-Feature is availab
 // After the Mission was started, every JIP Player will be spawned on the Object "base" (Therefor its best if its a flat object, like invisible Helipads).
 // This is used for Missions that start "in field" where spawning would be normally dangerous or the Base Menu is not available.
 // Needs the Variable "missionStarted". It is automatically set when you use the Mission Start function in the MCC as Zeus or when
-// you start an Intro sequence via: "scripts\UAMT-Scripts\MissionControlCenter\MCC_chapter_missionstart.sqf" remoteExec ["execVM",2];
+// you start an Intro sequence via: "scripts\UAMTScripts\MissionControlCenter\MCC_chapter_missionstart.sqf" remoteExec ["execVM",2];
 // Look into the script to learn more about functions how you can call it.
 // If you don't use it, you can set it manually in a Script via:
 // missionStarted = true;
