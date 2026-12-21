@@ -1,21 +1,34 @@
+//--------------------------------------------------------------------------------------------------------------------------
+// HALO insertion control (server only)
+// Called by UAMTins_fnc_insDialogHALOCall. Prepares the HALO aircraft, creates the markers and tasks, starts the execution script
+// and waits until all players are aboard or the insertion is cancelled.
+//--------------------------------------------------------------------------------------------------------------------------
+
 if (!isServer) exitWith {};
 
 params ["_haloPos","_haloDir",["_side",west]];
 
-_haloVeh = missionNameSpace getVariable [(getMissionConfigValue "insHALOVeh"),objNull];
-_grpHalo = group _haloVeh;
-_dir = _haloDir getDir _haloPos;
-_supportCustomAudio = true;
-
-if !(getMissionConfigValue "supportCustomAudio" isEqualto "custom") then {
-	_supportCustomAudio = false;
+// Atomic check so two players confirming at the same time can not start the insertion twice
+private _free = false;
+isNil {
+	if !(missionNameSpace getVariable ["insServerActive",false]) then {
+		missionNameSpace setVariable ["insServerActive",true];
+		_free = true;
+	};
 };
+if (!_free) exitWith {};
+
+private _haloVeh = missionNameSpace getVariable [(getMissionConfigValue "insHALOVeh"),objNull];
+private _grpHalo = group _haloVeh;
+private _dir = _haloDir getDir _haloPos;
+private _customAudio = (getMissionConfigValue "insCustomAudio" == "true");
+
 createMarker ["insHALOMrk",_haloPos];
 "insHALOMrk" setMarkerAlpha 1;
 "insHALOMrk" setMarkerType "hd_destroy_noShadow";
 "insHALOMrk" setMarkerText "HALO Drop Pos";
 
-createMarkerLocal ["insHALODirMrk",_haloDir];
+createMarker ["insHALODirMrk",_haloDir];
 "insHALODirMrk" setMarkerAlpha 1;
 "insHALODirMrk" setMarkerType "hd_arrow_noShadow";
 "insHALODirMrk" setMarkerText "HALO Approach Vector";
@@ -24,48 +37,43 @@ createMarkerLocal ["insHALODirMrk",_haloDir];
 
 _haloVeh lock false;
 
-
 _grpHalo setBehaviour "CARELESS";
 
+// Task: board the aircraft
 private _title = "Board HALO Aircraft";
 private _description = "Board the Aircraft for HALO Jump to start the Mission. ALL soldiers must be in the HALO aircraft.";
 private _waypoint = "";
 
 [true, "task00boardVehicle", [_description, _title, _waypoint], _haloVeh, true] call BIS_fnc_taskCreate;
 
-_haloMarker = createMarker ["HALO Aircraft", _haloVeh];
+private _haloMarker = createMarker ["HALO Aircraft", _haloVeh];
 _haloMarker setMarkerText "HALO Aircraft";
 _haloMarker setMarkerType "hd_pickup_noShadow";
 
+// Pilot message
 if (getMissionConfigValue "supportMessages" == "true") then {
-	if (_supportCustomAudio) then {
-		["HALO Aircraft is ready and waiting for you. Get your parachutes and board the Aircraft.","Pilot","msg_HALOReady",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	}
-	else {
-		["HALO Aircraft is ready and waiting for you. Get your parachutes and board the Aircraft.","Pilot","Radio",_side] remoteExec ["UAMT_fnc_quickMsg",2];
-	};
+	private _sound = ["Radio","msg_HALOReady"] select _customAudio;
+	["HALO Aircraft is ready and waiting for you. Get your parachutes and board the Aircraft.","Pilot",_sound,_side] call UAMT_fnc_quickMsg;
 };
 
-_haloCrate = missionNameSpace getVariable [(getMissionConfigValue "parachuteCrate"),objNull];
+private _haloCrate = missionNameSpace getVariable [(getMissionConfigValue "parachuteCrate"),objNull];
 
+// Task: get a parachute (different procedure with and without BackpackOnChest)
 if (isClass(configFile >> "cfgPatches" >> "BackpackOnChest")) then {
-	_insNoBoC = "";
-	private _title = "Pack a Parachute";
-	private _description = "Grab a Parachute from the crate. Put your backpack on chest before!";
-	private _waypoint = "";
-
-	[true, "taskinsParachute", [_description, _title, _waypoint], _haloCrate, true] call BIS_fnc_taskCreate;
-}else {
-	private _title = "Parachute at the Drop Crate";
-	private _description = "Your equipment is to heavy to jump with it. Store it in the deployed crate and exchange it for a Parachute.<br/><br/>The crate will be dropped in the Drop Zone. There you can retrieve your gear.";
-	private _waypoint = "";
-
-	[true, "taskinsParachute", [_description, _title, _waypoint], _haloCrate, true] call BIS_fnc_taskCreate;
+	_title = "Pack a Parachute";
+	_description = "Grab a Parachute from the crate. Put your backpack on chest before!";
+}
+else {
+	_title = "Parachute at the Drop Crate";
+	_description = "Your equipment is to heavy to jump with it. Store it in the deployed crate and exchange it for a Parachute.<br/><br/>The crate will be dropped in the Drop Zone. There you can retrieve your gear.";
 };
 
-[[_haloVeh,getMissionConfigValue "insHaloDoors",_haloPos,_dir,52,_haloCrate,_side,"scripts\UAMTScripts\insertion\insIntroHalo.sqf",getMissionConfigValue "supportMessages",_supportCustomAudio],"scripts\UAMTScripts\insertion\haloexecute.sqf"] remoteExec ["execVM",2];
+[true, "taskinsParachute", [_description, _title, _waypoint], _haloCrate, true] call BIS_fnc_taskCreate;
 
-waitUntil {sleep 1; {vehicle _x in _haloVeh} count (call BIS_fnc_listPlayers) == count(call BIS_fnc_listPlayers) || missionNameSpace getVariable ["insertionCancel",false]};
+// Start the execution script (runs on the server)
+[_haloVeh,getMissionConfigValue "insHALODoors",_haloPos,_dir,52,_haloCrate,_side,"scripts\UAMTScripts\insertion\insIntroHalo.sqf",getMissionConfigValue "supportMessages",_customAudio] execVM "scripts\UAMTScripts\insertion\HALOexecute.sqf";
+
+waitUntil {sleep 1; {_x in _haloVeh} count (call BIS_fnc_listPlayers) == count (call BIS_fnc_listPlayers) || missionNameSpace getVariable ["insertionCancel",false]};
 
 deleteMarker _haloMarker;
 
@@ -73,8 +81,6 @@ if (missionNameSpace getVariable ["insertionCancel",false]) exitWith {
 	["task00boardVehicle",true,true] call BIS_fnc_deleteTask;
 	["taskinsParachute",true,true] call BIS_fnc_deleteTask;
 
-	missionNameSpace setVariable ["insertionCancel",false,true];
-	
 	deleteMarker "insHALOMrk";
 	deleteMarker "insHALODirMrk";
 
@@ -82,18 +88,20 @@ if (missionNameSpace getVariable ["insertionCancel",false]) exitWith {
 		_haloVeh animateDoor [_x,0];
 		_haloVeh animate [_x,0];
 	} forEach (getMissionConfigValue "insHALODoors");
-	
+
 	{
 		if (isPlayer _x) then {
 			_x moveOut _haloVeh;
 		};
 	} forEach (crew _haloVeh);
-	
+
 	_haloVeh lock true;
-	
+
+	// EditCancel waits for this flag (and the one from the execution script) and resets all flags itself
 	missionNameSpace setVariable ["insControlCancelled",true,true];
 };
 
+missionNameSpace setVariable ["insBoarded",true,true];
 missionNameSpace setVariable ["missionStarted",true,true];
 
 ["task00boardVehicle", "SUCCEEDED"] call BIS_fnc_taskSetState;

@@ -1,5 +1,5 @@
 if (getMissionConfigValue "insCustomAudio" == "true") then {
-	(missionNameSpace getVariable ["insMethodObj",objNull]) say3D "msg_insertion";
+	(missionNameSpace getVariable [getMissionConfigValue "insMethodObj",objNull]) say3D "msg_insertion";
 };
 
 if (missionNameSpace getVariable ["insertionActual",""] == "") then {
