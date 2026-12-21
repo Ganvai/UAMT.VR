@@ -696,31 +696,27 @@ welcomeMessage = true;
 // You edit the Radio codes to your liking as well
 //------------------------------------------------------------------
 //------------------------------------------------------------------
-radioCodeFeature	= true;			// Enables an ACE Self Interact Option for Players to send Radio Codes (meant for Groupleaders communicating with TOC)
+UAMTrCFeature	= true;			// Enables an ACE Self Interact Option for Players to send Radio Codes (meant for Groupleaders communicating with TOC)
 
-recipientConfig[]	= {Groupleader,Squadleader,TOC,Fox,Hotel,Sierra};	// Sets who recieves sended radio codes. You can enter Loadout roles and GroupIDs in here. 
+UAMTrCRecipients[]	= {Groupleader,Squadleader,TOC,Fox,Hotel,Sierra};	// Sets who recieves sended radio codes. You can enter Loadout roles and GroupIDs in here.
 																		// Seperater must be a comma: ","
 																		// If you create new Groups that are not Having a Groupleader or are Special Tactics Groups where everybody 
 																		// should be able to use Radio Codes, they must be added here manually.
 
-EverybodyCanListen 	= true;			// Enables the Option to Leave and Join the Radio Code Channel for everyone. If not, only the Roles and Groups in recipientconfig 
+UAMTrCListening = true;			// Enables the Option to Leave and Join the Radio Code Channel for everyone. If not, only the Roles and Groups in recipientconfig
 									// will see the Radiocode Options. Should be true by default as this only can help players understand whats up in a bigger scenario.
 
-EverybodyCanSend	= false;		// Enables the Option for everybody to send Radio Code Messages.
-									// Also, this is in fact how it works in reality, we know that this depends highly on the discipline of the Playerbase, 
-									// so feel free to set it on false if it is not working ingame
-
 // Here you can edit the Radio Codes. Right now it is limited to 10. You cannot add more Codes. If you want fewer Codes, just empty the string (example: radio10M = "";)
-radio1M 			= "Code 1 - TOC Come In";
-radio2M 			= "Code 2 - Arrival on Scene";
-radio3M 			= "Code 3 - Assignment Complete";
-radio4M 			= "Code 4 - Waiting for Orders";
-radio5M 			= "Code 5 - Tango spotted";
-radio6M 			= "Code 6 - Recieving Fire";
-radio7M 			= "Code 7 - In Firefight";
-radio8M 			= "Code 8 - Personal Wounded";
-radio9M 			= "Code 9 - Clear";
-radio10M			= "Code 10 - Groupleader Down";
+UAMTrCRadio1M 			= "Code 1 - Call Request";
+UAMTrCRadio2M 			= "Code 2 - Moving into Position";
+UAMTrCRadio3M 			= "Code 3 - Arrival on Scene";
+UAMTrCRadio4M 			= "Code 4 - Enemy Spotted";
+UAMTrCRadio5M 			= "Code 5 - Troops in Contact";
+UAMTrCRadio6M 			= "Code 6 - MassCas";
+UAMTrCRadio7M 			= "Code 7 - Needs Help";
+UAMTrCRadio8M 			= "Code 8 - Message Received";
+UAMTrCRadio9M 			= "Code 9 - Stand By";
+UAMTrCRadio10M			= "Code 10 - Not Ready";
 
 // Sadly by now, you cannot add or remove Radio Codes :-(
 
