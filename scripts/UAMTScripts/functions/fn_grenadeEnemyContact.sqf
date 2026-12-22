@@ -1,4 +1,6 @@
-params [_group];
+if (!isServer) exitWith {}
+
+params ["_group"];
 
 _flare = "F_40mm_White";
 private _groupDead = false;

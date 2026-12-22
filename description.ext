@@ -600,6 +600,8 @@ class CfgFunctions
 
 			class civPresLooks{};
 
+			class grenadeEnemyContact{};
+
 			class heliLanding{};
 
 			class heliTaxiCall{};
