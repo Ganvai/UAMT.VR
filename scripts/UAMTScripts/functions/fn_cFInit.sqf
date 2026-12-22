@@ -26,6 +26,10 @@ if (getMissionConfigValue "cFcivil" == "true") then {
 			(_this select 0) addEventHandler ["Killed", {
 				params ["_unit", "_killer", "_instigator", "_useEffects"];
 
+					// Only real civilians count. side group is not changed by setCaptive (side _unit is civilian
+					// for captive and for dead units), so Ambush units and other captives are skipped.
+					if (side group _unit != civilian) exitWith {};
+
 					private _shooter = if (isNull _instigator) then {_killer} else {_instigator};
 
 					if (isPlayer _shooter) then {
