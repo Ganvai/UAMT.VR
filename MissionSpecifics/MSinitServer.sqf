@@ -122,8 +122,8 @@ publicVariable "afCondition";
 		afCondition = true;
 		publicVariable "afCondition";
 		
-		// Call Artillery fire function
-		[[afMortar_1,afMortar_2],[5665.11,7381.19,0],"8Rnd_82mm_Mo_shells",1,100,80,10,{afCondition}] call UAMT_fnc_artilleryFire;
+		// Call Artillery fire function on the server.
+		[[afMortar_1,afMortar_2],[5665.11,7381.19,0],"8Rnd_82mm_Mo_shells",1,100,80,10,"afCondition"] remoteExec ["UAMT_fnc_artilleryFire",2];
 
 	},
 	{},
