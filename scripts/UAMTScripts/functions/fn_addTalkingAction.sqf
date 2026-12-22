@@ -21,15 +21,21 @@
 // [this,"UN-Guard","IND","A preconfiged text that skips the random function."] call UAMT_fnc_addTalkingAction;
 //-------------------------------------------------------------------
 //-------------------------------------------------------------------
+if (!isServer) exitWith {};
 
 params [["_object",objNull],["_speaker","Soldier"],["_faction","BLU"],["_text",""]];
 
-_color = "#004C99";
+if (isNull _object) exitWith {
+	diag_log "UAMT addTalkingAction: No object given.";
+};
+
+
 
 switch (_faction) do {
 	case "IND": {_color = "#008000";};
 	case "OPF": {_color = "#800000";};
 	case "CIV": {_color = "#660080";};
+	default {"#004C99"};
 };
 
 _talkTo = format ["talk to %1",_speaker];
@@ -43,12 +49,11 @@ _talkTo = format ["talk to %1",_speaker];
 	{}, 
 	{}, 
 	{ 
-		_speaker = (_this select 3) select 0;
-		_color = (_this select 3) select 1;
-		_text = (_this select 3) select 2;
+		params ["_target","_caller","_actionId","_arguments"];
+		_arguments params ["_speaker","_color","_text"];
 
 		if (_text == "") then {
-			_dialogue = round selectRandom 17;
+			_dialogue = floor random 17;
 
 			switch (_dialogue) do {
 				case 0: {_text = "Hey man, good luck out there.";};
