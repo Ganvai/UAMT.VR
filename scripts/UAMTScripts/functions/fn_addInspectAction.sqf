@@ -27,7 +27,7 @@
 //-------------------------------------------------------------------
 
 // Init fields run on every machine. Only the server adds the action (for all players and JIP).
-if (!isDedicated) exitWith {};
+if (!isServer) exitWith {};
 
 params [["_object",objNull,[objNull]],["_item","Item",[""]],["_text","",[""]],["_highlight","None",[""]],["_delete",false,[false]]];
 
