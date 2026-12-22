@@ -60,6 +60,10 @@ if (!isServer) exitWith {
 	diag_log "ERROR UAMT_fnc_heliTaxiHopCall was called on client. This is not allowed. Only run this on the server. Use remoteExec ['UAMT_fnc_heliTaxiHopCall',2]";
 };
 
+if (!canSuspend) exitWith {
+	diag_log "ERROR UAMT_fnc_heliTaxiHopCall was called without suspension ('call'). Function needs suspension, so call with remoteExec or spawn!";
+};
+
 params ["_heli","_destination",["_startMode",0],["_engineOn",true],["_markers",true],["_voicelines",true]];
 
 private _heliArr = [];
@@ -137,8 +141,8 @@ if (_engineOn) then {
 	}forEach _heliArr;
 };
 
-if (_startmode == 2) then {
-	waitUntil {sleep 1; {vehicle _x in _heliArr} count (call BIS_fnc_listPlayers) == count(call BIS_fnc_listPlayers)};
+if (_startMode == 2) then {
+	waitUntil {sleep 1; private _players = allPlayers select {alive _x && {!(_x isKindOf "HeadlessClient_F")}}; ({vehicle _x in _heliArr} count _players) == count _players};
 	_startMode = 0;
 };
 
