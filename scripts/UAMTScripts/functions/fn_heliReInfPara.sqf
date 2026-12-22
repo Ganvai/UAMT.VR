@@ -165,7 +165,7 @@ if (_dropPos isEqualType "") then {
 
 	private _targetPos = _target;
 
-	if  (_target isEqualType "") then {
+	if  (_target isEqualType objNull) then {
 		_targetPos = getPos _target;
 		if (isPlayer _target) then {
 			[_grpParatroopers, group _target] spawn BIS_fnc_stalk;
