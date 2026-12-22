@@ -21,7 +21,7 @@ if !(hasInterface) exitWith {};
 
 params ["_timer","_title",["_sound",true],["_color","ff0000"]];
 
-private _end = time + (_timer - 0.24 ;
+private _end = time + (_timer - 0.24) ;
 
 // Shows the hint with the given seconds. (The minutes are used as hours for the format "HH:MM", so it shows MM:SS)
 private _show = {
