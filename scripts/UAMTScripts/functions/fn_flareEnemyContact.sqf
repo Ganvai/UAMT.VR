@@ -6,14 +6,14 @@
 // Makes a Group fire a flare when they have enemy in contact.
 // Alternative is a Smoke at day
 //
-// _group ARRAY - The group to have the process running
+// _group GROUP - The group to have the process running
 // _flareForced STRING CLASSNAME - User can force the Flore/Smoke that is used
 //
 // [_group] spawn UAMT_fnc_flareEnemyContact;
 //
 //-------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------
-if (!isServer) exitWith {}
+if (!isServer) exitWith {};
 
 // The function waits, so it has to run scheduled
 if (!canSuspend) exitWith { _this spawn UAMT_fnc_flareEnemyContact; };
@@ -58,8 +58,8 @@ if (_flareForced isEqualTo "") then {
     };
 }
 else {
-
-}; _flare = _flareForced;
+    _flare = _flareForced;
+};
 
 private _aliveUnits = (units _group) select {alive _x && {lifeState _x != "INCAPACITATED"} && {!(_x getVariable ["ACE_isUnconscious",false])}};
 
