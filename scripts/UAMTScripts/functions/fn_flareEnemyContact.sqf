@@ -3,8 +3,8 @@
 //
 //                      Flare Enemy Contact
 //
-// Makes a Group fire a flare when they have enemy in contact.
-// Alternative is a Smoke at day
+// Makes a Group fire a white illumination flare when they have enemy in contact.
+// Alternative is a red Signal Flare at day
 //
 // _group GROUP - The group to have the process running
 // _flareForced STRING CLASSNAME - User can force the Flore/Smoke that is used
@@ -24,7 +24,7 @@ if (isNull _group) exitWith {
 	diag_log "UAMT flareEnemyContact: No group given.";
 };
 
-private _flare = "F_40mm_White";
+private _flare = "UGL_FlareWhite_Illumination_F";
 private _groupDead = false;
 
 private _isACEActive = isClass (configFile >> "CfgAmmo" >> "ACE_40mm_Flare_white");
@@ -47,12 +47,14 @@ if (_flareForced isEqualTo "") then {
     }
     else {
         // TODO: Granaten gegen Tag Pondont austauschen
+        _flare = "UGL_FlareRed_F";
+
         if (_isACEActive) then {
-            _flare = "ACE_40mm_Flare_white";
+            _flare = "ACE_40mm_Flare_red";
         }
         else {
             if (_isCUPActive) then {
-                _flare = "CUP_FlareWhite_M203";
+                _flare = "CUP_FlareRed_M203";
             };
         };
     };
