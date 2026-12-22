@@ -42,6 +42,12 @@ private _crew = count (crew _heliVeh);
 private _pad1 = "Land_HelipadEmpty_F" createVehicle _pickupPos;
 private _pad2 = "Land_HelipadEmpty_F" createVehicle _destPos;
 
+// Cleans up everything this function created, if the helicopter is lost on the way
+private _cleanUp = {
+	{deleteVehicle _x} forEach [_pad1, _pad2];
+	{deleteMarker _x} forEach [_pickUpMapMarker, _destMapMarker];
+};
+
 private _wp1 = _heliGrp addWaypoint [_pickupPos, 0];
 _wp1 setWaypointType "LOAD";
 _wp1 setWaypointStatements ["true", "vehicle this land ""GET IN"";"];
@@ -71,7 +77,9 @@ _heliVeh setVariable ["_startOrders",false];
 	"(_target getVariable ['_startOrders',false]) == false && vehicle _this == _target",
 	10]] remoteExec ["addAction",0,_heliVeh];
 
-waitUntil {sleep 1; _heliVeh getVariable ["_startOrders",false];};
+waitUntil {sleep 1; !alive _heliVeh || {_heliVeh getVariable ["_startOrders",false]}};
+
+if (!alive _heliVeh) exitWith {call _cleanUp;};
 
 if (_voiceLines) then {
 	playSound3D ["a3\dubbing_f_aow\showcase_future\001_int_helicopter_insertion\showcase_future_038_cut_in_helicopter_PILOT_0.ogg",_heliVeh,false,getPos _heliVeh, 5, 1, 50];
@@ -84,13 +92,17 @@ _wp1 setWaypointType "LOAD";
 _wp1 setWaypointStatements ["true", "vehicle this land ""GET IN"";"];
 _wp1 setWaypointBehaviour "CARELESS";
 
-waitUntil {sleep 1;_destPos distance2D _heliVeh <  20};
+waitUntil {sleep 1; !alive _heliVeh || {_destPos distance2D _heliVeh < 20}};
+
+if (!alive _heliVeh) exitWith {call _cleanUp;};
 
 if (_voiceLines) then {
 	playSound3D ["a3\dubbing_f_aow\showcase_future\001_int_helicopter_insertion\showcase_future_001_int_helicopter_insertion_PILOT_1.ogg",_heliVeh,false,getPos _heliVeh, 5, 1, 50];
 };
 
-waitUntil {sleep 1;(velocity  _heliVeh select 2) > -0.2 &&	(getPosATL _heliVeh select 2) <  0.5};
+waitUntil {sleep 1; !alive _heliVeh || {(velocity _heliVeh select 2) > -0.2 && (getPosATL _heliVeh select 2) < 0.5}};
+
+if (!alive _heliVeh) exitWith {call _cleanUp;};
 
 if (_pickUpMapMarker != "") then {
 	deleteMarker _pickUpMapMarker;
@@ -105,7 +117,8 @@ if (_voiceLines) then {
 };
 
 if (count _despawnPos == 0) exitWith {
-	[_heliVeh,0]remoteExec ["setFuel",_heliVeh];
+	call _cleanUp;
+	[_heliVeh,0] remoteExec ["setFuel",_heliVeh];
 };
 
 waitUntil {sleep 1; (count (crew _heliVeh) <= _crew)};
