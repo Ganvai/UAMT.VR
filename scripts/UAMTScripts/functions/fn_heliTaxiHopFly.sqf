@@ -23,6 +23,13 @@
 //
 //--------------------------------------------------------------------------------------------------
 //--------------------------------------------------------------------------------------------------
+if (!isServer) exitWith {
+	diag_log "ERROR UAMT_fnc_heliTaxiHopFly was called on client. This is not allowed. Only run this on the server. Use remoteExec ['UAMT_fnc_heliTaxiHopFly',2]";
+};
+
+if (!canSuspend) exitWith {
+	diag_log "ERROR UAMT_fnc_heliTaxiHopFly was called without suspension ('call'). Function needs suspension, so call with remoteExec or spawn!";
+};
 
 params ["_heli","_destination",["_startMode",0],["_engineOn",true],["_voicelines",true],["_startMapMarker",""],["_destMapMarker",""]];
 
