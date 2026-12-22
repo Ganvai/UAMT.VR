@@ -46,7 +46,6 @@ if (_flareForced isEqualTo "") then {
         };
     }
     else {
-        // TODO: Granaten gegen Tag Pondont austauschen
         _flare = "F_40mm_Red";
 
         if (_isACEActive) then {
