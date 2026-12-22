@@ -46,7 +46,9 @@
 // landed, smoke grenades will spawn around it for a nice effect.
 //-----------------------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------------------
-if !(isServer) exitWith {};
+if (!isServer) exitWith {
+	diag_log "UAMT_fnc_heliReInfLand was called on client. This is not allowed. Only run this on the server";
+};
 
 params ["_heli","_unitsArr","_side","_spawnPos","_dropPos","_target",["_smoke",true],["_code",""]];
 
@@ -61,7 +63,7 @@ if (typeName _dropPos == "STRING") then {
 [_heli,_unitsArr,_side,_spawnPos,_dropPos,_target,_smoke,_code] spawn {
 	params["_helicopter","_unitsArr","_side","_spawnPos","_dropPos","_target","_smoke","_code"];
 	
-	private _lz "Land_HelipadEmpty_F" createVehicle _dropPos;
+	private _lz = "Land_HelipadEmpty_F" createVehicle _dropPos;
 	
 	// Set position for spawn to 100 meter height
 	_spawnPos set [2,100];
@@ -108,9 +110,9 @@ if (typeName _dropPos == "STRING") then {
 	} foreach units _grpParatroopers;
 
 	//Suspending until the Vehicle reached the Drop Position
-	waitUntil {sleep 1;(velocity _heliVeh select 2) > -0.2 && (getPosATL _heliVeh select 2) <  0.5};
+	waitUntil {sleep 1;(velocity _heliVeh select 2) > -0.2 && (getPosATL _heliVeh select 2) <  0.5 || !alive _heliVeh};
 	
-	if (!alive _heliVeh) exitWith {};
+	if (!alive _heliVeh) exitWith {deleteVehicle _lz;};
 	
 	if (_smoke) then {
 		for "_i" from 1 to 4 do {
@@ -151,12 +153,14 @@ if (typeName _dropPos == "STRING") then {
 		_wp1 setWaypointCombatMode "RED";
 		_wp1 setWaypointBehaviour "AWARE";
 	};
-	
+
 	waitUntil {sleep 1; (count (crew _heliVeh) <= _crew)};
 	
 	_wp1 = _heliGrp addWaypoint [_spawnPos, 0];
 	_wp1 setWaypointType "MOVE";
 	_wp1 setWaypointBehaviour "CARELESS";
+
+	deleteVehicle _lz;
 
 	WaitUntil {sleep 1; (_spawnPos distance2D _heliVeh < 50) || !canMove _heliVeh};
 
