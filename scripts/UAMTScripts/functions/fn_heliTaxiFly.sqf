@@ -26,22 +26,31 @@
 //
 //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+if (!isServer) exitWith {
+	diag_log "ERROR UAMT_fnc_heliTaxiFly was called on client. This is not allowed. Only run this on the server. Use remoteExec ['UAMT_fnc_heliTaxiFly',2]";
+};
+
+if (!canSuspend) exitWith {
+	diag_log "ERROR UAMT_fnc_heliTaxiFly was called with call. Use spawn instead.";
+};
 
 params ["_heliVeh", "_heliGrp", "_pickupPos", "_destPos", ["_despawnPos",[]], ["_pickUpMapMarker",""], ["_destMapMarker",""], ["_voiceLines",true]];
 
-_crew = count (crew _heliVeh);
+private _crew = count (crew _heliVeh);
 
 //Spawn invisible helipads
-_pad1 = "Land_HelipadEmpty_F" createVehicle _pickupPos;
-_pad2 = "Land_HelipadEmpty_F" createVehicle _destPos;
+private _pad1 = "Land_HelipadEmpty_F" createVehicle _pickupPos;
+private _pad2 = "Land_HelipadEmpty_F" createVehicle _destPos;
 
-_wp1 = _heliGrp addWaypoint [_pickupPos, 0];
+private _wp1 = _heliGrp addWaypoint [_pickupPos, 0];
 _wp1 setWaypointType "LOAD";
 _wp1 setWaypointStatements ["true", "vehicle this land ""GET IN"";"];
 _wp1 setWaypointBehaviour "CARELESS";
 
 	
-waitUntil {sleep  1;(velocity  _heliVeh select 2) > -0.2 &&	(getPosATL _heliVeh select 2) <  0.5};
+waitUntil {sleep 1; !alive _heliVeh || {(velocity _heliVeh select 2) > -0.2 && (getPosATL _heliVeh select 2) < 0.5}};
+
+if (!alive _heliVeh) exitWith {call _cleanUp;};
 
 if (_voiceLines) then {
 	playSound3D ["a3\dubbing_f_epa\a_in\10_All_In\a_in_10_all_in_ICO_0.ogg",_heliVeh,false,getPos _heliVeh, 5, 1, 50];
