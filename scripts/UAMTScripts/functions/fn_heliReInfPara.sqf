@@ -43,7 +43,7 @@
 //-----------------------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------------------
 if (!isServer) exitWith {
-	diag_log "UAMT_fnc_heliReInfLand was called on client. This is not allowed. Only run this on the server. Use remoteExec ['UAMT_fnc_heliReInfPara',2]";
+	diag_log "UAMT_fnc_heliReInfPara was called on client. This is not allowed. Only run this on the server. Use remoteExec ['UAMT_fnc_heliReInfPara',2]";
 };
 
 params ["_heli","_unitsArr","_side","_spawnPos","_dropPos","_target",["_code",""]];
@@ -143,16 +143,17 @@ if (_dropPos isEqualType "") then {
 			
 			waitUntil
 				{
-				sleep (0.15 + (random 0.5));
-				((_heli distance _unit) > 25)
+					sleep (0.15 + (random 0.5));
+					((_heli distance _unit) > 25)
 				};
 			
-			private _chute = createVehicle ["Steerable_Parachute_F", position _unit, [], (_dir + 175 + (random 10)), "FLY"];
+			private _chute = createVehicle ["Steerable_Parachute_F", position _unit, [], 0, "FLY"];
+			_chute setDir (_dir + 175 + (random 10));
 			_chute disableCollisionWith _heli;
 			_chute setPos (position _unit);
 			private _vel = velocity _unit;
 			_unit moveInDriver _chute;
-			private _chute setVelocity _vel;
+			_chute setVelocity _vel;
 			
 			_unit allowDamage true;
 			};
@@ -164,7 +165,7 @@ if (_dropPos isEqualType "") then {
 
 	private _targetPos = _target;
 
-	if  (typeName _target == "OBJECT") then {
+	if  (_target isEqualType "") then {
 		_targetPos = getPos _target;
 		if (isPlayer _target) then {
 			[_grpParatroopers, group _target] spawn BIS_fnc_stalk;
