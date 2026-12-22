@@ -17,29 +17,40 @@
 //
 //----------------------------------------------------------------------
 //----------------------------------------------------------------------
-if (isDedicated) exitWith {};
+if !(hasInterface) exitWith {};
 
-params ["_time","_title",["_sound",true],["_color","ff0000"]];
+params ["_timer","_title",["_sound",true],["_color","ff0000"]];
 
-while {(_time > 0)} do {
-	_time = _time - 1;
-	
+private _end = time + (_timer - 0.24 ;
+
+// Shows the hint with the given seconds. (The minutes are used as hours for the format "HH:MM", so it shows MM:SS)
+private _show = {
+	params ["_left"];
+	hintSilent parseText format [
+		"<t font='PuristaMedium' size='1.25' color='#%3'>%2<br/><t size='2.25'>%1</t></t>",
+		[(_left / 60) + 0.01,"HH:MM"] call BIS_fnc_timeToString,
+		_title,
+		_color
+	];
+};
+
+while {time < _end} do {
 	if (_sound) then {
 		playSound "beep";
 	};
-	
-	_txtCnd = format["<t font='PuristaMedium' t size='1.25' t color='#%3'>%2<br/><t size='2.25'>%1<br/></t>", [((_time)/60)+.01,"HH:MM"] call BIS_fnc_timetostring,_title,_color];
-	hintsilent parseText format[_txtCnd];
-	if (_time != 0) then {
-		sleep 1;
-	}
-	else {
-		if (_sound) then {
-			playSound "beep";
-			sleep 0.12;
-			playSound "beep";
-			sleep 0.12;
-			playSound "beep";
-		};
-	};
+
+	[ceil (_end - time)] call _show;
+
+	sleep 1;
+};
+
+// Time is up
+[0] call _show;
+
+if (_sound) then {
+	playSound "beep";
+	sleep 0.12;
+	playSound "beep";
+	sleep 0.12;
+	playSound "beep";
 };
