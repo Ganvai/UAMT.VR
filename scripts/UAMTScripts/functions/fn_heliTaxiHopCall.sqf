@@ -11,14 +11,13 @@
 // If you give more than one Helicopter Object, it needs the same amount of destinations
 // to work!
 //
-//
 // CALL:
-// [_vehicles,_destination,_startMode,_engineOn,_markers,_voicelines] spawn UAMT_fnc_transportHeliSimple;
+// [_vehicles,_destination,_startMode,_engineOn,_markers,_voicelines] spawn UAMT_fnc_heliTaxiHopCall;
 //
 // PARAMETERS:
 // _heli : vehicle OBJECT or ARRAY of Objects / Variable Names of the Helicopters you want to fly
 //
-// _destination : Position Array [x,y,z] or Marker Name ("String") or ARRAY with ONE(!) of the two types
+// _destination : Position Array [x,y,z] or Marker Name ("String") or ARRAY of Positions or ARRAY of Marker Names (one per helicopter)
 //
 // _startMode : NUMBER / OPTIONAL, default 0
 //							0: Helicopters start immediatly
@@ -57,15 +56,19 @@
 //
 //------------------------------------------------------------------------------------
 //------------------------------------------------------------------------------------
+if (!isServer) exitWith {
+	diag_log "ERROR UAMT_fnc_heliTaxiHopCall was called on client. This is not allowed. Only run this on the server. Use remoteExec ['UAMT_fnc_heliTaxiHopCall',2]";
+};
 
 params ["_heli","_destination",["_startMode",0],["_engineOn",true],["_markers",true],["_voicelines",true]];
 
-_heliArr = [];
-_destPosArr = [];
-_heliCount = 0;
-_destCount = 0;
-_startMarkerArr = [];
-_destMarkerArr = [];
+private _heliArr = [];
+private _heliCrew = [];
+private _destPosArr = [];
+private _heliCount = 0;
+private _destCount = 0;
+private _startMarkerArr = [];
+private _destMarkerArr = [];
 
 if (typeName _heli == "ARRAY") then {
 	_heliArr = _heli;
@@ -74,6 +77,17 @@ else {
 	_heliArr pushback _heli;
 };
 
+{
+	_x setOwner 2;
+	_heliCrew append crew _x;
+}forEach _heliArr;
+
+{
+	if !(isPlayer _x) then {
+		_group = group _x;
+		_group setGroupOwner 2;
+	};
+}forEach _heliCrew;
 
 if (typeName _destination == "ARRAY") then { 
 	if (typeName (_destination select 0) ==  "ARRAY") then { 

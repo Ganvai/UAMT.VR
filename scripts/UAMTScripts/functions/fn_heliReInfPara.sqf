@@ -43,7 +43,7 @@
 //-----------------------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------------------
 if (!isServer) exitWith {
-	diag_log "UAMT_fnc_heliReInfPara was called on client. This is not allowed. Only run this on the server. Use remoteExec ['UAMT_fnc_heliReInfPara',2]";
+	diag_log "ERROR UAMT_fnc_heliReInfPara was called on client. This is not allowed. Only run this on the server. Use remoteExec ['UAMT_fnc_heliReInfPara',2]";
 };
 
 params ["_heli","_unitsArr","_side","_spawnPos","_dropPos","_target",["_code",""]];
