@@ -19,7 +19,7 @@
 // _destMapMarker : <STRING> Default "" - If you have a Marker at the destination of the Helicopter, you can give it's name here and the function will automatically delete it when the helicopter arrives its destination.
 //
 // Call:
-// [helicopter1,[1,1,1],1,true,true,"StartMarker","DestMarker"] call UAMT_fnc_heliTaxiHopFly;
+// [helicopter1,[1,1,1],1,true,true,"StartMarker","DestMarker"] spawn UAMT_fnc_heliTaxiHopFly;
 //
 //--------------------------------------------------------------------------------------------------
 //--------------------------------------------------------------------------------------------------
@@ -36,13 +36,13 @@ params ["_heli","_destination",["_startMode",0],["_engineOn",true],["_voicelines
 //Setting up the Helicopter
 
 // Getting the helicopters group for Waypoints
-_heliGrp = group _heli;
+private _heliGrp = group _heli;
 // No Damage for Helicopters because AI Pilots
-_heli allowDamage false;
+private _heli allowDamage false;
 // Making Helicopter Captive so it doesn't get shot
-_heli setCaptive true;
+private _heli setCaptive true;
 // Saving Helicopter Crew to later know if Heli is Empty 
-_crew = crew _heli;
+private _crew = crew _heli;
 
 // Disabling AI for all AI Crew
 {
@@ -55,7 +55,7 @@ _crew = crew _heli;
 }forEach _crew;
 
 // Creating a landing Pad at the destination
-_pad = "Land_HelipadEmpty_F" createVehicle _destination;
+private _pad = "Land_HelipadEmpty_F" createVehicle _destination;
 
 // Giving fuel and starting Engine for the Helicopter
 if (_engineOn && isEngineOn _heli == false) then {
@@ -89,7 +89,7 @@ if (_startMode == 1) then {
 
 // Start Mode 2 : Wait until ALL Players on the Map are on board
 if (_startmode == 2) then {
-	waitUntil {sleep 1; {_x in _heli} count (call BIS_fnc_listPlayers) == count(call BIS_fnc_listPlayers)};
+	waitUntil {sleep 1; private _players = allPlayers select {alive _x && {!(_x isKindOf "HeadlessClient_F")}}; ({vehicle _x == _heli} count _players) == count _players};
 };
 
 // Pilots call out the start
@@ -109,7 +109,7 @@ if (_voiceLines) then {
 } forEach units _heliGrp;
 
 // Add the Waypoint to the destination
-_wp1 = _heliGrp addWaypoint [_destination, 0];
+private _wp1 = _heliGrp addWaypoint [_destination, 0];
 _wp1 setWaypointType "LOAD";
 _wp1 setWaypointStatements ["true", "vehicle this land ""GET IN"";"];
 _wp1 setWaypointBehaviour "CARELESS";
@@ -123,7 +123,7 @@ if (_voiceLines) then {
 };
 
 // Debug Timer
-_timer = time;
+private _timer = time;
 
 // Wait until helicopter is only 8 meters away from Landingpad or if 3 minutes since the last waitUntil have passed (Debug to see if landing script bugged out)
 waitUntil {sleep 1;_destination distance2D _heli <  8 || time - _timer > 180};
