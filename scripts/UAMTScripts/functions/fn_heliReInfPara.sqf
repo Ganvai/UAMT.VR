@@ -93,7 +93,7 @@ if (_dropPos isEqualType "") then {
 	_Pilot MoveTo _dropPos;
 
 	//Check if all units fit into the Helicopter and delete if they don't fit
-	_cargoSpace = _heli emptyPositions "Cargo";
+	private _cargoSpace = _heli emptyPositions "Cargo";
 
 	if (_cargoSpace < count _unitsArr) then  {
 		_unitsArr resize _cargoSpace;
@@ -171,20 +171,20 @@ if (_dropPos isEqualType "") then {
 			[_grpParatroopers, group _target] spawn BIS_fnc_stalk;
 		}
 		else {
-			_wp1 = _grpParatroopers addWaypoint [_targetPos, -1,-1];
+			private _wp1 = _grpParatroopers addWaypoint [_targetPos, -1,-1];
 			_wp1 setWaypointType "SAD";
 			_wp1 setWaypointCombatMode "RED";
 			_wp1 setWaypointBehaviour "AWARE";		
 		};
 	}
 	else {
-		if  (typeName _target == "STRING") then {
+		if  (_target isEqualType "") then {
 			_targetPos = getMarkerPos _target;
 		}
 		else {
 			_targetPos = _target;
 		};
-		_wp1 = _grpParatroopers addWaypoint [_targetPos, -1,-1];
+		private _wp1 = _grpParatroopers addWaypoint [_targetPos, -1,-1];
 		_wp1 setWaypointType "SAD";
 		_wp1 setWaypointCombatMode "RED";
 		_wp1 setWaypointBehaviour "AWARE";		
