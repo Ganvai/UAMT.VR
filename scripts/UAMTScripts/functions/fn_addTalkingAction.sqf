@@ -1,13 +1,14 @@
 //-------------------------------------------------------------------
 //-------------------------------------------------------------------
 //
-//				Random Dialogue Lines
+//				Talking Action
 //
-// Creates a simple random dialogue line for the player using the
-// talk function on the unit this function is attached to.
-// Copy the Code below to add a hold action with the random dialogue
-// function attached to.
-// Don't forget to give the fitting Parameters in the execVM call.
+// Adds a hold action "talk to <speaker>" to a unit. Completing it shows
+// a line of dialogue to the player who used the action. Without a text
+// a random line from the list in this file is used (see the switch in
+// the code). The action is only shown while the unit is alive.
+// Meant for the init field of a unit in the Eden Editor, the action is
+// added by the server for all players (and players joining later).
 //
 // [object,speaker,faction,text] call UAMT_fnc_addTalkingAction;
 //
@@ -15,45 +16,45 @@
 // object: Object that the Hold Action is attached to
 // speaker: String - name of the Unit speaking to you
 // faction: String - Defines the Color of the speakers name - available Options: BLU, IND, OPF, CIV
-// text: String (optional) - Text displayed when the unit is still alive
+// text: String (optional) - Text displayed when the unit is still alive. Don't use a single "&" or "<" in it
 //
 // Example for Object Init in Eden Editor:
 // [this,"UN-Guard","IND","A preconfiged text that skips the random function."] call UAMT_fnc_addTalkingAction;
 //-------------------------------------------------------------------
 //-------------------------------------------------------------------
+
+// Init fields run on every machine. Only the server adds the action (for all players and JIP).
 if (!isServer) exitWith {};
 
-params [["_object",objNull],["_speaker","Soldier"],["_faction","BLU"],["_text",""]];
+params [["_object",objNull,[objNull]],["_speaker","Soldier",[""]],["_faction","BLU",[""]],["_text","",[""]]];
 
 if (isNull _object) exitWith {
 	diag_log "UAMT addTalkingAction: No object given.";
 };
 
-
-
-switch (_faction) do {
-	case "IND": {_color = "#008000";};
-	case "OPF": {_color = "#800000";};
-	case "CIV": {_color = "#660080";};
+private _color = switch (toUpper _faction) do {
+	case "IND": {"#008000"};
+	case "OPF": {"#800000"};
+	case "CIV": {"#660080"};
 	default {"#004C99"};
 };
 
-_talkTo = format ["talk to %1",_speaker];
-[ 
-	_object, 
-	_talkTo, 
-	"\a3\missions_f_oldman\data\img\holdactions\holdAction_talk_ca.paa", 
-	"\a3\missions_f_oldman\data\img\holdactions\holdAction_talk_ca.paa", 
-	"_this distance _target < 3 && alive _target", 
-	"_caller distance _target < 3", 
-	{}, 
-	{}, 
-	{ 
+private _talkTo = format ["talk to %1",_speaker];
+[
+	_object,
+	_talkTo,
+	"\a3\missions_f_oldman\data\img\holdactions\holdAction_talk_ca.paa",
+	"\a3\missions_f_oldman\data\img\holdactions\holdAction_talk_ca.paa",
+	"_this distance _target < 3 && alive _target",
+	"_caller distance _target < 3",
+	{},
+	{},
+	{
 		params ["_target","_caller","_actionId","_arguments"];
 		_arguments params ["_speaker","_color","_text"];
 
 		if (_text == "") then {
-			_dialogue = floor random 17;
+			private _dialogue = floor random 18;
 
 			switch (_dialogue) do {
 				case 0: {_text = "Hey man, good luck out there.";};
@@ -77,13 +78,13 @@ _talkTo = format ["talk to %1",_speaker];
 			};
 		};
 
-		_message = format ["<t align = 'center' shadow = '2' color='%1' size='1.5' font='RobotoCondensedBold' >%2: </t><t color='#ffffff' size='1.5' font='RobotoCondensed' shadow = '2' >%3</t>",_color,_speaker,_text];
+		private _message = format ["<t align = 'center' shadow = '2' color='%1' size='1.5' font='RobotoCondensedBold' >%2: </t><t color='#ffffff' size='1.5' font='RobotoCondensed' shadow = '2' >%3</t>",_color,_speaker,_text];
 
 		titletext [_message, "PLAIN DOWN", 1, true, true];
-	}, 
-	{}, 
-	[_speaker,_color,_text], 
-	1, 
+	},
+	{},
+	[_speaker,_color,_text],
+	1,
 	0,
 	false,
 	false
