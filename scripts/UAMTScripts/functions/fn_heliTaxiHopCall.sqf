@@ -120,13 +120,13 @@ waitUntil {sleep 0.1; time > _transferEnd || {({!local _x} count _heliArr) == 0}
 
 if (_markers) then {
 	for "_i" from 0 to ((count _heliArr) - 1) do {
-		_startMapMarker = format ["Transport Heli %1",(_i + 1)];
+		_startMapMarker = format ["_USER_DEFINED Transport Heli %1",(_i + 1)];
 		createMarker [_startMapMarker, getPos (_heliArr select _i)];
 		_startMapMarker setMarkerText _startMapMarker;
 		_startMapMarker setMarkerType "hd_dot";
 		_startMarkerArr pushback _startMapMarker;
 
-		_destMapMarker = format ["Target LZ %1",(_i + 1)];
+		_destMapMarker = format ["_USER_DEFINED Target LZ %1",(_i + 1)];
 		createMarker [_destMapMarker, (_destPosArr select _i)];
 		_destMapMarker setMarkerText _destMapMarker;
 		_destMapMarker setMarkerType "hd_start";
