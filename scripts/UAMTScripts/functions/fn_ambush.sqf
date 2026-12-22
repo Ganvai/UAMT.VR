@@ -5,16 +5,18 @@
 //
 // Makes a group prepare for an ambush. The units hold position (lying down, not moving, not firing)
 // until the trigger is activated, a player (or enemy AI) comes inside the aggro distance, or the group
-// is attacked (suppressed, hit or one of the units is killed by an enemy). Then the units are released
-// and the group gets a waypoint on the trigger position.
+// is attacked (suppressed, hit or one of the units is killed by an enemy). Then the units are released.
+// Trigger activated or group attacked: the group gets a waypoint on the trigger position.
+// Enemy inside the aggro distance: the group attacks this enemy (search and destroy waypoint on the
+// position of the closest enemy) and does not go to the trigger position.
 //
 // The trigger should mark the position where the ambush takes place. Run this on the server and make
 // sure the group is local to the server (Headless Client is not supported).
 //
 // _group : GROUP - Group that goes into ambush mode
 // _trigger : OBJECT - Trigger the group waits for to be activated to start the ambush
-// _aggroDistance : NUMBER - Optional - Default: 50 - Radius around the group leader. If enemies are in this radius, the group attacks and ignores the trigger
-// _wpType : STRING - Optional - Default: "SAD" - Waypoint type the group uses to approach the trigger position
+// _aggroDistance : NUMBER - Optional - Default: 50 - Radius around the group leader. If an enemy is in this radius, the group attacks him and does not go to the trigger position
+// _wpType : STRING - Optional - Default: "SAD" - Waypoint type the group uses to approach the trigger position (not used when the group attacks an enemy)
 // _aiIgnore : BOOL - Optional - Default: true - Sets all units of the group captive until the ambush starts, so enemy AI ignores them
 // _aiActivateDist : BOOL - Optional - Default: false - If true, enemy AI also activates the ambush when it is inside the aggro distance.
 //                   Default false is recommended, because true costs more performance. On false only players activate the ambush by distance.
@@ -90,6 +92,9 @@ private _codeKilled = {
 // Sides that are hostile to the ambush group (only needed if enemy AI activates the ambush)
 private _enemySides = [west,east,independent] select {[_side,_x] call BIS_fnc_sideIsEnemy};
 
+// Enemy that activated the ambush by distance (stays objNull if the trigger or an attack activated it)
+private _enemy = objNull;
+
 waitUntil {
 	sleep ([0.5,1] select _aiActivateDist);
 
@@ -107,11 +112,20 @@ waitUntil {
 		}
 		else {
 			if (_aiActivateDist) then {
-				private _enemies = allUnits inAreaArray [getPosATL _leader,_aggroDistance,_aggroDistance];
-				_release = (_enemies findIf {side group _x in _enemySides}) > -1;
+				private _enemies = (allUnits inAreaArray [getPosATL _leader,_aggroDistance,_aggroDistance]) select {side group _x in _enemySides};
+				if (count _enemies > 0) then {
+					private _distances = _enemies apply {_leader distance _x};
+					_enemy = _enemies select (_distances find (selectMin _distances));
+					_release = true;
+				};
 			}
 			else {
-				_release = (allPlayers findIf {alive _x && {_leader distance _x < _aggroDistance}}) > -1;
+				private _near = allPlayers select {alive _x && {_leader distance _x < _aggroDistance}};
+				if (count _near > 0) then {
+					private _distances = _near apply {_leader distance _x};
+					_enemy = _near select (_distances find (selectMin _distances));
+					_release = true;
+				};
 			};
 		};
 	};
@@ -120,13 +134,16 @@ waitUntil {
 };
 
 private _source = _group getVariable ["UAMT_ambushSource",objNull];
+if (isNull _source) then {
+	_source = _enemy;
+};
 
 {
 	_x enableAI "MOVE";
 	_x enableAI "PATH";
 	_x enableAI "FIREWEAPON";
 
-	_x setUnitPos "UP";
+	_x setUnitPos "AUTO";
 
 	if (_aiIgnore) then {
 		_x setCaptive false;
@@ -135,8 +152,6 @@ private _source = _group getVariable ["UAMT_ambushSource",objNull];
 	if (!isNull _source) then {
 		_x reveal [_source,4];
 	};
-
-	[_x] spawn {sleep 1; (_this select 0) setUnitPos "AUTO";};
 } forEach units _group;
 
 // Remove only the handlers of this function (dead units are not in "units _group", their handlers do no harm)
@@ -156,5 +171,13 @@ _group setVariable ["UAMT_ambushSide",nil];
 
 if (units _group isEqualTo []) exitWith {};
 
-private _wp = _group addWaypoint [_position,0];
-_wp setWaypointType _wpType;
+if (!isNull _enemy) then {
+	// Enemy came too close: attack him, don't go to the trigger position
+	private _wp = _group addWaypoint [getPosATL _enemy,0];
+	_wp setWaypointType "SAD";
+	_wp setWaypointBehaviour "COMBAT";
+}
+else {
+	private _wp = _group addWaypoint [_position,0];
+	_wp setWaypointType _wpType;
+};
