@@ -89,7 +89,7 @@ if (_startMode == 1) then {
 
 // Start Mode 2 : Wait until ALL Players on the Map are on board
 if (_startmode == 2) then {
-	waitUntil {sleep 1; {vehicle _x in _heli} count (call BIS_fnc_listPlayers) == count(call BIS_fnc_listPlayers)};
+	waitUntil {sleep 1; {_x in _heli} count (call BIS_fnc_listPlayers) == count(call BIS_fnc_listPlayers)};
 };
 
 // Pilots call out the start
