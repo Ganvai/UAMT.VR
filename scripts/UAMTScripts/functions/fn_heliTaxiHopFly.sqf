@@ -38,11 +38,11 @@ params ["_heli","_destination",["_startMode",0],["_engineOn",true],["_voicelines
 // Getting the helicopters group for Waypoints
 private _heliGrp = group _heli;
 // No Damage for Helicopters because AI Pilots
-private _heli allowDamage false;
+_heli allowDamage false;
 // Making Helicopter Captive so it doesn't get shot
-private _heli setCaptive true;
+_heli setCaptive true;
 // Saving Helicopter Crew to later know if Heli is Empty 
-private _crew = crew _heli;
+private _crew = (crew _heli) select {!isPlayer _x};
 
 // Disabling AI for all AI Crew
 {
