@@ -31,8 +31,6 @@ mccHeal = true;						// Players with Access can FUll HEAL another Player via ACE
 //
 //------------------------------------------------------------------
 //------------------------------------------------------------------
-
-
 loadCargoFeature = true;			// Activate Load Cargo Feature. Adds a function to Supply Boxes and Containers to be loaded as Cargo on ViV Vehicles.
 									// Although it is possible for nearly every object, right now it supports only objects you find in Een Editor under "Supplies"
 									// Can be used in combination with the Supply Point to create resupply chains in the battlefield. 
