@@ -42,32 +42,35 @@
 // where the player was when the function was called and will not stalk the player.
 //-----------------------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------------------
+if (!isServer) exitWith {
+	diag_log "UAMT_fnc_heliReInfLand was called on client. This is not allowed. Only run this on the server. Use remoteExec ['UAMT_fnc_heliReInfPara',2]";
+};
 
 params ["_heli","_unitsArr","_side","_spawnPos","_dropPos","_target",["_code",""]];
 
-if (typeName _spawnPos == "STRING") then {
+if (_spawnPos isEqualType "") then {
 	_spawnPos = getMarkerPos _spawnPos;
 };
 
-if (typeName _dropPos == "STRING") then {
+if (_dropPos isEqualType "") then {
 	_dropPos = getMarkerPos _dropPos;
 };
 
 [_heli,_unitsArr,_side,_spawnPos,_dropPos,_target,_code] spawn {
 	params["_helicopter","_unitsArr","_side","_spawnPos","_dropPos","_target","_code"];
 	
-	_dir = _spawnPos getDir _dropPos;
+	private _dir = _spawnPos getDir _dropPos;
 
-	_despawnPos = _dropPos getPos [5000,_dir];
+	private _despawnPos = _dropPos getPos [5000,_dir];
 
 	// Spawning the Vehicle
-	_heli = createVehicle [_helicopter, _spawnPos, [], 0, "FLY"];
+	private _heli = createVehicle [_helicopter, _spawnPos, [], 0, "FLY"];
 	_heli setPos [(_spawnPos select 0),(_spawnPos select 1), 100];
 	_heli setDir _dir;
 	_heli AllowDamage true;
 
 	// Spawning the Pilot
-	_Pilot = CreateAgent ["O_Pilot_F", [0,0,0], [], 0, "NONE"];
+	private _Pilot = CreateAgent ["O_Pilot_F", [0,0,0], [], 0, "NONE"];
 	_Pilot MoveInDriver _heli;
 	_Pilot setRank "SERGEANT";
 	_Pilot SetBehaviour "CARELESS";
@@ -80,7 +83,6 @@ if (typeName _dropPos == "STRING") then {
 
 	//Give Speed - IFA DEBUG
 	private _vel = velocity _heli;
-	private _dir = direction _heli;
 	private _speed = 80;
 	_heli setVelocity [
 		(_vel select 0) + (sin _dir * _speed), 
@@ -98,7 +100,7 @@ if (typeName _dropPos == "STRING") then {
 	};
 
 	//Create Parachute Group
-	_grpParatroopers = [[0,0,0], _side,_unitsArr] call BIS_fnc_spawnGroup;
+	private _grpParatroopers = [[0,0,0], _side,_unitsArr] call BIS_fnc_spawnGroup;
 
 	//Move all units into the Helicopter
 	{
@@ -115,7 +117,6 @@ if (typeName _dropPos == "STRING") then {
 	if (!alive _heli) exitWith {};
 
 	{
-		diag_log format ["unitgo: %1",[_x,_x in _heli]];
 		unassignVehicle _x;
 
 		_x allowDamage false;
@@ -136,9 +137,9 @@ if (typeName _dropPos == "STRING") then {
 
 		[_x,_heli,_dir] spawn
 			{
-			_unit = _this select 0;
-			_heli = _this select 1;
-			_dir = _this select 2;
+			private _unit = _this select 0;
+			private _heli = _this select 1;
+			private _dir = _this select 2;
 			
 			waitUntil
 				{
@@ -146,12 +147,12 @@ if (typeName _dropPos == "STRING") then {
 				((_heli distance _unit) > 25)
 				};
 			
-			_chute = createVehicle ["Steerable_Parachute_F", position _unit, [], (_dir + 175 + (random 10)), "FLY"];
+			private _chute = createVehicle ["Steerable_Parachute_F", position _unit, [], (_dir + 175 + (random 10)), "FLY"];
 			_chute disableCollisionWith _heli;
 			_chute setPos (position _unit);
-			_vel = velocity _unit;
+			private _vel = velocity _unit;
 			_unit moveInDriver _chute;
-			_chute setVelocity _vel;
+			private _chute setVelocity _vel;
 			
 			_unit allowDamage true;
 			};
@@ -161,7 +162,7 @@ if (typeName _dropPos == "STRING") then {
 	
 	_Pilot MoveTo _despawnPos;
 
-	_targetPos = _target;
+	private _targetPos = _target;
 
 	if  (typeName _target == "OBJECT") then {
 		_targetPos = getPos _target;
