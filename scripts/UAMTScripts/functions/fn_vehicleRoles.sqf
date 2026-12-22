@@ -10,7 +10,9 @@
 // specific dependencies in other files. Not to be used out of
 // UAMT context.
 //	
-// Is Still Work In Progress and not refined for Release
+// Is Still Work In Progress and not refined for Release.
+// Maybe I will rework it, but currently I am not sure if I really
+// want to.
 //----------------------------------------------------------------
 //----------------------------------------------------------------
 
