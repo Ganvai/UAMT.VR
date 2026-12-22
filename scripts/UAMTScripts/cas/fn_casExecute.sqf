@@ -1,3 +1,5 @@
+// CAS Execute function
+
 if (!isServer) exitWith {};
 
 params ["_targetPos","_dir","_player","_weaponTypesID",["_createMarker",true]];
