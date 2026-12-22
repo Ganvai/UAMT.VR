@@ -233,7 +233,7 @@ publicVariable "afCondition";
 	{},
 	{},
 	{ 
-		["O_Heli_Light_02_dynamicLoadout_F",["O_Soldier_F","O_Soldier_F","O_Soldier_F"],east,[6095.03,7516.11,0],[5334.57,7622,0],getPos _caller,true] call UAMT_fnc_heliReInfLand;
+		["O_Heli_Light_02_dynamicLoadout_F",["O_Soldier_F","O_Soldier_F","O_Soldier_F"],east,[6095.03,7516.11,0],[5334.57,7622,0],getPos _caller,true] remoteExec [UAMT_fnc_heliReInfLand,2];
 	},
 	{},
 	[],

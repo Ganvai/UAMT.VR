@@ -110,7 +110,7 @@ if (typeName _dropPos == "STRING") then {
 	} foreach units _grpParatroopers;
 
 	//Suspending until the Vehicle reached the Drop Position
-	waitUntil {sleep 1;(velocity _heliVeh select 2) > -0.2 && (getPosATL _heliVeh select 2) <  0.5 || !alive _heliVeh};
+	waitUntil {sleep 1;((velocity _heliVeh select 2) > -0.2 && (getPosATL _heliVeh select 2) <  0.5 )|| !alive _heliVeh};
 	
 	if (!alive _heliVeh) exitWith {deleteVehicle _lz;};
 	
