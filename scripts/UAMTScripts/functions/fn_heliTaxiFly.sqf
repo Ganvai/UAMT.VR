@@ -22,7 +22,7 @@
 // _voiceLines: <BOOL> If true, the function playes voicelines for the players to give information about their status. Needs UAMT sounds config for this.
 //
 // Call:
-// [_heliVeh,_heliGrp,_pickupPos,_destPosMrk,_despawnPos,_pickUpMapMarker,_destMapMarker,_voiceLines] call UAMT_fnc_heliTaxiFly;
+// [_heliVeh,_heliGrp,_pickupPos,_destPosMrk,_despawnPos,_pickUpMapMarker,_destMapMarker,_voiceLines] spawn UAMT_fnc_heliTaxiFly;
 //
 //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -82,9 +82,9 @@ waitUntil {sleep 1; !alive _heliVeh || {_heliVeh getVariable ["_startOrders",fal
 if (!alive _heliVeh) exitWith {call _cleanUp;};
 
 if (_voiceLines) then {
-	playSound3D ["a3\dubbing_f_aow\showcase_future\001_int_helicopter_insertion\showcase_future_038_cut_in_helicopter_PILOT_0.ogg",_heliVeh,false,getPos _heliVeh, 5, 1, 50];
+	playSound3D ["a3\dubbing_f_aow\showcase_future\038_cut_in_helicopter\showcase_future_038_cut_in_helicopter_PILOT_0.ogg",_heliVeh,false,getPos _heliVeh, 5, 1, 50];
 	sleep 2;
-	playSound3D ["a3\dubbing_f_aow\showcase_future\001_int_helicopter_insertion\showcase_future_038_cut_in_helicopter_PILOT_2.ogg",_heliVeh,false,getPos _heliVeh, 5, 1, 50];
+	playSound3D ["a3\dubbing_f_aow\showcase_future\038_cut_in_helicopter\showcase_future_038_cut_in_helicopter_PILOT_2.ogg",_heliVeh,false,getPos _heliVeh, 5, 1, 50];
 };
 
 _wp1 = _heliGrp addWaypoint [_destPos, 0];
