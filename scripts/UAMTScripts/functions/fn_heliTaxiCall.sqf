@@ -9,6 +9,8 @@
 // has left the vehicle. Then flies to the _despawnPosMrk where it gets
 // deleted.
 //
+// The function has to run on the server.
+//
 // A control function that controls and submits fitting values to UAMT_fnc_heliTaxiFly 
 //	
 // Attributes:
@@ -25,7 +27,7 @@
 //
 // _class: <STRING> Classname of Helicopter to spawn
 //
-// _voiceLines: <BOOL> If true, the function playes voicelines for the players to give information about their status. Needs UAMT sounds config for this. If not available,
+// _voiceLines: <BOOL> If true, the function playes voicelines for the players to give information about their status. Needs UAMT sounds config for this.
 //
 // _marker: <BOOL> If true, markers for the helicopters will be drawn on the map.
 //
@@ -69,7 +71,7 @@ else {
 	_spawnPosArr pushback (getMarkerPos _spawnPosMrk);
 };
 
-_amount = (count _spawnPosArr) - 1;
+private _amount = (count _spawnPosArr) - 1;
 
 //Bringing _pickUpMrk into right format
 if (typename _pickUpMrk == "ARRAY") then {
