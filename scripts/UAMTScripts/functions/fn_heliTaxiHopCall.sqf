@@ -77,6 +77,27 @@ else {
 	_heliArr pushback _heli;
 };
 
+if (typeName _destination == "ARRAY") then {
+	if (typeName (_destination select 0) ==  "ARRAY") then {
+		_destPosArr = _destination;
+	}
+	else {
+		if (typeName (_destination select 0) ==  "SCALAR") then {
+			_destPosArr pushback _destination;
+		}
+		else {
+			{_destPosArr pushback (getMarkerPos _x); }forEach _destination;
+		};
+	};
+}
+else {
+	_destPosArr pushback (getMarkerPos _destination);
+};
+
+if (count _heliArr != count _destPosArr) exitWith {
+	diag_log "ERROR in UAMT_fnc_heliTaxiHopCall. Not the same amount of called Helicopters and given destinations. Function was aborted";
+};
+
 {
 	_x setOwner 2;
 	_heliCrew append crew _x;
@@ -89,23 +110,9 @@ else {
 	};
 }forEach _heliCrew;
 
-if (typeName _destination == "ARRAY") then { 
-	if (typeName (_destination select 0) ==  "ARRAY") then { 
-		_destPosArr = _destination; 
-	}
-	else { 
-		if (typeName (_destination select 0) ==  "SCALAR") then { 
-			_destPosArr pushback _destination;
-		}
-		else {
-			{_destPosArr pushback (getMarkerPos _x); }forEach _destination;
-		};
-	};
-}
-else {
-	_destPosArr pushback (getMarkerPos _destination); 
-};
-
+// Wait until the transfer to the server is done (max. 5 seconds)
+private _transferEnd = time + 5;
+waitUntil {sleep 0.1; time > _transferEnd || {({!local _x} count _heliArr) == 0}};
 
 if (_markers) then {
 	for "_i" from 0 to ((count _heliArr) - 1) do {
@@ -114,7 +121,7 @@ if (_markers) then {
 		_startMapMarker setMarkerText _startMapMarker;
 		_startMapMarker setMarkerType "hd_dot";
 		_startMarkerArr pushback _startMapMarker;
-		
+
 		_destMapMarker = format ["Target LZ %1",(_i + 1)];
 		createMarker [_destMapMarker, (_destPosArr select _i)];
 		_destMapMarker setMarkerText _destMapMarker;
