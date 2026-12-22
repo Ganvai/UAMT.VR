@@ -46,6 +46,7 @@
 // landed, smoke grenades will spawn around it for a nice effect.
 //-----------------------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------------------
+if !(isServer) exitWith {};
 
 params ["_heli","_unitsArr","_side","_spawnPos","_dropPos","_target",["_smoke",true],["_code",""]];
 
@@ -60,23 +61,21 @@ if (typeName _dropPos == "STRING") then {
 [_heli,_unitsArr,_side,_spawnPos,_dropPos,_target,_smoke,_code] spawn {
 	params["_helicopter","_unitsArr","_side","_spawnPos","_dropPos","_target","_smoke","_code"];
 	
-	_dir = _spawnPos getDir _dropPos;
-
-	"Land_HelipadEmpty_F" createVehicle _dropPos;
+	private _lz "Land_HelipadEmpty_F" createVehicle _dropPos;
 	
 	// Set position for spawn to 100 meter height
 	_spawnPos set [2,100];
 	
 	// Get direction to spawn heli
-	_dir = _spawnPos getDir _dropPos;
+	private _dir = _spawnPos getDir _dropPos;
 	
 	// Spawn the heli
-	_heliArr = [_spawnPos, _dir, _helicopter, _side] call BIS_fnc_spawnVehicle;
+	private _heliArr = [_spawnPos, _dir, _helicopter, _side] call BIS_fnc_spawnVehicle;
 
-	_heliGrp = _heliArr select 2;
-	_heliVeh = _heliArr select 0;
+	private _heliGrp = _heliArr select 2;
+	private _heliVeh = _heliArr select 0;
 	
-	_crew = count (crew _heliVeh);
+	private _crew = count (crew _heliVeh);
 	
 	// Move Helicopter to the exact location
 	_heliVeh setPos _spawnPos;
@@ -84,20 +83,20 @@ if (typeName _dropPos == "STRING") then {
 	//Setting the Flight Height for the Vehicle
 	_heliVeh flyInHeight 100;
 
-	_wp1 = _heliGrp addWaypoint [_dropPos, 0];
+	private _wp1 = _heliGrp addWaypoint [_dropPos, 0];
 	_wp1 setWaypointType "LOAD";
 	_wp1 setWaypointStatements ["true", "vehicle this land ""GET IN"";"];
 	_wp1 setWaypointBehaviour "CARELESS";
 
 	//Check if all units fit into the Helicopter and delete if they don't fit
-	_cargoSpace = _heliVeh emptyPositions "Cargo";
+	private _cargoSpace = _heliVeh emptyPositions "Cargo";
 
 	if (_cargoSpace < count _unitsArr) then  {
 		_unitsArr resize _cargoSpace;
 	};
 
 	//Create Parachute Group
-	_grpParatroopers = [[0,0,0], _side,_unitsArr] call BIS_fnc_spawnGroup;
+	private _grpParatroopers = [[0,0,0], _side,_unitsArr] call BIS_fnc_spawnGroup;
 
 	//Move all units into the Helicopter
 	{
@@ -126,7 +125,7 @@ if (typeName _dropPos == "STRING") then {
 		unassignVehicle _x;		
 	} foreach units _grpParatroopers;
 
-	_targetPos = [0,0,0];
+	private _targetPos = [0,0,0];
 	
 	if  (typeName _target == "OBJECT") then {
 		_targetPos = getPos _target;
