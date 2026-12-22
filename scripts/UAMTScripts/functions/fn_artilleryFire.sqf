@@ -61,17 +61,27 @@
 // Script by Jan & Spiderman from The Old Boys
 //-----------------------------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------------------------
+if (!isServer) exitWith {
+	diag_log "ERROR UAMT_fnc_artilleryFire was called on client. This is not allowed. Only run this on the server. Use remoteExec ['UAMT_fnc_artilleryFire',2]";
+};
+
 params ["_artis","_target","_ammo","_dispPattern","_radius","_innerRadius","_delay","_condition"];
 
-_center = [0,0,0];
-_firemode = {};
+private _fireMode = {};
 
-if (typeName _target == "STRING") then {
+private _center = _target;
+if (_target isEqualType "") then {
 	_center = getMarkerPos _target;
-}
-else {
-	_center = _target;
 };
+
+// A condition given as STRING (name of a variable or code as text) is turned into code.
+// This way it can be sent with remoteExec.
+if (_condition isEqualType "") then {
+	_condition = compile _condition;
+};
+
+// Pattern 6: The inner radius must not be bigger than the radius, the square root would get negative
+_innerRadius = _innerRadius min _radius;
 
 switch _dispPattern do {
 	case 2 : { _fireMode = {_pos = _center getPos [_radius * sqrt random 1, random 360]} ; }; //Random Area
@@ -82,24 +92,26 @@ switch _dispPattern do {
 	default { _fireMode = {_pos = _center getPos [random _radius, random 360]} ; }; //Random Radius
 };
 
-if (typeName _condition == "CODE") then {
+if (_condition isEqualType {}) then {
 	{
 		[_x,_center,_ammo,_fireMode,_condition,_radius,_innerRadius,_delay] spawn {
 			params ["_arti","_center","_ammo","_fireMode","_condition","_radius","_innerRadius","_delay"];
-			_pos = [0,0,0];
-			
-			while _condition do {
-				
+			private _pos = [0,0,0];
+
+			// Fires as long as the condition is true and the artillery is alive
+			while {alive _arti && {call _condition}} do {
+
 				[_center,_radius,_innerRadius] call _fireMode;
-				
+
 				sleep (2 + (random 2) + (random _delay));
-				
+
 				[_arti, [_pos, _ammo, 1]] remoteExec ["doArtilleryFire", _arti];
-					
-				if (!(canFire _arti)) then {diag_log format["Can not fire %1).", name _arti];};
-				_arti setVehicleAmmo 1;	
+
+				if (!(canFire _arti)) then {diag_log format ["Can not fire %1.", typeOf _arti];};
+
+				// setVehicleAmmo needs to run where the artillery is local (server or Headless Client)
+				[_arti,1] remoteExec ["setVehicleAmmo", _arti];
 			};
-		
 		};
 	}forEach _artis;
 }
@@ -107,18 +119,22 @@ else {
 	{
 		[_x,_center,_ammo,_fireMode,_condition,_radius,_innerRadius,_delay] spawn {
 			params ["_arti","_center","_ammo","_fireMode","_condition","_radius","_innerRadius","_delay"];
-			_pos = [0,0,0];
-			
+			private _pos = [0,0,0];
+
 			for "_i" from 1 to _condition do {
-				
+
+				if (!alive _arti) exitWith {};
+
 				[_center,_radius,_innerRadius] call _fireMode;
-				
+
 				sleep (2 + (random 2) + (random _delay));
-				
+
 				[_arti, [_pos, _ammo, 1]] remoteExec ["doArtilleryFire", _arti];
-					
-				if (!(canFire _arti)) then {diag_log format["Can not fire %1).", name _arti];};
-				_arti setVehicleAmmo 1;	
+
+				if (!(canFire _arti)) then {diag_log format ["Can not fire %1.", typeOf _arti];};
+
+				// setVehicleAmmo needs to run where the artillery is local (server or Headless Client)
+				[_arti,1] remoteExec ["setVehicleAmmo", _arti];
 			};
 		};
 	}forEach _artis;
