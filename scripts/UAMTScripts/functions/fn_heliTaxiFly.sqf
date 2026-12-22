@@ -22,7 +22,7 @@
 // _voiceLines: <BOOL> If true, the function playes voicelines for the players to give information about their status. Needs UAMT sounds config for this.
 //
 // Call:
-// [_heliVeh,_heliGrp,_pickupPos,_destPosMrk,_despawnPos,_pickUpMapMarker,_destMapMarker,_voiceLines] spawn UAMT_fnc_heliTaxiFly;
+// [_heliVeh,_heliGrp,_pickupPos,_destPos,_despawnPos,_pickUpMapMarker,_destMapMarker,_voiceLines] spawn UAMT_fnc_heliTaxiFly;
 //
 //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
