@@ -1,8 +1,30 @@
+//-------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------
+//
+//                      Flare Enemy Contact
+//
+// Makes a Group fire a flare when they have enemy in contact.
+// Alternative is a Smoke at day
+//
+// _group ARRAY - The group to have the process running
+// _flareForced STRING CLASSNAME - User can force the Flore/Smoke that is used
+//
+// [_group] spawn UAMT_fnc_flareEnemyContact;
+//
+//-------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------
 if (!isServer) exitWith {}
 
-params ["_group"];
+// The function waits, so it has to run scheduled
+if (!canSuspend) exitWith { _this spawn UAMT_fnc_flareEnemyContact; };
 
-_flare = "F_40mm_White";
+params ["_group",["_flareForced",""]];
+
+if (isNull _group) exitWith {
+	diag_log "UAMT flareEnemyContact: No group given.";
+};
+
+private _flare = "F_40mm_White";
 private _groupDead = false;
 
 private _isACEActive = isClass (configFile >> "CfgAmmo" >> "ACE_40mm_Flare_white");
@@ -12,34 +34,38 @@ waitUntil { sleep 2; _groupDead = ({alive _x} count units _group) isEqualTo 0; _
 
 if (_groupDead) exitWith {};
 
-if ( sunOrMoon < 0.4 ) then {
-    if (_isACEActive) then {
-        _flare = "ACE_40mm_Flare_white";
+if (_flareForced isEqualTo "") then {
+    if ( sunOrMoon < 0.4 ) then {
+        if (_isACEActive) then {
+            _flare = "ACE_40mm_Flare_white";
+        }
+        else {
+            if (_isCUPActive) then {
+                _flare = "CUP_FlareWhite_M203";
+            };
+        };
     }
     else {
-        if (_isCUPActive) then {
-            _flare = "CUP_FlareWhite_M203";
+        // TODO: Granaten gegen Tag Pondont austauschen
+        if (_isACEActive) then {
+            _flare = "ACE_40mm_Flare_white";
+        }
+        else {
+            if (_isCUPActive) then {
+                _flare = "CUP_FlareWhite_M203";
+            };
         };
     };
 }
 else {
-    // TODO: Granaten gegen Tag Pondont austauschen
-    if (_isACEActive) then {
-        _flare = "ACE_40mm_Flare_white";
-    }
-    else {
-        if (_isCUPActive) then {
-            _flare = "CUP_FlareWhite_M203";
-        };
-    };
-};
 
+}; _flare = _flareForced;
 
-private _firstAlive = (units _group) findIf { alive _x && lifestate _x isNotEqualTo "INCAPACITATED"};
+private _aliveUnits = (units _group) select {alive _x && {lifeState _x != "INCAPACITATED"} && {!(_x getVariable ["ACE_isUnconscious",false])}};
 
-if (_firstAlive isEqualTo -1) exitWith {};
+if (_aliveUnits isEqualTo []) exitWith {};
 
-private _unit = (units _group) select _firstAlive;
+private _unit = _aliveUnits select 0;
 
 private _unitPos = getPosATL _unit;
 
@@ -47,6 +73,6 @@ private _flarePos = [(_unitPos select 0), (_unitPos select 1), (_unitPos select 
 
 private _flareObject = createVehicle [_flare, _flarePos, [], 0, "FLY"];
 _flareObject setPosATL _flarePos;
-_flareObject setVelocity [random 2, random 2, 0];
+_flareObject setVelocity [random 4 - 2, random 4 - 2, 0];
 
 playSound3D ["A3\Sounds_F\weapons\Grenades\grenade_launcher_1.wss", _unit];
