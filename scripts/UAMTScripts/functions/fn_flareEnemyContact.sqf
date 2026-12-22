@@ -7,7 +7,7 @@
 // Alternative is a red Signal Flare at day
 //
 // _group GROUP - The group to have the process running
-// _flareForced STRING CLASSNAME - User can force the Flore/Smoke that is used
+// _flareForced STRING CLASSNAME - User can force the Flare/Smoke that is used
 //
 // [_group] spawn UAMT_fnc_flareEnemyContact;
 //
@@ -24,7 +24,7 @@ if (isNull _group) exitWith {
 	diag_log "UAMT flareEnemyContact: No group given.";
 };
 
-private _flare = "UGL_FlareWhite_Illumination_F";
+private _flare = "F_40mm_White_Illumination";
 private _groupDead = false;
 
 private _isACEActive = isClass (configFile >> "CfgAmmo" >> "ACE_40mm_Flare_white");
@@ -47,7 +47,7 @@ if (_flareForced isEqualTo "") then {
     }
     else {
         // TODO: Granaten gegen Tag Pondont austauschen
-        _flare = "UGL_FlareRed_F";
+        _flare = "F_40mm_Red";
 
         if (_isACEActive) then {
             _flare = "ACE_40mm_Flare_red";
