@@ -24,7 +24,7 @@
 //----------------------------------------------------------------
 //----------------------------------------------------------------
 
-params [["_itemClass","",[""]]];
+params [["_itemClass",""]];
 
 // Wrong type or empty name: return -1 without an error message (params with a type list would print one)
 if (!(_itemClass isEqualType "") || {_itemClass isEqualTo ""}) exitWith {-1};
