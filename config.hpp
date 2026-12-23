@@ -944,3 +944,6 @@ modCheckOnlyLogging = true;	// Makes it that the modcheck is running only in the
 							// without teleporting the Players away and forcing them to reload.
 							// We found this very helpful at the beginning to get an overview over what was happening on our server.
 							// Search your server log for "ModCheck" to find the logging entries.
+
+modCheckAllowServerMods = true;	// Mods loaded on the server are whitelisted automatically. The mod folder names must be the same on the server and on the clients.
+modCheckAllowMapMod = true;		// The mod of the loaded map is whitelisted automatically (not the mods the map depends on).
