@@ -42,6 +42,8 @@ endAllDead = false;					// When activated ends the Mission when every player is 
 paperInterface = false;				// Switches the User Interface from Tablet to Clipboard and paper map. Works better for "olden times" settings.
 
 cinematicVehicleMode = true;		// Gives players in vehicles that are cargo seats the option to get a cinematic view during the drive.
+
+
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 //
@@ -82,6 +84,7 @@ missionstartedfeat	= true; 		// Sets if the "Mission Started"-Feature is availab
 // missionStarted = true;
 // publicVariable "missionStarted";
 
+
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 //
@@ -102,6 +105,7 @@ wPSwayPro			= 0.6;			// Weapon Sway with proficient weapons. 1 is default.
 wPRecoilPro			= 0.6;			// Recoil with proficient weapons. 1 is default.
 wPSwayDef			= 0.9;			// Weapon Sway with all Weapon Classes that are not in wPNonProWeapons. Default Arma Value is 1.
 wPRecoilDef			= 0.9;			// Recoil with with all Weapon Classes that are not in wPNonProWeapons. Default Arma Value is 1.
+
 
 //------------------------------------------------------------------
 //------------------------------------------------------------------
@@ -140,6 +144,7 @@ aceDmgCnfg = 1; 	// Unit Damage Threshhold for ACE Medical
 // Defines who can call in Support functions. Can be groupIDs, a role name, a player variable or everything at once
 supportAccess[] = {"TOC","JTAC","Groupleader"};
 
+
 //------------------------------------------------------------------
 //					UAMT Message Config
 //
@@ -164,6 +169,7 @@ supportMessageAudio = "custom";
 // "CALLER" for just the one who called the support in
 // "ACCESS" for all who are in supportAccess
 supportMessageList = "ACCESS";
+
 
 //------------------------------------------------------------------
 //------------------------------------------------------------------
@@ -210,8 +216,8 @@ insHALODoors[] = {"Door_rear_source"}; // Array of Doors to animate for start an
 												// CUP Merlin: "dvere_l","dvere_p","rampa"
 												// CUP UH-60: "doors"
 											// To find doors look up the Vehicle in Config Viewer, Scroll down to User Actions and look for actions to close or open the doors. 
-											
-												
+
+
 //------------------------------------------------------------------
 // 			HALO Parachute Crate
 //
@@ -258,6 +264,7 @@ supplyPoints[]		= {						//Defines Objects that offer Supply Crate Spawn. Is a m
 						90},	  				//Direction relative to the Object. For example, if you want to spawn the crate at the back of a Truck, this should be 180 (see second Entry for supplyPointMobile)
 						{supplypointMobile,7,180}
 					};
+
 
 //------------------------------------------------------------------
 //------------------------------------------------------------------
@@ -351,7 +358,6 @@ chtCooldown  = 120;				// Time in seconds until a Helicopter is ready to fly aga
 // 
 //------------------------------------------------------------------
 //------------------------------------------------------------------
-
 artiFeature = true; //Activates the Artillery Support Feature. This permanently deactivates this feature for the mission and it won't be accessible even if you set it to true later.
 
 artiRoles[] = {TOC, Groupleader, JTAC, s1}; // Defines the Roles that have Access to the Artillery Menu. 
@@ -451,7 +457,6 @@ artiNoFireZones[] = {noFireZone_1,noFire_2}; 	// No Fire Zones. Artillery can no
 // and call it on any position on the map.
 //-----------------------------------------------------------------------
 //-----------------------------------------------------------------------
-
 vlsFeature = true;				// Activates the vls Function. This permanently deactivates this feature for the mission and it won't be accessible even if you set it to true later.
 vlsName = "vls_1";				// Variable name of the vls turret you placed on the map.
 
@@ -476,6 +481,7 @@ vlsEquipment[] = {laserDesignator};  // Equipment with which role defined player
 vlsNeedsLaser = true;			// Target can only be marked if Equipment has a laser. If you want that players can call the strike with binocs or rangefinder, set to false.
 vlsAllowDrones = false;			// Target can be marked and called when in drones. Drones need to have laser.
 vlsNoFireZones[] = {noFireZone_1}; // Areas where no vls Strike is allowed. Place an area on the map and give it a variable name. Enter the variable name here. It doesn't matter if area is visible or not
+
 
 //-----------------------------------------------------------------------
 //-----------------------------------------------------------------------
@@ -519,6 +525,7 @@ casEquipment[] = {laserdesignator};	// Equipment with which you can call in a CA
 casNeedsLaser = true;			// Target can only be marked if Equipment has a laser. If you want that players can call the strike with binocs or rangefinder, set to false.
 casAllowDrones = true;			// Target can be marked and called when in drones. Drones need to have laser.
 casNoFireZones[] = {noFireZone_1}; // Areas where CAS strikes are prohibited. Place an area on the map and give it a variable name. Enter the variable name here. It doesn't matter if area is visible or not
+
 
 //-----------------------------------------------------------------------
 //-----------------------------------------------------------------------
@@ -595,7 +602,6 @@ cFMessageAudio = "custom";
 cFMessageReciever = "ALL";
 
 
-
 //-----------------------------------------------------------------------
 //-----------------------------------------------------------------------
 //
@@ -625,6 +631,7 @@ rVifFeature = true;				// Activates the Random IED Feature
 rVifFactions[] = {"OPF_F","CIV_F"}; // Side of which vehicles shall be propped with IEDs. Available: "BLU_F","OPF_F","CIV_F","IND_F"
 rVifChance = 0.5;				// Chance a vehicle has an IED in %. 1 means every vehicle, 0 means never. Recommended 0.1.
 rVifBombType = 0;				// Bomb Type: 0 means normal Vehicle detonation. 1 is a medium sized explosion, 2 a very large one. Recommended 0.
+
 
 //-----------------------------------------------------------------------
 //-----------------------------------------------------------------------
@@ -671,6 +678,7 @@ rifChance = 0.5;				// Chance a vehicle has an IED in %. 1 means every vehicle, 
 //------------------------------------------------------------------
 destroyBuildingsFeature = true;
 
+
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 //
@@ -682,6 +690,7 @@ destroyBuildingsFeature = true;
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 welcomeMessage = true;
+
 
 //------------------------------------------------------------------
 //------------------------------------------------------------------

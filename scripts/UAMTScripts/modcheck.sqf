@@ -51,8 +51,6 @@ if (!canSuspend) exitWith {
 	true
 };
 
-private _modCheckResult = false;
-
 // This is the whitelist as a onedimendional Array.
 // The Numbers behind the Mod Name are the Steam IDs. These are needed for 
 // Players who don't save the mod in in the standard workshop folder.
