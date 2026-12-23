@@ -1,4 +1,13 @@
 //------------------------------------------------------------------
+//						Mod Check: Server Mods
+//------------------------------------------------------------------
+
+// The mods loaded on the server are sent to all clients and are whitelisted automatically in modcheck.sqf
+if (getMissionConfigValue "modcheck" == "true" && {getMissionConfigValue "modCheckAllowServerMods" == "true"}) then {
+	missionNameSpace setVariable ["UAMT_serverMods", configSourceModList (configFile >> "CfgPatches"), true];
+};
+
+//------------------------------------------------------------------
 //------------------------------------------------------------------
 //
 //							Dynamic Groups
@@ -28,7 +37,6 @@ if (getMissionConfigValue "missionstartedfeat" == "true") then {
 else {
 	missionNameSpace setVariable ["missionStarted",true,true];
 };
-
 
 //------------------------------------------------------------------
 //					Armory and Loadout Objects

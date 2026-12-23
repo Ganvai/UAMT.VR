@@ -1,7 +1,7 @@
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 //
-//				Mission Control Center
+//				Mod Check (Whitelist)
 //
 // The Modcheck feature is meant for larger clans that might have some
 // Problems with Players using Mods giving them unfair advantages over others
@@ -46,8 +46,12 @@
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 
+if (!canSuspend) exitWith {
+	diag_log "ERROR modcheck.sqf must be run in a scheduled environment. Call it from a scheduled script (execVM, spawn).";
+	true
+};
 
-_modCheckResult = false;
+private _modCheckResult = false;
 
 // This is the whitelist as a onedimendional Array.
 // The Numbers behind the Mod Name are the Steam IDs. These are needed for 
@@ -57,15 +61,15 @@ _modCheckResult = false;
 // Here the Example from CBA:
 // https://steamcommunity.com/workshop/filedetails/?id=450814997
 
-_whitelistedMods = 	[
+private _whitelistedMods = 	[
 						"@CBA_A3", "450814997",
 						"@ace", "463939057",
 						"@ACE 3 Extension (Placeables)", "866772689",
 						//"@KAT - Advanced Medical", "2020940806",
 						
 						//AI Mods - Only ever use one AI Mod / Mod-Set. The AIs don't work together
-						"@ASR AI3", "642457233",
-						//"@LAMBS_Danger.fsm", "1858075458",
+						//"@ASR AI3", "642457233",
+						"@LAMBS_Danger.fsm", "1858075458",
 						//"@LAMBS_Suppression", "1808238502",
 						//"@LAMBS_Turrets", "1862208264",
 						//"@LAMBS_RPG", "1858070328",
@@ -269,34 +273,61 @@ _whitelistedMods = 	[
 
 private _playermods = [];
 
-_loadedMods = configSourceModList (configFile >> "CfgPatches");
+private _loadedMods = configSourceModList (configFile >> "CfgPatches");
 
-{
-	_result = false;
-	_result = _x in _whitelistedMods;
-	if (_result == false )then {
-		_playermods pushBack _x;
-	};		
-} forEach _loadedMods;
+// Whitelist in lower case for a case-insensitive comparison
+private _whitelistLower = _whitelistedMods apply {toLower _x};
 
-if(count _playermods > 0) then {
-	(format ["ModCheck: %1 is using Blacklisted Mods: %2",profileName, _playermods]) remoteExec ["diag_log", 2];
-	
-	if (getMissionConfigValue "modCheckOnlyLogging" != "true") then {
-		_playermessage = format ["<t color='#ff0000' size='3'>You are using non whitelisted Mods.</t><br/><t color='#ffffff' size='1.5'> Please restart the game and remove the following mods from your preset: %1 </t>", _playermods];
-		titleText [_playermessage, "BLACK FADED", 100, true, true];
+// Mods loaded on the server are whitelisted automatically (list is set in initServer.sqf)
+private _serverModsMissing = false;
 
-		//Teleport to Cage of Shame:
-		player setPos getPos blacklistcage;
-		
-		_modCheckResult = false;
+if (getMissionConfigValue "modCheckAllowServerMods" == "true") then {
+	// Wait for the list of the server (max. 15 seconds)
+	private _waitEnd = diag_tickTime + 15;
+	waitUntil {sleep 0.5; !isNil "UAMT_serverMods" || {diag_tickTime > _waitEnd}};
+
+	if (isNil "UAMT_serverMods") then {
+		_serverModsMissing = true;
 	}
 	else {
-		_modCheckResult = true;
+		_whitelistLower append (UAMT_serverMods apply {toLower _x});
 	};
-}
-else {
-	_modCheckResult = true;
 };
 
-_modcheckResult;
+// Without the list of the server the check could ban players wrongly, so it is skipped
+if (_serverModsMissing) exitWith {
+	"ModCheck: Mod list of the server not received, check skipped." remoteExec ["diag_log", 2];
+	true
+};
+
+// The mod of the loaded map is whitelisted automatically
+if (getMissionConfigValue "modCheckAllowMapMod" == "true") then {
+	private _mapMod = configSourceMod (configFile >> "CfgWorlds" >> worldName);
+
+	if (_mapMod != "") then {
+		_whitelistLower pushBack (toLower _mapMod);
+	};
+};
+
+// All loaded mods of the player that are not on the whitelist
+private _loadedMods = configSourceModList (configFile >> "CfgPatches");
+private _playermods = _loadedMods select {!((toLower _x) in _whitelistLower)};
+
+private _modCheckResult = true;
+
+if (count _playermods > 0) then {
+	// Log on the server (in logging mode and in ban mode)
+	(format ["ModCheck: %1 is using non-whitelisted mods: %2", profileName, _playermods joinString ", "]) remoteExec ["diag_log", 2];
+
+	if (getMissionConfigValue "modCheckOnlyLogging" != "true") then {
+		private _playermessage = format ["<t color='#ff0000' size='3'>You are using non whitelisted Mods.</t><br/><t color='#ffffff' size='1.5'> Please restart the game and remove the following mods from your preset: %1 </t>", _playermods joinString ", "];
+		titleText [_playermessage, "BLACK FADED", 100, true, true];
+
+		// Teleport to Cage of Shame:
+		player setPos getPos blacklistcage;
+
+		_modCheckResult = false;
+	};
+};
+
+_modCheckResult

@@ -38,9 +38,9 @@ else {
 //------------------------------------------------------------------
 //------------------------------------------------------------------
 
-if (getMissionConfigValue "modcheck" == "true") then {
-	_modCheckresult = call compile preprocessFile "scripts\UAMTScripts\modcheck.sqf";
-	
+if (!is3DENPreview && {getMissionConfigValue "modcheck" == "true"}) then {
+	private _modCheckResult = call compile preprocessFile "scripts\UAMTScripts\modcheck.sqf";
+
 	waitUntil {sleep 1;_modCheckresult};
 	
 	if (!_modCheckresult) exitWith {};
